@@ -97,12 +97,17 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 details{border-bottom:1px solid var(--rule);padding:10px 0}summary{cursor:pointer}pre{white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--text2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.grid>div{min-width:0}.card{border:1px solid var(--rule);padding:14px;border-radius:3px}
 .card p{margin:4px 0;color:var(--text2);font-size:14px}.big{font-family:var(--mono);font-size:28px;color:var(--text)}
-footer{margin-top:40px;font-size:12px;color:var(--muted)}"""
+footer{margin-top:40px;font-size:12px;color:var(--muted)}
+.pros-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:18px}.pros-grid>div{min-width:0}
+.pros p,.pros li{color:var(--text2);font-size:14px;line-height:1.55;margin:0 0 8px}.pros ul{padding-left:18px;margin:0}.pros strong{color:var(--text)}
+.pros blockquote{margin:6px 0 10px;padding-left:12px;border-left:2px solid var(--red);color:var(--text);font-size:14px}
+.gap{color:var(--muted);font-size:13px}.note{color:var(--text2);font-size:14px;max-width:70ch}
+@media(max-width:860px){.pros-grid{grid-template-columns:1fr}}"""
 NAV_CSS = """/*site-nav*/.site-nav{position:sticky;top:0;z-index:10;display:flex;gap:2px;overflow-x:auto;background:rgba(11,10,10,.95);border-bottom:1px solid #3e3636;padding:0 12px}
 .site-nav a{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:17px;text-transform:uppercase;color:#b3aa9b;text-decoration:none;padding:12px;border-bottom:2px solid transparent;white-space:nowrap}
 .site-nav a[aria-current=page]{color:#e6e0d3;border-bottom-color:#d0262d}
 .rules-alert{background:rgba(208,38,45,.16);border-bottom:1px solid #d0262d;color:#e6e0d3;padding:10px 24px;font-size:14px}.rules-alert a{color:#e6e0d3}"""
-NAV = [("index.html", "Meta"), ("history.html", "History"), ("matchups.html", "Matchups"), ("team.html", "Team"), ("events.html", "Events")]
+NAV = [("index.html", "Meta"), ("lists.html", "Lists"), ("pros.html", "Pros"), ("matchups.html", "Matchups"), ("mathhammer.html", "Mathhammer"), ("team.html", "Team"), ("events.html", "Events"), ("history.html", "History")]
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">'
 HC = '<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>'
 
@@ -125,13 +130,38 @@ def page(fn, title, h1, lede, body, state, today, charts=False):
             f'<h1>{h1}</h1><p class="lede">{lede}</p>{body}'
             '<footer>Meta data from <a href="https://listhammer.info/">listhammer.info</a>. Team data comes from this site\'s GitHub forms.</footer></div></body></html>')
 
-def inject_index(path, state, today):
+def inject_nav(path, active, state, today):
     s = open(path, encoding="utf-8").read()
     if "/*site-nav*/" not in s: s = s.replace("</style>", NAV_CSS + "\n</style>", 1)
     s = re.sub(r'<nav class="site-nav".*?</nav>', "", s, flags=re.S)
     s = re.sub(r'<div class="rules-alert">.*?</div>', "", s, flags=re.S)
-    s = s.replace("<body>", "<body>\n" + nav("index.html") + alert_html(state, today), 1)
+    s = s.replace("<body>", "<body>\n" + nav(active) + alert_html(state, today), 1)
     open(path, "w", encoding="utf-8").write(s)
+
+def inject_index(path, state, today):
+    inject_nav(path, "index.html", state, today)
+    if os.path.exists("lists.html") and path == "index.html": inject_nav("lists.html", "lists.html", state, today)
+
+TEMPLATE = "data/meta_template.html"
+LISTS_LINK = ('<section class="lists-link" id="lists-link"><h2>The full ledger</h2><p class="note">Every winning list, with search, faction, '
+              'weekend and record filters, now has its own page. <a href="lists.html">Open the Lists tab</a>.</p></section>')
+
+def split_lists(full):
+    """From the full meta page, make the Meta page (ledger hidden) and the Lists page (ledger only)."""
+    idx = full
+    if 'id="lists-link"' not in idx:
+        idx = idx.replace('<section class="ledger">', LISTS_LINK + '\n<section class="ledger">', 1)
+    if "/*hide-ledger*/" not in idx:
+        idx = idx.replace("</style>", "/*hide-ledger*/.ledger{display:none}.lists-link .note{color:#b3aa9b;font-size:14px}.lists-link a{color:#e6e0d3}\n</style>", 1)
+    li = full.replace("/*hide-ledger*/.ledger{display:none}", "")
+    li = re.sub(r"url\('data:image/[^']+'\)", "none", li)
+    li = re.sub(r'<header class="hero"[^>]*>.*?</header>', "", li, flags=re.S)
+    li = re.sub(r'<section class="(lists-link|pros)"[^>]*>.*?</section>', "", li, flags=re.S)
+    li = li.replace("</style>", "/*lists-only*/.figs,.wr,.pros,.lists-link,.lede{display:none}.ledger{border-top:0;margin-top:24px;padding-top:0}\n</style>", 1)
+    li = re.sub(r"<h1>.*?</h1>", "<h1>Every <b>winning list</b>, searchable</h1>", li, count=1, flags=re.S)
+    li = re.sub(r"<title>.*?</title>", "<title>Lists · Bound by War</title>", li, count=1, flags=re.S)
+    li = li.replace("<h2>The full ledger</h2>", '<p class="note" style="color:#b3aa9b;max-width:70ch">Every undefeated and one-loss list from Listhammer\'s faction pages. Search by player, detachment or event, filter by faction, weekend or record, and sort any column.</p>', 1)
+    return idx, li
 
 def chart_js(code):
     return ("<script>(function(){const C={red:'#d0262d',g1:'#6e6660',g2:'#4a4343',text:'#e6e0d3',text2:'#b3aa9b',muted:'#8a8176',rule:'#2a2525'};"
@@ -440,14 +470,58 @@ def ai_summary(items):
 def pro_feed_html(items, notes, today, summary=""):
     lis = "".join(f'<li><strong>{E(i["source"])}</strong>, {dt.date.fromisoformat(i["date"]).strftime("%d %b")}: '
                   f'<a href="{E(i["link"])}" target="_blank" rel="noopener">{E(i["title"])}</a></li>' for i in sorted(items, key=lambda i: i["date"], reverse=True))
-    quiet = f'<p class="gap">Nothing new in the last three weeks from: {E(", ".join(notes))}.</p>' if notes else ""
+    quiet = ""
     return (f'<div class="pro-feed" id="pro-feed"><h3 style="margin-top:28px">Latest from the pros (updated {today.day} {today.strftime("%b %Y")})</h3>'
-            + summary + (f'<ul>{lis}</ul>' if lis else '<p class="gap">No new pro content found this week.</p>') + quiet + '</div>')
+            + summary + (f'<ul>{lis}</ul>' if lis else '') + quiet + '</div>')
 
 def insert_pro_feed(index_html, block):
     if 'id="pro-feed"' in index_html:
         return re.sub(r'<div class="pro-feed" id="pro-feed">.*?</div>(?=\s*<h3 style="margin-top:28px">6-0)', lambda m: block, index_html, count=1, flags=re.S)
     return index_html.replace('<h3 style="margin-top:28px">6-0 and better', block + '\n  <h3 style="margin-top:28px">6-0 and better', 1)
+
+# ---------------------------------------------------------------- pros page
+PROS_FILE = "data/pros_section.html"
+PROS_LINK = ('<section class="pros" id="pros-link"><h2>What the pros say</h2><p class="note">Pro commentary, rules changes and '
+             '6-0 winners now have their own page. <a href="pros.html">Open the Pros tab</a>.</p></section>')
+
+def load_text(p):
+    try:
+        with open(p, encoding="utf-8") as f: return f.read()
+    except Exception: return ""
+
+def save_text(p, t):
+    os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f: f.write(t)
+
+def extract_pros(index_html):
+    m = re.search(r'<section class="pros">.*?</section>', index_html, flags=re.S)
+    return m.group(0) if m else ""
+
+def apply_pros(index_html, block=None):
+    """Move the pros section out of the meta page into data/pros_section.html and refresh its feed."""
+    sec = extract_pros(index_html)
+    if sec:
+        index_html = index_html.replace(sec, PROS_LINK, 1)
+    else:
+        sec = load_text(PROS_FILE)
+    if sec:
+        if block: sec = insert_pro_feed(sec, block)
+        sec = re.sub(r"Commentary and rules changes gathered on [^.]*\.", "Commentary first written 26 December 2026; the \"Latest from the pros\" list refreshes every Wednesday.", sec)
+        save_text(PROS_FILE, sec)
+    return index_html
+
+def render_pros(state, today):
+    sec = load_text(PROS_FILE)
+    if not sec:
+        return page("pros.html", "What the pros say", "What the pros say", "Pro commentary appears after the first weekly rebuild.", "", state, today)
+    m = re.search(r"<h2>(.*?)</h2>", sec, flags=re.S)
+    h1 = "What the pros say"
+    if m:
+        t = re.sub(r"^What the pros say:\s*", "", m.group(1)).strip()
+        if t: h1 = t[0].upper() + t[1:]
+        sec = sec.replace(m.group(0), "", 1)
+    lede = "What top players, coaches and analysts are saying about the current meta, plus rules updates and 6-0+ winners."
+    return page("pros.html", "What the pros say", h1, lede, sec, state, today)
 
 # ---------------------------------------------------------------- discord
 def post_discord(msg):
@@ -475,7 +549,10 @@ def discord_message(stats, rows_latest, rules, site):
 def render_site(today, ent, repo):
     team = load("team.json", {}); state = load("data/state.json", {})
     tf = team_factions(team, ent)
-    files = {"history.html": render_history(load("data/history.json", []), tf, state, today),
+    import mathhammer
+    files = {"pros.html": render_pros(state, today),
+             "mathhammer.html": mathhammer.render_mathhammer(page, state, today),
+             "history.html": render_history(load("data/history.json", []), tf, state, today),
              "matchups.html": render_matchups(load("data/matchups.json", {}), tf, state, today),
              "events.html": render_events(load("data/events.json", []), ent["signup"], state, today, regions(team)),
              "team.html": render_team(ent, repo, state, today)}

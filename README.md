@@ -21,6 +21,9 @@ A public team site rebuilt by GitHub Actions and hosted on GitHub Pages. No bill
   - `GEMINI_API_KEY`: a free Google AI Studio key, to add a short AI summary above the pro links. Optional variable `GEMINI_MODEL` changes the model.
 - Optional variable `SITE_URL` if you use a custom domain.
 
+## Mathhammer unit library
+Type a unit or target name on the Mathhammer tab and pick it from the suggestions. Saved units stay in each person's browser. To share one with the team, click **Copy for team library** and paste it into the `attackers` or `targets` list in `data/units.json` (edit it on GitHub with the pencil icon). It appears for everyone after the next rebuild.
+
 ## Removing an entry
 Close its issue as **not planned**.
 

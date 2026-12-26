@@ -163,7 +163,7 @@ def get_entries():
 
 def full(today):
     from playwright.sync_api import sync_playwright
-    tpl="index.html"; html_old=open(tpl,encoding="utf-8").read()
+    tpl=X.TEMPLATE if os.path.exists(X.TEMPLATE) else "index.html"; html_old=open(tpl,encoding="utf-8").read()
     team=X.load("team.json",{}); state=X.load("data/state.json",{})
     rows=[]; seen=set(); counts={}; notes=[]; matchups={}; events=[]; rules=None; wr_fresh=True
     with sync_playwright() as pw:
@@ -215,9 +215,10 @@ def full(today):
     html,stats=build(rows,gt_js,all_js,today=today,template=tpl)
     # pro feed (no AI needed) + optional AI summary
     items,quiet=X.collect_pro_items(today)
-    html=X.insert_pro_feed(html, X.pro_feed_html(items,quiet,today,X.ai_summary(items)))
-    html=re.sub(r"Commentary and rules changes gathered on [^.]*\.","Commentary first written 26 December 2026; the \"Latest from the pros\" list below refreshes every Wednesday.",html)
-    open(tpl,"w",encoding="utf-8").write(html)
+    html=X.apply_pros(html, X.pro_feed_html(items,quiet,today,X.ai_summary(items)))
+    X.save_text(X.TEMPLATE,html)
+    idx,lst=X.split_lists(html)
+    open("index.html","w",encoding="utf-8").write(idx); open("lists.html","w",encoding="utf-8").write(lst)
     gt_wr,_=wr_table(gt_js); al_wr,_=wr_table(all_js)
     recent=[r for r in rows if r.get("wk","Earlier")!="Earlier"]
     X.save("data/history.json",X.update_history(X.load("data/history.json",[]),today,gt_wr,al_wr,recent,wr_fresh))
