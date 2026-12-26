@@ -1,0 +1,234 @@
+[
+ {
+  "date": "2026-12-26",
+  "lists": {},
+  "gt": {
+   "Space Marines": [
+    56.4,
+    1699
+   ],
+   "Deathwatch": [
+    55.0,
+    91
+   ],
+   "Orks": [
+    54.6,
+    1109
+   ],
+   "Dark Angels": [
+    54.5,
+    933
+   ],
+   "Blood Angels": [
+    53.7,
+    471
+   ],
+   "Genestealer Cults": [
+    53.7,
+    233
+   ],
+   "Drukhari": [
+    52.4,
+    246
+   ],
+   "Aeldari": [
+    50.2,
+    456
+   ],
+   "World Eaters": [
+    50.2,
+    930
+   ],
+   "Space Wolves": [
+    50.2,
+    678
+   ],
+   "Adepta Sororitas": [
+    50.0,
+    508
+   ],
+   "Death Guard": [
+    49.1,
+    762
+   ],
+   "Necrons": [
+    49.1,
+    840
+   ],
+   "T'au Empire": [
+    49.0,
+    686
+   ],
+   "Adeptus Mechanicus": [
+    48.9,
+    511
+   ],
+   "Leagues of Votann": [
+    48.7,
+    446
+   ],
+   "Adeptus Custodes": [
+    48.3,
+    1440
+   ],
+   "Chaos Daemons": [
+    47.7,
+    352
+   ],
+   "Black Templars": [
+    47.6,
+    307
+   ],
+   "Grey Knights": [
+    47.5,
+    305
+   ],
+   "Chaos Knights": [
+    46.7,
+    302
+   ],
+   "Tyranids": [
+    46.2,
+    792
+   ],
+   "Imperial Knights": [
+    46.2,
+    316
+   ],
+   "Astra Militarum": [
+    44.5,
+    292
+   ],
+   "Chaos Space Marines": [
+    44.1,
+    667
+   ],
+   "Emperor's Children": [
+    44.1,
+    397
+   ],
+   "Thousand Sons": [
+    40.5,
+    284
+   ],
+   "Imperial Agents": [
+    36.4,
+    33
+   ]
+  },
+  "al": {
+   "Genestealer Cults": [
+    58.3,
+    696
+   ],
+   "Orks": [
+    53.1,
+    2513
+   ],
+   "Dark Angels": [
+    52.2,
+    1912
+   ],
+   "Chaos Daemons": [
+    51.8,
+    1003
+   ],
+   "World Eaters": [
+    51.8,
+    2038
+   ],
+   "Space Marines": [
+    51.8,
+    3427
+   ],
+   "Drukhari": [
+    51.5,
+    755
+   ],
+   "Chaos Knights": [
+    51.5,
+    1091
+   ],
+   "Leagues of Votann": [
+    51.4,
+    934
+   ],
+   "Aeldari": [
+    50.3,
+    1114
+   ],
+   "Death Guard": [
+    49.8,
+    1666
+   ],
+   "Necrons": [
+    49.7,
+    2097
+   ],
+   "Deathwatch": [
+    49.7,
+    177
+   ],
+   "Adeptus Custodes": [
+    49.5,
+    3207
+   ],
+   "Emperor's Children": [
+    49.5,
+    1111
+   ],
+   "Tyranids": [
+    49.3,
+    1930
+   ],
+   "Adepta Sororitas": [
+    49.1,
+    951
+   ],
+   "T'au Empire": [
+    49.0,
+    1428
+   ],
+   "Imperial Knights": [
+    48.9,
+    1007
+   ],
+   "Thousand Sons": [
+    48.7,
+    762
+   ],
+   "Space Wolves": [
+    48.5,
+    1282
+   ],
+   "Grey Knights": [
+    48.5,
+    699
+   ],
+   "Black Templars": [
+    48.2,
+    739
+   ],
+   "Blood Angels": [
+    48.1,
+    1109
+   ],
+   "Adeptus Mechanicus": [
+    47.1,
+    931
+   ],
+   "Chaos Space Marines": [
+    45.5,
+    1675
+   ],
+   "Astra Militarum": [
+    44.2,
+    1154
+   ],
+   "Imperial Agents": [
+    35.4,
+    113
+   ]
+  }
+ }
+]

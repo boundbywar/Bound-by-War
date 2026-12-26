@@ -1,0 +1,29 @@
+{
+  "_help": "members: who is on the team and what they play (first names or tags only). factions: extra armies to feature. event_regions: Listhammer event pages for the Events dropdown; add \"gt_only\": true to show only GTs for a region. allow_anyone: false means only repository collaborators can add games, lists, results and sign-ups.",
+  "members": [],
+  "factions": [],
+  "event_regions": [
+    {
+      "code": "gb-eng",
+      "name": "England"
+    },
+    {
+      "code": "gb-sct",
+      "name": "Scotland"
+    },
+    {
+      "code": "gb-wls",
+      "name": "Wales"
+    },
+    {
+      "code": "gb-nir",
+      "name": "Northern Ireland"
+    },
+    {
+      "code": "us",
+      "name": "United States",
+      "gt_only": true
+    }
+  ],
+  "allow_anyone": false
+}
