@@ -1,4 +1,4 @@
-name: Add a tournament result
+name: .github/ISSUE_TEMPLATE/tournament-result.yml
 description: Add a result to the team results page
 title: '[Result] '
 body:
