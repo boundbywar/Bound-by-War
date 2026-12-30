@@ -1,4 +1,4 @@
-name: Weekly meta rebuild
+name: .github/workflows/weekly-meta-rebuild.yml
 on:
   schedule:
     - cron: "0 18 * * 3"
