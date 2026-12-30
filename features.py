@@ -452,6 +452,16 @@ def enhance_lists(lst_html, rows, tf):
     return s[:i] + block + s[i:] if i >= 0 else s.replace("</body>", block + "</body>", 1)
 
 
+
+KICK = re.compile(r'(<p class="kicker">Bound by War meta report · Warhammer 40,000 · 11th edition · )(?:<strong>Updated [^<]*</strong> · )?(?:covers )?([^<]*)</p>')
+
+
+def fix_kicker(s, today):
+    """Put the update date first on the Meta page and label the range as the period covered."""
+    d = f"{today.day} {today.strftime('%b %Y')}"
+    return KICK.sub(lambda m: f'{m.group(1)}<strong>Updated {d}</strong> · covers {m.group(2)}</p>', s, count=1)
+
+
 # ----------------------------------------------------------------------------- hook for extras.render_site
 def extend_site(X, today, ent, state, team):
     hist = X.load("data/history.json", []); mdata = X.load("data/matchups.json", {})
@@ -462,6 +472,8 @@ def extend_site(X, today, ent, state, team):
     for fn, before, link in (("history.html", "<section>", False), ("index.html", '<section class="figs"', True)):
         try:
             s = open(fn, encoding="utf-8").read()
-            open(fn, "w", encoding="utf-8").write(put_movers(s, movers_html(m, link), before))
+            s = put_movers(s, movers_html(m, link), before)
+            if fn == "index.html": s = fix_kicker(s, today)
+            open(fn, "w", encoding="utf-8").write(s)
         except FileNotFoundError: pass
     return list(files)
