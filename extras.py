@@ -34,6 +34,7 @@ def http(url, data=None, headers=None, timeout=30):
 def pct(x): return f"{x:.1f}%" if isinstance(x, (int, float)) else "–"
 
 # ---------------------------------------------------------------- team issues
+GH_NAMES = {}
 PREFIX = {"[Game]": "game", "[List]": "list", "[Result]": "result", "[Signup]": "signup"}
 
 def fetch_issues(repo, token):
@@ -56,12 +57,16 @@ def parse_form(body):
 
 def team_entries(issues, allow_anyone=False):
     ent = {"game": [], "list": [], "result": [], "signup": []}
+    global GH_NAMES
+    GH_NAMES = {(m.get("github") or "").lower(): (m.get("name") or m.get("tag")) for m in load("team.json", {}).get("members", []) if m.get("github")}
     for i in issues:
         if "pull_request" in i or i.get("state_reason") == "not_planned": continue
         if not allow_anyone and i.get("author_association") not in ("OWNER", "MEMBER", "COLLABORATOR"): continue
         kind = next((v for k, v in PREFIX.items() if i.get("title", "").startswith(k)), None)
         if not kind: continue
         f = parse_form(i.get("body", ""))
+        login = ((i.get("user") or {}).get("login") or "").lower()
+        if login in GH_NAMES: f["player"] = GH_NAMES[login]
         f["_url"] = i.get("html_url", ""); f["_n"] = i.get("number", 0); f["_created"] = (i.get("created_at") or "")[:10]
         ent[kind].append(f)
     return ent

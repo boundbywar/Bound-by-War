@@ -1,8 +1,9 @@
 {
-  "_help": "members: who is on the team and what they play (first names or tags only). factions: extra armies to feature. event_regions: Listhammer event pages for the Events dropdown; add \"gt_only\": true to show only GTs for a region. allow_anyone: false means only repository collaborators can add games, lists, results and sign-ups.",
+  "_help": "members: who is on the team and what they play (first names or tags only). factions: extra armies to feature. event_regions: Listhammer event pages for the Events dropdown; add \"gt_only\": true to show only GTs for a region. allow_anyone: false means only repository collaborators can add games, lists, results and sign-ups. github: the member's GitHub username; form entries from that account always count as that player.",
   "members": [
     {
       "name": "Craig",
+      "github": "boundbywar",
       "factions": [
         "Astra Militarum",
         "Black Templars",
@@ -13,6 +14,7 @@
     },
     {
       "name": "Nicky",
+      "github": "",
       "factions": [
         "Deathwatch",
         "Space Marines",
@@ -21,6 +23,7 @@
     },
     {
       "name": "Lee",
+      "github": "TheChin87",
       "factions": [
         "Chaos Knights",
         "Death Guard",
