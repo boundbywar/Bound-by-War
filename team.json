@@ -1,6 +1,34 @@
 {
   "_help": "members: who is on the team and what they play (first names or tags only). factions: extra armies to feature. event_regions: Listhammer event pages for the Events dropdown; add \"gt_only\": true to show only GTs for a region. allow_anyone: false means only repository collaborators can add games, lists, results and sign-ups.",
-  "members": [],
+  "members": [
+    {
+      "name": "Craig",
+      "factions": [
+        "Astra Militarum",
+        "Black Templars",
+        "Dark Angels",
+        "Chaos Space Marines",
+        "Chaos Daemons"
+      ]
+    },
+    {
+      "name": "Nicky",
+      "factions": [
+        "Deathwatch",
+        "Space Marines",
+        "Genestealer Cults"
+      ]
+    },
+    {
+      "name": "Lee",
+      "factions": [
+        "Chaos Knights",
+        "Death Guard",
+        "T'au Empire",
+        "Adeptus Custodes"
+      ]
+    }
+  ],
   "factions": [],
   "event_regions": [
     {
