@@ -353,16 +353,25 @@ def render_team(ent, repo, state, today):
     buttons = (f'<p><a class="btn" href="{new("game")}">Log a game</a><a class="btn" href="{new("list")}">Add a list</a>'
                f'<a class="btn" href="{new("result")}">Add a result</a><a class="btn" href="{new("signup")}">I\'m going to an event</a></p>'
                '<p class="src">Free GitHub account needed. To remove an entry, close its issue as "not planned".</p>')
-    # player summary
-    P = defaultdict(lambda: {"w": 0, "l": 0, "d": 0, "armies": Counter()})
+    # player summary, split by army
+    P = defaultdict(lambda: {"w": 0, "l": 0, "d": 0, "armies": defaultdict(lambda: [0, 0, 0])})
     for g in G:
-        p = P[g.get("player", "?")]; r = g.get("result", "")
-        p["w" if r == "Win" else "l" if r == "Loss" else "d"] += 1; p["armies"][g.get("your army", "")] += 1
+        p = P[g.get("player", "?")]; r = g.get("result", ""); k = 0 if r == "Win" else 1 if r == "Loss" else 2
+        p["w" if k == 0 else "l" if k == 1 else "d"] += 1; p["armies"][g.get("your army", "") or "Unknown"][k] += 1
     cards = ""
     for name, p in sorted(P.items(), key=lambda kv: -(kv[1]["w"] + kv[1]["l"] + kv[1]["d"])):
         n = p["w"] + p["l"] + p["d"]; wr = 100 * (p["w"] + 0.5 * p["d"]) / n if n else 0
-        cards += (f'<div class="card"><h3>{E(name)}</h3><p class="big">{wr:.0f}%</p><p>{p["w"]}-{p["l"]}-{p["d"]} over {n} games</p>'
-                  f'<p>Main army: {E(p["armies"].most_common(1)[0][0])}</p></div>')
+        arm = sorted(p["armies"].items(), key=lambda kv: -sum(kv[1]))
+        rows = ""
+        for a, (aw, al, ad) in arm:
+            an = aw + al + ad; awr = 100 * (aw + 0.5 * ad) / an if an else 0
+            cl = "good" if awr >= 55 else "bad" if awr <= 45 else ""
+            rows += (f'<tr><td><a href="factions.html#{E(a)}">{E(a)}</a></td><td class="num">{aw}-{al}-{ad}</td>'
+                     f'<td class="num {cl}">{awr:.0f}%</td></tr>')
+        cards += (f'<div class="card"><h3>{E(name)}</h3><p class="big">{wr:.0f}%</p><p>{p["w"]}-{p["l"]}-{p["d"]} over {n} games'
+                  + (f' with {len(arm)} armies' if len(arm) > 1 else '') + '</p>'
+                  f'<table style="font-size:13px"><thead><tr><th>Army</th><th class="num">W-L-D</th><th class="num">Win %</th></tr></thead>'
+                  f'<tbody>{rows}</tbody></table></div>')
     vs = defaultdict(lambda: [0, 0])
     for g in G:
         o = g.get("opponent army", ""); vs[o][1] += 1; vs[o][0] += 1 if g.get("result") == "Win" else 0.5 if g.get("result") == "Draw" else 0

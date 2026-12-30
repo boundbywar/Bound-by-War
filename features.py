@@ -163,6 +163,14 @@ def team_people(team, ent, faction):
     return sorted(w for w in who if w)
 
 
+def team_by_player(ent, faction):
+    P = defaultdict(lambda: [0, 0, 0])
+    for g in ent.get("game", []):
+        if g.get("your army") != faction: continue
+        r = g.get("result"); P[g.get("player", "?")][0 if r == "Win" else 1 if r == "Loss" else 2] += 1
+    return P
+
+
 def team_record(ent, faction):
     w = l = d = 0
     for g in ent.get("game", []):
@@ -244,8 +252,15 @@ def faction_pane(f, hist, al, gt, share, by, R, team, ent, ranks):
     if fr:
         body += "<h3>Best recent winning lists</h3>" + list_rows(fr) + f'<p class="src"><a href="lists.html#faction={E(f)}">See every {E(f)} list on the Lists tab</a>.</p>'
     people = team_people(team, ent, f)
-    if people:
-        body += f'<h3>On the team</h3><p>{", ".join(E(p) for p in people)} play {E(f)}.</p>'
+    tp = team_by_player(ent, f)
+    if people or tp:
+        rws = []
+        for p in sorted(set(people) | set(tp), key=lambda p: -sum(tp.get(p, [0, 0, 0]))):
+            w, l, d = tp.get(p, [0, 0, 0]); n = w + l + d; wr = 100 * (w + 0.5 * d) / n if n else None
+            cl = "" if wr is None else "good" if wr >= 55 else "bad" if wr <= 45 else ""
+            rws.append([E(p), n, f"{w}-{l}-{d}" if n else "–", f'<span class="{cl}">{wr:.0f}%</span>' if wr is not None else "–"])
+        body += ("<h3>On the team</h3>" + table(["Player", "Games", "W-L-D", "Win %"], rws, nums=(1, 2, 3))
+                 + '<p class="src">Practice games logged with this army on the Team page.</p>')
     return f'<div class="pane" data-f="{E(f)}" hidden>{body}</div>'
 
 
