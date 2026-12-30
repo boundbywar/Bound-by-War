@@ -1,4 +1,4 @@
-name: Log a practice game
+name: .github/ISSUE_TEMPLATE/practice-game.yml
 description: Add a game to the team tracker
 title: '[Game] '
 body:
