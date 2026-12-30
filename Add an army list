@@ -1,4 +1,4 @@
-name: Add an army list
+name: .github/ISSUE_TEMPLATE/army-list.yml
 description: Add a list to the team library
 title: '[List] '
 body:
