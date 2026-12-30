@@ -1,0 +1,45 @@
+name: .github/workflows/weekly-meta-rebuild.yml
+on:
+  schedule:
+    - cron: "0 18 * * 3"
+  workflow_dispatch:
+  issues:
+    types: [opened, edited, closed, reopened]
+permissions:
+  contents: write
+  issues: read
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser
+        if: github.event_name != 'issues'
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Full weekly rebuild
+        if: github.event_name != 'issues'
+        run: python build_site.py
+      - name: Team pages only
+        if: github.event_name == 'issues'
+        run: python build_site.py --team
+      - name: Publish if changed
+        run: |
+          git config user.name "meta-bot"
+          git config user.email "meta-bot@users.noreply.github.com"
+          git add -A *.html data
+          git diff --cached --quiet && exit 0
+          git commit -m "Site rebuild $(date -u +%F) (${{ github.event_name }})"
+          git pull --rebase && git push
