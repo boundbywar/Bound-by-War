@@ -1,1 +1,3402 @@
-{}
+{
+ "updated": "2026-12-30",
+ "view": "GTs + RTTs, last 4 weeks",
+ "by": {
+  "Adepta Sororitas": {
+   "Chaos Daemons": {
+    "wr": 70.4,
+    "diff": 7,
+    "games": 27
+   },
+   "Adeptus Mechanicus": {
+    "wr": 60.0,
+    "diff": 5,
+    "games": 30
+   },
+   "Adeptus Custodes": {
+    "wr": 59.4,
+    "diff": 7,
+    "games": 96
+   },
+   "Necrons": {
+    "wr": 56.1,
+    "diff": 1,
+    "games": 41
+   },
+   "Orks": {
+    "wr": 55.7,
+    "diff": 4,
+    "games": 61
+   },
+   "Chaos Space Marines": {
+    "wr": 55.0,
+    "diff": 4,
+    "games": 40
+   },
+   "Astra Militarum": {
+    "wr": 54.6,
+    "diff": 8,
+    "games": 22
+   },
+   "Drukhari": {
+    "wr": 54.6,
+    "diff": 3,
+    "games": 11
+   },
+   "Space Wolves": {
+    "wr": 54.3,
+    "diff": 0,
+    "games": 35
+   },
+   "Aeldari": {
+    "wr": 53.1,
+    "diff": 4,
+    "games": 32
+   },
+   "Blood Angels": {
+    "wr": 53.1,
+    "diff": 1,
+    "games": 32
+   },
+   "Grey Knights": {
+    "wr": 52.4,
+    "diff": -1,
+    "games": 21
+   },
+   "Chaos Knights": {
+    "wr": 47.2,
+    "diff": -2,
+    "games": 36
+   },
+   "World Eaters": {
+    "wr": 47.1,
+    "diff": -8,
+    "games": 51
+   },
+   "T'au Empire": {
+    "wr": 46.9,
+    "diff": -5,
+    "games": 32
+   },
+   "Death Guard": {
+    "wr": 45.6,
+    "diff": -2,
+    "games": 57
+   },
+   "Tyranids": {
+    "wr": 43.8,
+    "diff": -6,
+    "games": 48
+   },
+   "Thousand Sons": {
+    "wr": 43.5,
+    "diff": 1,
+    "games": 23
+   },
+   "Imperial Knights": {
+    "wr": 42.9,
+    "diff": 0,
+    "games": 21
+   },
+   "Emperor's Children": {
+    "wr": 41.2,
+    "diff": -11,
+    "games": 34
+   },
+   "Space Marines": {
+    "wr": 39.6,
+    "diff": -11,
+    "games": 111
+   },
+   "Leagues of Votann": {
+    "wr": 39.3,
+    "diff": 0,
+    "games": 28
+   },
+   "Dark Angels": {
+    "wr": 38.2,
+    "diff": -9,
+    "games": 55
+   },
+   "Black Templars": {
+    "wr": 38.1,
+    "diff": -19,
+    "games": 21
+   },
+   "Genestealer Cults": {
+    "wr": 35.3,
+    "diff": -3,
+    "games": 17
+   }
+  },
+  "Adeptus Custodes": {
+   "Space Wolves": {
+    "wr": 62.6,
+    "diff": 3,
+    "games": 131
+   },
+   "Chaos Space Marines": {
+    "wr": 61.1,
+    "diff": 10,
+    "games": 172
+   },
+   "Tyranids": {
+    "wr": 58.5,
+    "diff": 4,
+    "games": 205
+   },
+   "Chaos Daemons": {
+    "wr": 55.1,
+    "diff": -4,
+    "games": 98
+   },
+   "Death Guard": {
+    "wr": 55.0,
+    "diff": 4,
+    "games": 189
+   },
+   "Black Templars": {
+    "wr": 52.4,
+    "diff": 3,
+    "games": 82
+   },
+   "Necrons": {
+    "wr": 52.4,
+    "diff": 2,
+    "games": 206
+   },
+   "Chaos Knights": {
+    "wr": 52.4,
+    "diff": 1,
+    "games": 105
+   },
+   "Adeptus Mechanicus": {
+    "wr": 52.3,
+    "diff": 0,
+    "games": 86
+   },
+   "Astra Militarum": {
+    "wr": 51.5,
+    "diff": 3,
+    "games": 101
+   },
+   "Blood Angels": {
+    "wr": 51.2,
+    "diff": 2,
+    "games": 127
+   },
+   "Emperor's Children": {
+    "wr": 50.5,
+    "diff": -6,
+    "games": 103
+   },
+   "Deathwatch": {
+    "wr": 50.0,
+    "diff": 4,
+    "games": 12
+   },
+   "Aeldari": {
+    "wr": 48.3,
+    "diff": 0,
+    "games": 114
+   },
+   "Dark Angels": {
+    "wr": 48.0,
+    "diff": -5,
+    "games": 196
+   },
+   "Space Marines": {
+    "wr": 47.5,
+    "diff": -3,
+    "games": 385
+   },
+   "T'au Empire": {
+    "wr": 46.8,
+    "diff": -3,
+    "games": 126
+   },
+   "Grey Knights": {
+    "wr": 46.7,
+    "diff": -4,
+    "games": 75
+   },
+   "Leagues of Votann": {
+    "wr": 46.1,
+    "diff": -5,
+    "games": 89
+   },
+   "World Eaters": {
+    "wr": 46.0,
+    "diff": -6,
+    "games": 198
+   },
+   "Drukhari": {
+    "wr": 43.7,
+    "diff": -6,
+    "games": 71
+   },
+   "Imperial Knights": {
+    "wr": 41.8,
+    "diff": -6,
+    "games": 98
+   },
+   "Orks": {
+    "wr": 41.6,
+    "diff": -7,
+    "games": 233
+   },
+   "Adepta Sororitas": {
+    "wr": 40.6,
+    "diff": -7,
+    "games": 96
+   },
+   "Thousand Sons": {
+    "wr": 36.4,
+    "diff": -10,
+    "games": 66
+   },
+   "Genestealer Cults": {
+    "wr": 32.8,
+    "diff": -9,
+    "games": 67
+   }
+  },
+  "Adeptus Mechanicus": {
+   "Chaos Knights": {
+    "wr": 63.6,
+    "diff": 4,
+    "games": 22
+   },
+   "Drukhari": {
+    "wr": 61.5,
+    "diff": 10,
+    "games": 13
+   },
+   "Black Templars": {
+    "wr": 57.9,
+    "diff": 7,
+    "games": 19
+   },
+   "Chaos Daemons": {
+    "wr": 57.1,
+    "diff": 3,
+    "games": 21
+   },
+   "Genestealer Cults": {
+    "wr": 55.6,
+    "diff": -8,
+    "games": 18
+   },
+   "Emperor's Children": {
+    "wr": 55.2,
+    "diff": -4,
+    "games": 29
+   },
+   "Imperial Knights": {
+    "wr": 53.3,
+    "diff": 5,
+    "games": 15
+   },
+   "Thousand Sons": {
+    "wr": 53.3,
+    "diff": 6,
+    "games": 15
+   },
+   "Tyranids": {
+    "wr": 52.6,
+    "diff": 0,
+    "games": 57
+   },
+   "World Eaters": {
+    "wr": 50.9,
+    "diff": 0,
+    "games": 57
+   },
+   "Blood Angels": {
+    "wr": 50.0,
+    "diff": 5,
+    "games": 24
+   },
+   "Chaos Space Marines": {
+    "wr": 50.0,
+    "diff": 0,
+    "games": 46
+   },
+   "Necrons": {
+    "wr": 50.0,
+    "diff": -3,
+    "games": 56
+   },
+   "Astra Militarum": {
+    "wr": 48.4,
+    "diff": -7,
+    "games": 31
+   },
+   "Space Wolves": {
+    "wr": 48.0,
+    "diff": -2,
+    "games": 50
+   },
+   "Orks": {
+    "wr": 47.8,
+    "diff": -5,
+    "games": 69
+   },
+   "Adeptus Custodes": {
+    "wr": 47.7,
+    "diff": 0,
+    "games": 86
+   },
+   "T'au Empire": {
+    "wr": 44.4,
+    "diff": -6,
+    "games": 36
+   },
+   "Space Marines": {
+    "wr": 44.2,
+    "diff": -9,
+    "games": 104
+   },
+   "Dark Angels": {
+    "wr": 42.4,
+    "diff": -6,
+    "games": 59
+   },
+   "Grey Knights": {
+    "wr": 41.2,
+    "diff": -8,
+    "games": 17
+   },
+   "Adepta Sororitas": {
+    "wr": 40.0,
+    "diff": -5,
+    "games": 30
+   },
+   "Aeldari": {
+    "wr": 38.7,
+    "diff": -9,
+    "games": 31
+   },
+   "Death Guard": {
+    "wr": 33.3,
+    "diff": -16,
+    "games": 48
+   },
+   "Leagues of Votann": {
+    "wr": 28.0,
+    "diff": -6,
+    "games": 25
+   }
+  },
+  "Aeldari": {
+   "Grey Knights": {
+    "wr": 71.4,
+    "diff": 14,
+    "games": 21
+   },
+   "Imperial Knights": {
+    "wr": 65.2,
+    "diff": 11,
+    "games": 23
+   },
+   "Blood Angels": {
+    "wr": 62.2,
+    "diff": 8,
+    "games": 37
+   },
+   "Adeptus Mechanicus": {
+    "wr": 61.3,
+    "diff": 9,
+    "games": 31
+   },
+   "Leagues of Votann": {
+    "wr": 58.8,
+    "diff": 8,
+    "games": 34
+   },
+   "T'au Empire": {
+    "wr": 56.9,
+    "diff": 6,
+    "games": 51
+   },
+   "Astra Militarum": {
+    "wr": 56.5,
+    "diff": 5,
+    "games": 46
+   },
+   "Emperor's Children": {
+    "wr": 56.3,
+    "diff": 0,
+    "games": 32
+   },
+   "Chaos Space Marines": {
+    "wr": 55.8,
+    "diff": 3,
+    "games": 52
+   },
+   "World Eaters": {
+    "wr": 55.6,
+    "diff": 2,
+    "games": 63
+   },
+   "Space Marines": {
+    "wr": 54.8,
+    "diff": 1,
+    "games": 104
+   },
+   "Black Templars": {
+    "wr": 52.4,
+    "diff": 5,
+    "games": 21
+   },
+   "Dark Angels": {
+    "wr": 51.8,
+    "diff": 1,
+    "games": 56
+   },
+   "Adeptus Custodes": {
+    "wr": 51.8,
+    "diff": 0,
+    "games": 114
+   },
+   "Tyranids": {
+    "wr": 50.0,
+    "diff": 0,
+    "games": 74
+   },
+   "Adepta Sororitas": {
+    "wr": 46.9,
+    "diff": -4,
+    "games": 32
+   },
+   "Necrons": {
+    "wr": 46.9,
+    "diff": -2,
+    "games": 64
+   },
+   "Genestealer Cults": {
+    "wr": 42.1,
+    "diff": -11,
+    "games": 19
+   },
+   "Chaos Daemons": {
+    "wr": 40.9,
+    "diff": -7,
+    "games": 44
+   },
+   "Drukhari": {
+    "wr": 40.9,
+    "diff": -1,
+    "games": 22
+   },
+   "Death Guard": {
+    "wr": 40.4,
+    "diff": -6,
+    "games": 57
+   },
+   "Orks": {
+    "wr": 39.5,
+    "diff": -10,
+    "games": 86
+   },
+   "Space Wolves": {
+    "wr": 34.9,
+    "diff": -12,
+    "games": 43
+   },
+   "Chaos Knights": {
+    "wr": 32.3,
+    "diff": -13,
+    "games": 31
+   },
+   "Thousand Sons": {
+    "wr": 31.8,
+    "diff": -11,
+    "games": 22
+   }
+  },
+  "Astra Militarum": {
+   "Emperor's Children": {
+    "wr": 60.0,
+    "diff": -7,
+    "games": 35
+   },
+   "Leagues of Votann": {
+    "wr": 53.6,
+    "diff": 2,
+    "games": 28
+   },
+   "Space Wolves": {
+    "wr": 52.8,
+    "diff": 0,
+    "games": 36
+   },
+   "Adeptus Mechanicus": {
+    "wr": 51.6,
+    "diff": 7,
+    "games": 31
+   },
+   "Death Guard": {
+    "wr": 50.0,
+    "diff": 2,
+    "games": 54
+   },
+   "Chaos Space Marines": {
+    "wr": 49.3,
+    "diff": -2,
+    "games": 67
+   },
+   "Adeptus Custodes": {
+    "wr": 48.5,
+    "diff": -3,
+    "games": 101
+   },
+   "Thousand Sons": {
+    "wr": 46.5,
+    "diff": 1,
+    "games": 43
+   },
+   "Necrons": {
+    "wr": 46.3,
+    "diff": -7,
+    "games": 67
+   },
+   "World Eaters": {
+    "wr": 46.2,
+    "diff": -3,
+    "games": 65
+   },
+   "Adepta Sororitas": {
+    "wr": 45.5,
+    "diff": -8,
+    "games": 22
+   },
+   "Space Marines": {
+    "wr": 45.5,
+    "diff": 0,
+    "games": 121
+   },
+   "T'au Empire": {
+    "wr": 44.0,
+    "diff": -7,
+    "games": 50
+   },
+   "Aeldari": {
+    "wr": 43.5,
+    "diff": -5,
+    "games": 46
+   },
+   "Dark Angels": {
+    "wr": 43.4,
+    "diff": -10,
+    "games": 53
+   },
+   "Imperial Knights": {
+    "wr": 43.2,
+    "diff": -6,
+    "games": 44
+   },
+   "Grey Knights": {
+    "wr": 42.9,
+    "diff": 3,
+    "games": 21
+   },
+   "Drukhari": {
+    "wr": 41.7,
+    "diff": -4,
+    "games": 36
+   },
+   "Tyranids": {
+    "wr": 41.7,
+    "diff": -7,
+    "games": 72
+   },
+   "Blood Angels": {
+    "wr": 40.0,
+    "diff": -19,
+    "games": 30
+   },
+   "Black Templars": {
+    "wr": 38.7,
+    "diff": -9,
+    "games": 31
+   },
+   "Chaos Knights": {
+    "wr": 37.5,
+    "diff": -11,
+    "games": 56
+   },
+   "Orks": {
+    "wr": 37.5,
+    "diff": -4,
+    "games": 80
+   },
+   "Chaos Daemons": {
+    "wr": 36.8,
+    "diff": -7,
+    "games": 38
+   },
+   "Genestealer Cults": {
+    "wr": 30.8,
+    "diff": -16,
+    "games": 26
+   }
+  },
+  "Black Templars": {
+   "Space Wolves": {
+    "wr": 63.3,
+    "diff": 10,
+    "games": 30
+   },
+   "Chaos Space Marines": {
+    "wr": 62.5,
+    "diff": 6,
+    "games": 32
+   },
+   "Adepta Sororitas": {
+    "wr": 61.9,
+    "diff": 19,
+    "games": 21
+   },
+   "Astra Militarum": {
+    "wr": 61.3,
+    "diff": 9,
+    "games": 31
+   },
+   "Dark Angels": {
+    "wr": 58.1,
+    "diff": 1,
+    "games": 31
+   },
+   "Thousand Sons": {
+    "wr": 57.1,
+    "diff": -2,
+    "games": 14
+   },
+   "Chaos Daemons": {
+    "wr": 55.0,
+    "diff": 0,
+    "games": 20
+   },
+   "Tyranids": {
+    "wr": 53.6,
+    "diff": 3,
+    "games": 56
+   },
+   "Emperor's Children": {
+    "wr": 53.3,
+    "diff": -2,
+    "games": 30
+   },
+   "Leagues of Votann": {
+    "wr": 52.6,
+    "diff": 3,
+    "games": 19
+   },
+   "World Eaters": {
+    "wr": 48.9,
+    "diff": 7,
+    "games": 47
+   },
+   "Necrons": {
+    "wr": 48.7,
+    "diff": 3,
+    "games": 37
+   },
+   "Imperial Knights": {
+    "wr": 48.0,
+    "diff": -6,
+    "games": 25
+   },
+   "Aeldari": {
+    "wr": 47.6,
+    "diff": -5,
+    "games": 21
+   },
+   "Adeptus Custodes": {
+    "wr": 47.6,
+    "diff": -3,
+    "games": 82
+   },
+   "Grey Knights": {
+    "wr": 47.1,
+    "diff": -12,
+    "games": 17
+   },
+   "T'au Empire": {
+    "wr": 44.8,
+    "diff": 4,
+    "games": 29
+   },
+   "Death Guard": {
+    "wr": 44.4,
+    "diff": -6,
+    "games": 27
+   },
+   "Space Marines": {
+    "wr": 43.8,
+    "diff": 0,
+    "games": 64
+   },
+   "Adeptus Mechanicus": {
+    "wr": 42.1,
+    "diff": -7,
+    "games": 19
+   },
+   "Blood Angels": {
+    "wr": 41.2,
+    "diff": -6,
+    "games": 17
+   },
+   "Genestealer Cults": {
+    "wr": 40.0,
+    "diff": -12,
+    "games": 15
+   },
+   "Drukhari": {
+    "wr": 39.1,
+    "diff": -8,
+    "games": 23
+   },
+   "Orks": {
+    "wr": 37.5,
+    "diff": -4,
+    "games": 64
+   },
+   "Chaos Knights": {
+    "wr": 30.0,
+    "diff": -17,
+    "games": 20
+   }
+  },
+  "Blood Angels": {
+   "Thousand Sons": {
+    "wr": 62.5,
+    "diff": 7,
+    "games": 24
+   },
+   "Genestealer Cults": {
+    "wr": 61.5,
+    "diff": 6,
+    "games": 13
+   },
+   "Astra Militarum": {
+    "wr": 60.0,
+    "diff": 19,
+    "games": 30
+   },
+   "Black Templars": {
+    "wr": 58.8,
+    "diff": 6,
+    "games": 17
+   },
+   "Emperor's Children": {
+    "wr": 56.3,
+    "diff": 3,
+    "games": 32
+   },
+   "Dark Angels": {
+    "wr": 54.2,
+    "diff": 5,
+    "games": 59
+   },
+   "Death Guard": {
+    "wr": 53.9,
+    "diff": 1,
+    "games": 52
+   },
+   "T'au Empire": {
+    "wr": 52.8,
+    "diff": 10,
+    "games": 36
+   },
+   "Chaos Space Marines": {
+    "wr": 52.0,
+    "diff": 3,
+    "games": 50
+   },
+   "World Eaters": {
+    "wr": 52.0,
+    "diff": -1,
+    "games": 75
+   },
+   "Leagues of Votann": {
+    "wr": 51.7,
+    "diff": 7,
+    "games": 29
+   },
+   "Adeptus Mechanicus": {
+    "wr": 50.0,
+    "diff": -5,
+    "games": 24
+   },
+   "Orks": {
+    "wr": 50.0,
+    "diff": -5,
+    "games": 86
+   },
+   "Space Marines": {
+    "wr": 49.3,
+    "diff": -2,
+    "games": 134
+   },
+   "Adeptus Custodes": {
+    "wr": 48.8,
+    "diff": -2,
+    "games": 127
+   },
+   "Drukhari": {
+    "wr": 48.4,
+    "diff": -7,
+    "games": 31
+   },
+   "Adepta Sororitas": {
+    "wr": 46.9,
+    "diff": -1,
+    "games": 32
+   },
+   "Chaos Knights": {
+    "wr": 45.2,
+    "diff": -6,
+    "games": 31
+   },
+   "Tyranids": {
+    "wr": 43.3,
+    "diff": -10,
+    "games": 67
+   },
+   "Space Wolves": {
+    "wr": 41.5,
+    "diff": -3,
+    "games": 41
+   },
+   "Aeldari": {
+    "wr": 37.8,
+    "diff": -8,
+    "games": 37
+   },
+   "Imperial Knights": {
+    "wr": 37.1,
+    "diff": -11,
+    "games": 35
+   },
+   "Necrons": {
+    "wr": 34.2,
+    "diff": -8,
+    "games": 76
+   },
+   "Grey Knights": {
+    "wr": 33.3,
+    "diff": -16,
+    "games": 24
+   },
+   "Chaos Daemons": {
+    "wr": 31.0,
+    "diff": -13,
+    "games": 29
+   }
+  },
+  "Chaos Daemons": {
+   "Blood Angels": {
+    "wr": 69.0,
+    "diff": 13,
+    "games": 29
+   },
+   "Grey Knights": {
+    "wr": 68.4,
+    "diff": 20,
+    "games": 19
+   },
+   "Astra Militarum": {
+    "wr": 63.2,
+    "diff": 7,
+    "games": 38
+   },
+   "Thousand Sons": {
+    "wr": 63.0,
+    "diff": 12,
+    "games": 27
+   },
+   "Space Wolves": {
+    "wr": 60.6,
+    "diff": 9,
+    "games": 33
+   },
+   "Aeldari": {
+    "wr": 59.1,
+    "diff": 7,
+    "games": 44
+   },
+   "T'au Empire": {
+    "wr": 57.5,
+    "diff": 8,
+    "games": 47
+   },
+   "Space Marines": {
+    "wr": 56.9,
+    "diff": 3,
+    "games": 102
+   },
+   "Chaos Space Marines": {
+    "wr": 56.8,
+    "diff": -2,
+    "games": 37
+   },
+   "Necrons": {
+    "wr": 55.7,
+    "diff": 9,
+    "games": 61
+   },
+   "Emperor's Children": {
+    "wr": 55.6,
+    "diff": 6,
+    "games": 36
+   },
+   "Chaos Knights": {
+    "wr": 55.0,
+    "diff": 5,
+    "games": 40
+   },
+   "Tyranids": {
+    "wr": 54.9,
+    "diff": 1,
+    "games": 71
+   },
+   "Drukhari": {
+    "wr": 54.6,
+    "diff": 8,
+    "games": 22
+   },
+   "World Eaters": {
+    "wr": 53.5,
+    "diff": -3,
+    "games": 43
+   },
+   "Death Guard": {
+    "wr": 50.0,
+    "diff": -1,
+    "games": 48
+   },
+   "Leagues of Votann": {
+    "wr": 46.2,
+    "diff": -1,
+    "games": 26
+   },
+   "Black Templars": {
+    "wr": 45.0,
+    "diff": 0,
+    "games": 20
+   },
+   "Adeptus Custodes": {
+    "wr": 44.9,
+    "diff": 4,
+    "games": 98
+   },
+   "Dark Angels": {
+    "wr": 44.4,
+    "diff": -4,
+    "games": 63
+   },
+   "Imperial Knights": {
+    "wr": 43.3,
+    "diff": -9,
+    "games": 30
+   },
+   "Adeptus Mechanicus": {
+    "wr": 42.9,
+    "diff": -3,
+    "games": 21
+   },
+   "Genestealer Cults": {
+    "wr": 41.9,
+    "diff": -17,
+    "games": 31
+   },
+   "Orks": {
+    "wr": 40.3,
+    "diff": -10,
+    "games": 67
+   },
+   "Adepta Sororitas": {
+    "wr": 29.6,
+    "diff": -7,
+    "games": 27
+   }
+  },
+  "Chaos Knights": {
+   "Black Templars": {
+    "wr": 70.0,
+    "diff": 17,
+    "games": 20
+   },
+   "Aeldari": {
+    "wr": 67.7,
+    "diff": 13,
+    "games": 31
+   },
+   "Grey Knights": {
+    "wr": 64.3,
+    "diff": 9,
+    "games": 14
+   },
+   "Astra Militarum": {
+    "wr": 62.5,
+    "diff": 11,
+    "games": 56
+   },
+   "Space Marines": {
+    "wr": 58.8,
+    "diff": 5,
+    "games": 102
+   },
+   "Space Wolves": {
+    "wr": 56.0,
+    "diff": 13,
+    "games": 25
+   },
+   "Thousand Sons": {
+    "wr": 56.0,
+    "diff": 9,
+    "games": 25
+   },
+   "Dark Angels": {
+    "wr": 55.2,
+    "diff": -2,
+    "games": 67
+   },
+   "Blood Angels": {
+    "wr": 54.8,
+    "diff": 6,
+    "games": 31
+   },
+   "Emperor's Children": {
+    "wr": 53.7,
+    "diff": 3,
+    "games": 41
+   },
+   "Adepta Sororitas": {
+    "wr": 52.8,
+    "diff": 2,
+    "games": 36
+   },
+   "T'au Empire": {
+    "wr": 51.8,
+    "diff": 8,
+    "games": 56
+   },
+   "Chaos Space Marines": {
+    "wr": 50.9,
+    "diff": -1,
+    "games": 57
+   },
+   "Tyranids": {
+    "wr": 50.8,
+    "diff": 0,
+    "games": 63
+   },
+   "Orks": {
+    "wr": 50.7,
+    "diff": 0,
+    "games": 75
+   },
+   "Necrons": {
+    "wr": 49.3,
+    "diff": 1,
+    "games": 69
+   },
+   "Drukhari": {
+    "wr": 48.4,
+    "diff": -4,
+    "games": 31
+   },
+   "Adeptus Custodes": {
+    "wr": 47.6,
+    "diff": -1,
+    "games": 105
+   },
+   "Death Guard": {
+    "wr": 46.2,
+    "diff": 3,
+    "games": 52
+   },
+   "Leagues of Votann": {
+    "wr": 45.5,
+    "diff": -5,
+    "games": 33
+   },
+   "Chaos Daemons": {
+    "wr": 45.0,
+    "diff": -5,
+    "games": 40
+   },
+   "Imperial Knights": {
+    "wr": 44.4,
+    "diff": -18,
+    "games": 27
+   },
+   "World Eaters": {
+    "wr": 38.3,
+    "diff": -9,
+    "games": 60
+   },
+   "Adeptus Mechanicus": {
+    "wr": 36.4,
+    "diff": -4,
+    "games": 22
+   },
+   "Genestealer Cults": {
+    "wr": 25.0,
+    "diff": -18,
+    "games": 24
+   }
+  },
+  "Chaos Space Marines": {
+   "Grey Knights": {
+    "wr": 59.3,
+    "diff": 6,
+    "games": 27
+   },
+   "Deathwatch": {
+    "wr": 58.3,
+    "diff": 13,
+    "games": 12
+   },
+   "Genestealer Cults": {
+    "wr": 58.3,
+    "diff": 0,
+    "games": 48
+   },
+   "Astra Militarum": {
+    "wr": 50.8,
+    "diff": 2,
+    "games": 67
+   },
+   "Orks": {
+    "wr": 50.4,
+    "diff": -2,
+    "games": 127
+   },
+   "Adeptus Mechanicus": {
+    "wr": 50.0,
+    "diff": 0,
+    "games": 46
+   },
+   "Chaos Knights": {
+    "wr": 49.1,
+    "diff": 1,
+    "games": 57
+   },
+   "World Eaters": {
+    "wr": 48.9,
+    "diff": -3,
+    "games": 94
+   },
+   "Thousand Sons": {
+    "wr": 48.2,
+    "diff": 3,
+    "games": 54
+   },
+   "Blood Angels": {
+    "wr": 48.0,
+    "diff": -3,
+    "games": 50
+   },
+   "T'au Empire": {
+    "wr": 47.8,
+    "diff": 2,
+    "games": 67
+   },
+   "Necrons": {
+    "wr": 47.4,
+    "diff": -2,
+    "games": 116
+   },
+   "Imperial Knights": {
+    "wr": 46.6,
+    "diff": 4,
+    "games": 58
+   },
+   "Leagues of Votann": {
+    "wr": 46.0,
+    "diff": -3,
+    "games": 50
+   },
+   "Adepta Sororitas": {
+    "wr": 45.0,
+    "diff": -4,
+    "games": 40
+   },
+   "Drukhari": {
+    "wr": 44.4,
+    "diff": -4,
+    "games": 45
+   },
+   "Dark Angels": {
+    "wr": 44.3,
+    "diff": -7,
+    "games": 106
+   },
+   "Aeldari": {
+    "wr": 44.2,
+    "diff": -3,
+    "games": 52
+   },
+   "Space Marines": {
+    "wr": 43.4,
+    "diff": -7,
+    "games": 196
+   },
+   "Chaos Daemons": {
+    "wr": 43.2,
+    "diff": 2,
+    "games": 37
+   },
+   "Space Wolves": {
+    "wr": 43.1,
+    "diff": -2,
+    "games": 58
+   },
+   "Emperor's Children": {
+    "wr": 40.9,
+    "diff": -9,
+    "games": 66
+   },
+   "Adeptus Custodes": {
+    "wr": 39.0,
+    "diff": -10,
+    "games": 172
+   },
+   "Tyranids": {
+    "wr": 38.5,
+    "diff": -6,
+    "games": 96
+   },
+   "Black Templars": {
+    "wr": 37.5,
+    "diff": -6,
+    "games": 32
+   },
+   "Death Guard": {
+    "wr": 37.3,
+    "diff": -12,
+    "games": 75
+   }
+  },
+  "Dark Angels": {
+   "Deathwatch": {
+    "wr": 83.3,
+    "diff": 30,
+    "games": 12
+   },
+   "Adepta Sororitas": {
+    "wr": 61.8,
+    "diff": 9,
+    "games": 55
+   },
+   "Necrons": {
+    "wr": 60.2,
+    "diff": 9,
+    "games": 113
+   },
+   "Death Guard": {
+    "wr": 58.1,
+    "diff": 6,
+    "games": 105
+   },
+   "Adeptus Mechanicus": {
+    "wr": 57.6,
+    "diff": 6,
+    "games": 59
+   },
+   "Thousand Sons": {
+    "wr": 57.1,
+    "diff": 8,
+    "games": 35
+   },
+   "Astra Militarum": {
+    "wr": 56.6,
+    "diff": 10,
+    "games": 53
+   },
+   "Drukhari": {
+    "wr": 56.4,
+    "diff": 6,
+    "games": 39
+   },
+   "Chaos Space Marines": {
+    "wr": 55.7,
+    "diff": 7,
+    "games": 106
+   },
+   "Chaos Daemons": {
+    "wr": 55.6,
+    "diff": 4,
+    "games": 63
+   },
+   "T'au Empire": {
+    "wr": 54.7,
+    "diff": 6,
+    "games": 75
+   },
+   "Space Wolves": {
+    "wr": 52.8,
+    "diff": 2,
+    "games": 72
+   },
+   "Space Marines": {
+    "wr": 52.4,
+    "diff": 4,
+    "games": 206
+   },
+   "Adeptus Custodes": {
+    "wr": 52.0,
+    "diff": 5,
+    "games": 196
+   },
+   "Leagues of Votann": {
+    "wr": 51.6,
+    "diff": 4,
+    "games": 64
+   },
+   "Imperial Knights": {
+    "wr": 50.0,
+    "diff": 6,
+    "games": 50
+   },
+   "World Eaters": {
+    "wr": 49.7,
+    "diff": -2,
+    "games": 153
+   },
+   "Orks": {
+    "wr": 49.0,
+    "diff": 3,
+    "games": 143
+   },
+   "Aeldari": {
+    "wr": 48.2,
+    "diff": -1,
+    "games": 56
+   },
+   "Tyranids": {
+    "wr": 46.5,
+    "diff": -3,
+    "games": 99
+   },
+   "Emperor's Children": {
+    "wr": 45.9,
+    "diff": 0,
+    "games": 61
+   },
+   "Blood Angels": {
+    "wr": 45.8,
+    "diff": -5,
+    "games": 59
+   },
+   "Grey Knights": {
+    "wr": 45.0,
+    "diff": 2,
+    "games": 40
+   },
+   "Chaos Knights": {
+    "wr": 44.8,
+    "diff": 2,
+    "games": 67
+   },
+   "Black Templars": {
+    "wr": 41.9,
+    "diff": -1,
+    "games": 31
+   },
+   "Genestealer Cults": {
+    "wr": 40.0,
+    "diff": -3,
+    "games": 35
+   }
+  },
+  "Death Guard": {
+   "Adeptus Mechanicus": {
+    "wr": 66.7,
+    "diff": 16,
+    "games": 48
+   },
+   "Chaos Space Marines": {
+    "wr": 62.7,
+    "diff": 12,
+    "games": 75
+   },
+   "Aeldari": {
+    "wr": 59.7,
+    "diff": 6,
+    "games": 57
+   },
+   "Space Wolves": {
+    "wr": 58.8,
+    "diff": 6,
+    "games": 68
+   },
+   "Grey Knights": {
+    "wr": 56.4,
+    "diff": 9,
+    "games": 39
+   },
+   "World Eaters": {
+    "wr": 56.1,
+    "diff": 4,
+    "games": 107
+   },
+   "Thousand Sons": {
+    "wr": 56.0,
+    "diff": 0,
+    "games": 25
+   },
+   "Black Templars": {
+    "wr": 55.6,
+    "diff": 6,
+    "games": 27
+   },
+   "Adepta Sororitas": {
+    "wr": 54.4,
+    "diff": 2,
+    "games": 57
+   },
+   "Chaos Knights": {
+    "wr": 53.9,
+    "diff": -3,
+    "games": 52
+   },
+   "Imperial Knights": {
+    "wr": 53.2,
+    "diff": -2,
+    "games": 47
+   },
+   "Astra Militarum": {
+    "wr": 50.0,
+    "diff": -2,
+    "games": 54
+   },
+   "Chaos Daemons": {
+    "wr": 50.0,
+    "diff": 1,
+    "games": 48
+   },
+   "Tyranids": {
+    "wr": 48.8,
+    "diff": -2,
+    "games": 86
+   },
+   "Necrons": {
+    "wr": 48.5,
+    "diff": -6,
+    "games": 103
+   },
+   "Blood Angels": {
+    "wr": 46.2,
+    "diff": -1,
+    "games": 52
+   },
+   "T'au Empire": {
+    "wr": 45.6,
+    "diff": 0,
+    "games": 57
+   },
+   "Adeptus Custodes": {
+    "wr": 45.0,
+    "diff": -4,
+    "games": 189
+   },
+   "Genestealer Cults": {
+    "wr": 44.8,
+    "diff": -10,
+    "games": 29
+   },
+   "Space Marines": {
+    "wr": 44.0,
+    "diff": -4,
+    "games": 175
+   },
+   "Orks": {
+    "wr": 43.0,
+    "diff": -6,
+    "games": 121
+   },
+   "Dark Angels": {
+    "wr": 41.9,
+    "diff": -6,
+    "games": 105
+   },
+   "Leagues of Votann": {
+    "wr": 41.3,
+    "diff": -5,
+    "games": 46
+   },
+   "Emperor's Children": {
+    "wr": 39.0,
+    "diff": -7,
+    "games": 59
+   },
+   "Drukhari": {
+    "wr": 37.8,
+    "diff": -5,
+    "games": 37
+   }
+  },
+  "Deathwatch": {
+   "T'au Empire": {
+    "wr": 73.3,
+    "diff": 26,
+    "games": 15
+   },
+   "World Eaters": {
+    "wr": 63.6,
+    "diff": 1,
+    "games": 11
+   },
+   "Adeptus Custodes": {
+    "wr": 50.0,
+    "diff": -4,
+    "games": 12
+   },
+   "Tyranids": {
+    "wr": 50.0,
+    "diff": -9,
+    "games": 10
+   },
+   "Space Marines": {
+    "wr": 46.7,
+    "diff": -9,
+    "games": 15
+   },
+   "Necrons": {
+    "wr": 46.2,
+    "diff": 10,
+    "games": 13
+   },
+   "Chaos Space Marines": {
+    "wr": 41.7,
+    "diff": -13,
+    "games": 12
+   },
+   "Orks": {
+    "wr": 23.1,
+    "diff": -22,
+    "games": 13
+   },
+   "Dark Angels": {
+    "wr": 16.7,
+    "diff": -30,
+    "games": 12
+   }
+  },
+  "Drukhari": {
+   "Grey Knights": {
+    "wr": 66.7,
+    "diff": 5,
+    "games": 18
+   },
+   "Death Guard": {
+    "wr": 62.2,
+    "diff": 5,
+    "games": 37
+   },
+   "Leagues of Votann": {
+    "wr": 61.5,
+    "diff": 7,
+    "games": 26
+   },
+   "World Eaters": {
+    "wr": 61.4,
+    "diff": 6,
+    "games": 44
+   },
+   "Black Templars": {
+    "wr": 60.9,
+    "diff": 8,
+    "games": 23
+   },
+   "Necrons": {
+    "wr": 60.7,
+    "diff": 12,
+    "games": 56
+   },
+   "Aeldari": {
+    "wr": 59.1,
+    "diff": 1,
+    "games": 22
+   },
+   "Astra Militarum": {
+    "wr": 58.3,
+    "diff": 4,
+    "games": 36
+   },
+   "Adeptus Custodes": {
+    "wr": 56.3,
+    "diff": 6,
+    "games": 71
+   },
+   "Chaos Space Marines": {
+    "wr": 55.6,
+    "diff": 4,
+    "games": 45
+   },
+   "Blood Angels": {
+    "wr": 51.6,
+    "diff": 7,
+    "games": 31
+   },
+   "Chaos Knights": {
+    "wr": 51.6,
+    "diff": 4,
+    "games": 31
+   },
+   "Imperial Knights": {
+    "wr": 50.0,
+    "diff": 1,
+    "games": 20
+   },
+   "T'au Empire": {
+    "wr": 50.0,
+    "diff": 1,
+    "games": 32
+   },
+   "Adepta Sororitas": {
+    "wr": 45.5,
+    "diff": -3,
+    "games": 11
+   },
+   "Chaos Daemons": {
+    "wr": 45.5,
+    "diff": -8,
+    "games": 22
+   },
+   "Emperor's Children": {
+    "wr": 45.5,
+    "diff": -3,
+    "games": 22
+   },
+   "Space Marines": {
+    "wr": 44.1,
+    "diff": -5,
+    "games": 59
+   },
+   "Tyranids": {
+    "wr": 43.8,
+    "diff": -3,
+    "games": 48
+   },
+   "Dark Angels": {
+    "wr": 43.6,
+    "diff": -6,
+    "games": 39
+   },
+   "Orks": {
+    "wr": 40.0,
+    "diff": -4,
+    "games": 55
+   },
+   "Adeptus Mechanicus": {
+    "wr": 38.5,
+    "diff": -10,
+    "games": 13
+   },
+   "Genestealer Cults": {
+    "wr": 38.1,
+    "diff": -14,
+    "games": 21
+   },
+   "Space Wolves": {
+    "wr": 33.3,
+    "diff": -17,
+    "games": 21
+   },
+   "Thousand Sons": {
+    "wr": 33.3,
+    "diff": -17,
+    "games": 18
+   }
+  },
+  "Emperor's Children": {
+   "Death Guard": {
+    "wr": 61.0,
+    "diff": 7,
+    "games": 59
+   },
+   "Chaos Space Marines": {
+    "wr": 59.1,
+    "diff": 9,
+    "games": 66
+   },
+   "Adepta Sororitas": {
+    "wr": 58.8,
+    "diff": 11,
+    "games": 34
+   },
+   "Tyranids": {
+    "wr": 55.3,
+    "diff": 6,
+    "games": 47
+   },
+   "Drukhari": {
+    "wr": 54.6,
+    "diff": 3,
+    "games": 22
+   },
+   "Dark Angels": {
+    "wr": 54.1,
+    "diff": 0,
+    "games": 61
+   },
+   "Necrons": {
+    "wr": 52.1,
+    "diff": -1,
+    "games": 71
+   },
+   "Grey Knights": {
+    "wr": 52.0,
+    "diff": 2,
+    "games": 25
+   },
+   "World Eaters": {
+    "wr": 50.8,
+    "diff": 2,
+    "games": 65
+   },
+   "Imperial Knights": {
+    "wr": 50.0,
+    "diff": 2,
+    "games": 36
+   },
+   "Space Wolves": {
+    "wr": 50.0,
+    "diff": -1,
+    "games": 38
+   },
+   "Adeptus Custodes": {
+    "wr": 49.5,
+    "diff": 6,
+    "games": 103
+   },
+   "Space Marines": {
+    "wr": 47.5,
+    "diff": 0,
+    "games": 118
+   },
+   "Genestealer Cults": {
+    "wr": 47.2,
+    "diff": -6,
+    "games": 36
+   },
+   "Black Templars": {
+    "wr": 46.7,
+    "diff": 2,
+    "games": 30
+   },
+   "Thousand Sons": {
+    "wr": 46.7,
+    "diff": -6,
+    "games": 30
+   },
+   "Chaos Knights": {
+    "wr": 46.3,
+    "diff": -3,
+    "games": 41
+   },
+   "Orks": {
+    "wr": 45.9,
+    "diff": -3,
+    "games": 98
+   },
+   "Adeptus Mechanicus": {
+    "wr": 44.8,
+    "diff": 4,
+    "games": 29
+   },
+   "Chaos Daemons": {
+    "wr": 44.4,
+    "diff": -6,
+    "games": 36
+   },
+   "Aeldari": {
+    "wr": 43.8,
+    "diff": 0,
+    "games": 32
+   },
+   "Blood Angels": {
+    "wr": 43.8,
+    "diff": -3,
+    "games": 32
+   },
+   "Astra Militarum": {
+    "wr": 40.0,
+    "diff": 7,
+    "games": 35
+   },
+   "Leagues of Votann": {
+    "wr": 37.5,
+    "diff": -2,
+    "games": 24
+   },
+   "T'au Empire": {
+    "wr": 37.5,
+    "diff": -6,
+    "games": 48
+   }
+  },
+  "Genestealer Cults": {
+   "Imperial Knights": {
+    "wr": 88.9,
+    "diff": 24,
+    "games": 27
+   },
+   "Chaos Knights": {
+    "wr": 75.0,
+    "diff": 18,
+    "games": 24
+   },
+   "Astra Militarum": {
+    "wr": 69.2,
+    "diff": 16,
+    "games": 26
+   },
+   "World Eaters": {
+    "wr": 67.4,
+    "diff": 8,
+    "games": 43
+   },
+   "Adeptus Custodes": {
+    "wr": 67.2,
+    "diff": 9,
+    "games": 67
+   },
+   "Adepta Sororitas": {
+    "wr": 64.7,
+    "diff": 3,
+    "games": 17
+   },
+   "Drukhari": {
+    "wr": 61.9,
+    "diff": 14,
+    "games": 21
+   },
+   "Tyranids": {
+    "wr": 60.8,
+    "diff": 6,
+    "games": 51
+   },
+   "Space Marines": {
+    "wr": 60.5,
+    "diff": 5,
+    "games": 76
+   },
+   "Black Templars": {
+    "wr": 60.0,
+    "diff": 12,
+    "games": 15
+   },
+   "Dark Angels": {
+    "wr": 60.0,
+    "diff": 3,
+    "games": 35
+   },
+   "Thousand Sons": {
+    "wr": 58.3,
+    "diff": 6,
+    "games": 24
+   },
+   "Chaos Daemons": {
+    "wr": 58.1,
+    "diff": 17,
+    "games": 31
+   },
+   "Aeldari": {
+    "wr": 57.9,
+    "diff": 11,
+    "games": 19
+   },
+   "Orks": {
+    "wr": 56.6,
+    "diff": 5,
+    "games": 53
+   },
+   "Necrons": {
+    "wr": 56.4,
+    "diff": 7,
+    "games": 39
+   },
+   "Space Wolves": {
+    "wr": 55.6,
+    "diff": 8,
+    "games": 18
+   },
+   "Death Guard": {
+    "wr": 55.2,
+    "diff": 10,
+    "games": 29
+   },
+   "Emperor's Children": {
+    "wr": 52.8,
+    "diff": 6,
+    "games": 36
+   },
+   "T'au Empire": {
+    "wr": 45.7,
+    "diff": 4,
+    "games": 35
+   },
+   "Leagues of Votann": {
+    "wr": 45.5,
+    "diff": 0,
+    "games": 22
+   },
+   "Adeptus Mechanicus": {
+    "wr": 44.4,
+    "diff": 8,
+    "games": 18
+   },
+   "Chaos Space Marines": {
+    "wr": 41.7,
+    "diff": 0,
+    "games": 48
+   },
+   "Blood Angels": {
+    "wr": 38.5,
+    "diff": -6,
+    "games": 13
+   }
+  },
+  "Grey Knights": {
+   "Blood Angels": {
+    "wr": 66.7,
+    "diff": 16,
+    "games": 24
+   },
+   "Tyranids": {
+    "wr": 60.6,
+    "diff": 4,
+    "games": 33
+   },
+   "Adeptus Mechanicus": {
+    "wr": 58.8,
+    "diff": 8,
+    "games": 17
+   },
+   "Thousand Sons": {
+    "wr": 57.9,
+    "diff": 0,
+    "games": 19
+   },
+   "Astra Militarum": {
+    "wr": 57.1,
+    "diff": -3,
+    "games": 21
+   },
+   "Dark Angels": {
+    "wr": 55.0,
+    "diff": -2,
+    "games": 40
+   },
+   "World Eaters": {
+    "wr": 55.0,
+    "diff": -2,
+    "games": 40
+   },
+   "Space Wolves": {
+    "wr": 54.6,
+    "diff": 1,
+    "games": 33
+   },
+   "Adeptus Custodes": {
+    "wr": 53.3,
+    "diff": 4,
+    "games": 75
+   },
+   "Black Templars": {
+    "wr": 52.9,
+    "diff": 12,
+    "games": 17
+   },
+   "T'au Empire": {
+    "wr": 48.6,
+    "diff": -5,
+    "games": 35
+   },
+   "Orks": {
+    "wr": 48.1,
+    "diff": -4,
+    "games": 52
+   },
+   "Emperor's Children": {
+    "wr": 48.0,
+    "diff": -2,
+    "games": 25
+   },
+   "Adepta Sororitas": {
+    "wr": 47.6,
+    "diff": 1,
+    "games": 21
+   },
+   "Space Marines": {
+    "wr": 46.3,
+    "diff": -5,
+    "games": 67
+   },
+   "Necrons": {
+    "wr": 45.5,
+    "diff": -2,
+    "games": 33
+   },
+   "Death Guard": {
+    "wr": 43.6,
+    "diff": -9,
+    "games": 39
+   },
+   "Leagues of Votann": {
+    "wr": 42.9,
+    "diff": 2,
+    "games": 14
+   },
+   "Chaos Space Marines": {
+    "wr": 40.7,
+    "diff": -6,
+    "games": 27
+   },
+   "Chaos Knights": {
+    "wr": 35.7,
+    "diff": -9,
+    "games": 14
+   },
+   "Drukhari": {
+    "wr": 33.3,
+    "diff": -5,
+    "games": 18
+   },
+   "Imperial Knights": {
+    "wr": 33.3,
+    "diff": -17,
+    "games": 18
+   },
+   "Chaos Daemons": {
+    "wr": 31.6,
+    "diff": -20,
+    "games": 19
+   },
+   "Aeldari": {
+    "wr": 28.6,
+    "diff": -14,
+    "games": 21
+   }
+  },
+  "Imperial Agents": {
+   "Orks": {
+    "wr": 45.5,
+    "diff": -11,
+    "games": 11
+   }
+  },
+  "Imperial Knights": {
+   "Grey Knights": {
+    "wr": 66.7,
+    "diff": 17,
+    "games": 18
+   },
+   "Blood Angels": {
+    "wr": 62.9,
+    "diff": 11,
+    "games": 35
+   },
+   "Tyranids": {
+    "wr": 60.7,
+    "diff": 4,
+    "games": 56
+   },
+   "Adeptus Custodes": {
+    "wr": 58.2,
+    "diff": 6,
+    "games": 98
+   },
+   "Space Marines": {
+    "wr": 57.6,
+    "diff": 10,
+    "games": 99
+   },
+   "Adepta Sororitas": {
+    "wr": 57.1,
+    "diff": 0,
+    "games": 21
+   },
+   "Astra Militarum": {
+    "wr": 56.8,
+    "diff": 6,
+    "games": 44
+   },
+   "Chaos Daemons": {
+    "wr": 56.7,
+    "diff": 9,
+    "games": 30
+   },
+   "Chaos Knights": {
+    "wr": 55.6,
+    "diff": 18,
+    "games": 27
+   },
+   "Chaos Space Marines": {
+    "wr": 53.5,
+    "diff": -4,
+    "games": 58
+   },
+   "Black Templars": {
+    "wr": 52.0,
+    "diff": 6,
+    "games": 25
+   },
+   "Dark Angels": {
+    "wr": 50.0,
+    "diff": -6,
+    "games": 50
+   },
+   "Drukhari": {
+    "wr": 50.0,
+    "diff": -1,
+    "games": 20
+   },
+   "Emperor's Children": {
+    "wr": 50.0,
+    "diff": -2,
+    "games": 36
+   },
+   "Thousand Sons": {
+    "wr": 48.0,
+    "diff": 9,
+    "games": 25
+   },
+   "Necrons": {
+    "wr": 47.6,
+    "diff": 1,
+    "games": 63
+   },
+   "Death Guard": {
+    "wr": 46.8,
+    "diff": 2,
+    "games": 47
+   },
+   "Adeptus Mechanicus": {
+    "wr": 46.7,
+    "diff": -5,
+    "games": 15
+   },
+   "Leagues of Votann": {
+    "wr": 41.7,
+    "diff": -9,
+    "games": 24
+   },
+   "World Eaters": {
+    "wr": 41.7,
+    "diff": -7,
+    "games": 72
+   },
+   "Orks": {
+    "wr": 35.1,
+    "diff": -17,
+    "games": 77
+   },
+   "Aeldari": {
+    "wr": 34.8,
+    "diff": -11,
+    "games": 23
+   },
+   "T'au Empire": {
+    "wr": 34.2,
+    "diff": -16,
+    "games": 38
+   },
+   "Space Wolves": {
+    "wr": 32.3,
+    "diff": -7,
+    "games": 31
+   },
+   "Genestealer Cults": {
+    "wr": 11.1,
+    "diff": -24,
+    "games": 27
+   }
+  },
+  "Leagues of Votann": {
+   "Adeptus Mechanicus": {
+    "wr": 72.0,
+    "diff": 6,
+    "games": 25
+   },
+   "Thousand Sons": {
+    "wr": 63.6,
+    "diff": 9,
+    "games": 11
+   },
+   "Emperor's Children": {
+    "wr": 62.5,
+    "diff": 2,
+    "games": 24
+   },
+   "Adepta Sororitas": {
+    "wr": 60.7,
+    "diff": 0,
+    "games": 28
+   },
+   "World Eaters": {
+    "wr": 60.0,
+    "diff": 1,
+    "games": 50
+   },
+   "Death Guard": {
+    "wr": 58.7,
+    "diff": 5,
+    "games": 46
+   },
+   "Imperial Knights": {
+    "wr": 58.3,
+    "diff": 9,
+    "games": 24
+   },
+   "Grey Knights": {
+    "wr": 57.1,
+    "diff": -2,
+    "games": 14
+   },
+   "Chaos Knights": {
+    "wr": 54.6,
+    "diff": 5,
+    "games": 33
+   },
+   "Genestealer Cults": {
+    "wr": 54.6,
+    "diff": 0,
+    "games": 22
+   },
+   "Chaos Space Marines": {
+    "wr": 54.0,
+    "diff": 3,
+    "games": 50
+   },
+   "Adeptus Custodes": {
+    "wr": 53.9,
+    "diff": 5,
+    "games": 89
+   },
+   "Chaos Daemons": {
+    "wr": 53.9,
+    "diff": 1,
+    "games": 26
+   },
+   "Space Wolves": {
+    "wr": 52.9,
+    "diff": 8,
+    "games": 34
+   },
+   "Tyranids": {
+    "wr": 52.8,
+    "diff": -8,
+    "games": 53
+   },
+   "Dark Angels": {
+    "wr": 48.4,
+    "diff": -4,
+    "games": 64
+   },
+   "Blood Angels": {
+    "wr": 48.3,
+    "diff": -7,
+    "games": 29
+   },
+   "Black Templars": {
+    "wr": 47.4,
+    "diff": -3,
+    "games": 19
+   },
+   "Space Marines": {
+    "wr": 47.4,
+    "diff": -2,
+    "games": 95
+   },
+   "Astra Militarum": {
+    "wr": 46.4,
+    "diff": -2,
+    "games": 28
+   },
+   "Orks": {
+    "wr": 44.6,
+    "diff": -1,
+    "games": 65
+   },
+   "Necrons": {
+    "wr": 43.6,
+    "diff": -4,
+    "games": 62
+   },
+   "Aeldari": {
+    "wr": 41.2,
+    "diff": -8,
+    "games": 34
+   },
+   "T'au Empire": {
+    "wr": 41.2,
+    "diff": -4,
+    "games": 34
+   },
+   "Drukhari": {
+    "wr": 38.5,
+    "diff": -7,
+    "games": 26
+   }
+  },
+  "Necrons": {
+   "Blood Angels": {
+    "wr": 65.8,
+    "diff": 8,
+    "games": 76
+   },
+   "Leagues of Votann": {
+    "wr": 56.5,
+    "diff": 4,
+    "games": 62
+   },
+   "Thousand Sons": {
+    "wr": 55.3,
+    "diff": 1,
+    "games": 47
+   },
+   "Space Wolves": {
+    "wr": 54.8,
+    "diff": 2,
+    "games": 73
+   },
+   "Grey Knights": {
+    "wr": 54.6,
+    "diff": 2,
+    "games": 33
+   },
+   "Deathwatch": {
+    "wr": 53.9,
+    "diff": -10,
+    "games": 13
+   },
+   "Astra Militarum": {
+    "wr": 53.7,
+    "diff": 7,
+    "games": 67
+   },
+   "Aeldari": {
+    "wr": 53.1,
+    "diff": 2,
+    "games": 64
+   },
+   "Chaos Space Marines": {
+    "wr": 52.6,
+    "diff": 2,
+    "games": 116
+   },
+   "Imperial Knights": {
+    "wr": 52.4,
+    "diff": -1,
+    "games": 63
+   },
+   "Death Guard": {
+    "wr": 51.5,
+    "diff": 6,
+    "games": 103
+   },
+   "Black Templars": {
+    "wr": 51.4,
+    "diff": -3,
+    "games": 37
+   },
+   "Chaos Knights": {
+    "wr": 50.7,
+    "diff": -1,
+    "games": 69
+   },
+   "Adeptus Mechanicus": {
+    "wr": 50.0,
+    "diff": 3,
+    "games": 56
+   },
+   "T'au Empire": {
+    "wr": 50.0,
+    "diff": -4,
+    "games": 82
+   },
+   "Tyranids": {
+    "wr": 48.7,
+    "diff": -3,
+    "games": 150
+   },
+   "Space Marines": {
+    "wr": 48.7,
+    "diff": 0,
+    "games": 224
+   },
+   "Orks": {
+    "wr": 48.4,
+    "diff": -3,
+    "games": 184
+   },
+   "Emperor's Children": {
+    "wr": 47.9,
+    "diff": 1,
+    "games": 71
+   },
+   "Adeptus Custodes": {
+    "wr": 47.6,
+    "diff": -2,
+    "games": 206
+   },
+   "Chaos Daemons": {
+    "wr": 44.3,
+    "diff": -9,
+    "games": 61
+   },
+   "Adepta Sororitas": {
+    "wr": 43.9,
+    "diff": -1,
+    "games": 41
+   },
+   "Genestealer Cults": {
+    "wr": 43.6,
+    "diff": -7,
+    "games": 39
+   },
+   "World Eaters": {
+    "wr": 40.4,
+    "diff": -10,
+    "games": 146
+   },
+   "Dark Angels": {
+    "wr": 39.8,
+    "diff": -9,
+    "games": 113
+   },
+   "Drukhari": {
+    "wr": 39.3,
+    "diff": -12,
+    "games": 56
+   }
+  },
+  "Orks": {
+   "Deathwatch": {
+    "wr": 75.0,
+    "diff": 20,
+    "games": 12
+   },
+   "Imperial Knights": {
+    "wr": 64.9,
+    "diff": 17,
+    "games": 77
+   },
+   "Astra Militarum": {
+    "wr": 62.5,
+    "diff": 4,
+    "games": 80
+   },
+   "Black Templars": {
+    "wr": 62.5,
+    "diff": 4,
+    "games": 64
+   },
+   "Aeldari": {
+    "wr": 60.5,
+    "diff": 10,
+    "games": 86
+   },
+   "Drukhari": {
+    "wr": 60.0,
+    "diff": 4,
+    "games": 55
+   },
+   "Chaos Daemons": {
+    "wr": 59.7,
+    "diff": 10,
+    "games": 67
+   },
+   "Adeptus Custodes": {
+    "wr": 58.4,
+    "diff": 7,
+    "games": 233
+   },
+   "Death Guard": {
+    "wr": 57.0,
+    "diff": 6,
+    "games": 121
+   },
+   "Thousand Sons": {
+    "wr": 56.4,
+    "diff": 9,
+    "games": 55
+   },
+   "T'au Empire": {
+    "wr": 56.1,
+    "diff": 6,
+    "games": 114
+   },
+   "Tyranids": {
+    "wr": 55.9,
+    "diff": 4,
+    "games": 145
+   },
+   "Leagues of Votann": {
+    "wr": 55.4,
+    "diff": 1,
+    "games": 65
+   },
+   "Imperial Agents": {
+    "wr": 54.6,
+    "diff": 11,
+    "games": 11
+   },
+   "Emperor's Children": {
+    "wr": 54.1,
+    "diff": 3,
+    "games": 98
+   },
+   "Adeptus Mechanicus": {
+    "wr": 52.2,
+    "diff": 5,
+    "games": 69
+   },
+   "Grey Knights": {
+    "wr": 51.9,
+    "diff": 4,
+    "games": 52
+   },
+   "Necrons": {
+    "wr": 51.6,
+    "diff": 3,
+    "games": 184
+   },
+   "Dark Angels": {
+    "wr": 51.1,
+    "diff": -3,
+    "games": 143
+   },
+   "Blood Angels": {
+    "wr": 50.0,
+    "diff": 5,
+    "games": 86
+   },
+   "World Eaters": {
+    "wr": 50.0,
+    "diff": 0,
+    "games": 156
+   },
+   "Chaos Space Marines": {
+    "wr": 49.6,
+    "diff": 2,
+    "games": 127
+   },
+   "Chaos Knights": {
+    "wr": 49.3,
+    "diff": 0,
+    "games": 75
+   },
+   "Space Marines": {
+    "wr": 45.9,
+    "diff": -2,
+    "games": 314
+   },
+   "Adepta Sororitas": {
+    "wr": 44.3,
+    "diff": -4,
+    "games": 61
+   },
+   "Genestealer Cults": {
+    "wr": 43.4,
+    "diff": -5,
+    "games": 53
+   },
+   "Space Wolves": {
+    "wr": 39.1,
+    "diff": -7,
+    "games": 92
+   }
+  },
+  "Space Marines": {
+   "Adepta Sororitas": {
+    "wr": 60.7,
+    "diff": 12,
+    "games": 112
+   },
+   "T'au Empire": {
+    "wr": 59.5,
+    "diff": 11,
+    "games": 153
+   },
+   "Chaos Space Marines": {
+    "wr": 56.4,
+    "diff": 6,
+    "games": 197
+   },
+   "Black Templars": {
+    "wr": 56.3,
+    "diff": 0,
+    "games": 64
+   },
+   "Death Guard": {
+    "wr": 56.0,
+    "diff": 4,
+    "games": 175
+   },
+   "Drukhari": {
+    "wr": 55.9,
+    "diff": 5,
+    "games": 59
+   },
+   "Adeptus Mechanicus": {
+    "wr": 55.8,
+    "diff": 9,
+    "games": 104
+   },
+   "Space Wolves": {
+    "wr": 55.7,
+    "diff": 3,
+    "games": 140
+   },
+   "Astra Militarum": {
+    "wr": 54.6,
+    "diff": 0,
+    "games": 121
+   },
+   "Orks": {
+    "wr": 54.1,
+    "diff": 2,
+    "games": 314
+   },
+   "Grey Knights": {
+    "wr": 53.7,
+    "diff": 5,
+    "games": 67
+   },
+   "Deathwatch": {
+    "wr": 53.3,
+    "diff": 9,
+    "games": 15
+   },
+   "Leagues of Votann": {
+    "wr": 52.6,
+    "diff": 2,
+    "games": 95
+   },
+   "Emperor's Children": {
+    "wr": 52.5,
+    "diff": 0,
+    "games": 118
+   },
+   "Adeptus Custodes": {
+    "wr": 52.5,
+    "diff": 3,
+    "games": 385
+   },
+   "Tyranids": {
+    "wr": 52.2,
+    "diff": 2,
+    "games": 182
+   },
+   "Thousand Sons": {
+    "wr": 51.4,
+    "diff": 5,
+    "games": 70
+   },
+   "Necrons": {
+    "wr": 51.3,
+    "diff": 0,
+    "games": 224
+   },
+   "Blood Angels": {
+    "wr": 50.8,
+    "diff": 2,
+    "games": 134
+   },
+   "Dark Angels": {
+    "wr": 47.6,
+    "diff": -4,
+    "games": 206
+   },
+   "World Eaters": {
+    "wr": 46.9,
+    "diff": -1,
+    "games": 192
+   },
+   "Aeldari": {
+    "wr": 45.2,
+    "diff": -1,
+    "games": 104
+   },
+   "Chaos Daemons": {
+    "wr": 43.1,
+    "diff": -3,
+    "games": 102
+   },
+   "Imperial Knights": {
+    "wr": 42.4,
+    "diff": -10,
+    "games": 99
+   },
+   "Chaos Knights": {
+    "wr": 41.2,
+    "diff": -5,
+    "games": 102
+   },
+   "Genestealer Cults": {
+    "wr": 39.5,
+    "diff": -5,
+    "games": 76
+   }
+  },
+  "Space Wolves": {
+   "Imperial Knights": {
+    "wr": 67.7,
+    "diff": 7,
+    "games": 31
+   },
+   "Drukhari": {
+    "wr": 66.7,
+    "diff": 17,
+    "games": 21
+   },
+   "Aeldari": {
+    "wr": 65.1,
+    "diff": 12,
+    "games": 43
+   },
+   "T'au Empire": {
+    "wr": 65.0,
+    "diff": 11,
+    "games": 40
+   },
+   "Thousand Sons": {
+    "wr": 62.5,
+    "diff": 10,
+    "games": 24
+   },
+   "Orks": {
+    "wr": 60.9,
+    "diff": 7,
+    "games": 92
+   },
+   "Blood Angels": {
+    "wr": 58.5,
+    "diff": 3,
+    "games": 41
+   },
+   "Chaos Space Marines": {
+    "wr": 56.9,
+    "diff": 2,
+    "games": 58
+   },
+   "Adeptus Mechanicus": {
+    "wr": 52.0,
+    "diff": 2,
+    "games": 50
+   },
+   "Emperor's Children": {
+    "wr": 50.0,
+    "diff": 1,
+    "games": 38
+   },
+   "Astra Militarum": {
+    "wr": 47.2,
+    "diff": 0,
+    "games": 36
+   },
+   "Dark Angels": {
+    "wr": 47.2,
+    "diff": -2,
+    "games": 72
+   },
+   "Leagues of Votann": {
+    "wr": 47.1,
+    "diff": -8,
+    "games": 34
+   },
+   "Adepta Sororitas": {
+    "wr": 45.7,
+    "diff": 0,
+    "games": 35
+   },
+   "Grey Knights": {
+    "wr": 45.5,
+    "diff": -1,
+    "games": 33
+   },
+   "Necrons": {
+    "wr": 45.2,
+    "diff": -2,
+    "games": 73
+   },
+   "Genestealer Cults": {
+    "wr": 44.4,
+    "diff": -8,
+    "games": 18
+   },
+   "Space Marines": {
+    "wr": 44.3,
+    "diff": -3,
+    "games": 140
+   },
+   "Chaos Knights": {
+    "wr": 44.0,
+    "diff": -13,
+    "games": 25
+   },
+   "Death Guard": {
+    "wr": 41.2,
+    "diff": -6,
+    "games": 68
+   },
+   "Tyranids": {
+    "wr": 41.2,
+    "diff": -10,
+    "games": 85
+   },
+   "Chaos Daemons": {
+    "wr": 39.4,
+    "diff": -9,
+    "games": 33
+   },
+   "Adeptus Custodes": {
+    "wr": 37.4,
+    "diff": -3,
+    "games": 131
+   },
+   "Black Templars": {
+    "wr": 36.7,
+    "diff": -10,
+    "games": 30
+   },
+   "World Eaters": {
+    "wr": 35.2,
+    "diff": -12,
+    "games": 71
+   }
+  },
+  "T'au Empire": {
+   "Imperial Knights": {
+    "wr": 65.8,
+    "diff": 16,
+    "games": 38
+   },
+   "Emperor's Children": {
+    "wr": 62.5,
+    "diff": 6,
+    "games": 48
+   },
+   "Leagues of Votann": {
+    "wr": 58.8,
+    "diff": 4,
+    "games": 34
+   },
+   "Thousand Sons": {
+    "wr": 56.8,
+    "diff": 4,
+    "games": 37
+   },
+   "Astra Militarum": {
+    "wr": 56.0,
+    "diff": 7,
+    "games": 50
+   },
+   "Adeptus Mechanicus": {
+    "wr": 55.6,
+    "diff": 6,
+    "games": 36
+   },
+   "Black Templars": {
+    "wr": 55.2,
+    "diff": -4,
+    "games": 29
+   },
+   "Death Guard": {
+    "wr": 54.4,
+    "diff": 0,
+    "games": 57
+   },
+   "Genestealer Cults": {
+    "wr": 54.3,
+    "diff": -4,
+    "games": 35
+   },
+   "Adeptus Custodes": {
+    "wr": 53.2,
+    "diff": 3,
+    "games": 126
+   },
+   "Adepta Sororitas": {
+    "wr": 53.1,
+    "diff": 5,
+    "games": 32
+   },
+   "Chaos Space Marines": {
+    "wr": 52.2,
+    "diff": -2,
+    "games": 67
+   },
+   "Grey Knights": {
+    "wr": 51.4,
+    "diff": 5,
+    "games": 35
+   },
+   "Drukhari": {
+    "wr": 50.0,
+    "diff": -1,
+    "games": 32
+   },
+   "Necrons": {
+    "wr": 50.0,
+    "diff": 4,
+    "games": 82
+   },
+   "Tyranids": {
+    "wr": 48.8,
+    "diff": -1,
+    "games": 86
+   },
+   "Chaos Knights": {
+    "wr": 48.2,
+    "diff": -8,
+    "games": 56
+   },
+   "Blood Angels": {
+    "wr": 47.2,
+    "diff": -10,
+    "games": 36
+   },
+   "Dark Angels": {
+    "wr": 45.3,
+    "diff": -6,
+    "games": 75
+   },
+   "Orks": {
+    "wr": 43.9,
+    "diff": -6,
+    "games": 114
+   },
+   "Aeldari": {
+    "wr": 43.1,
+    "diff": -6,
+    "games": 51
+   },
+   "Chaos Daemons": {
+    "wr": 42.6,
+    "diff": -8,
+    "games": 47
+   },
+   "Space Marines": {
+    "wr": 40.5,
+    "diff": -11,
+    "games": 153
+   },
+   "World Eaters": {
+    "wr": 39.4,
+    "diff": -14,
+    "games": 94
+   },
+   "Space Wolves": {
+    "wr": 35.0,
+    "diff": -11,
+    "games": 40
+   },
+   "Deathwatch": {
+    "wr": 26.7,
+    "diff": -26,
+    "games": 15
+   }
+  },
+  "Thousand Sons": {
+   "Aeldari": {
+    "wr": 68.2,
+    "diff": 11,
+    "games": 22
+   },
+   "Drukhari": {
+    "wr": 66.7,
+    "diff": 17,
+    "games": 18
+   },
+   "Adeptus Custodes": {
+    "wr": 63.6,
+    "diff": 10,
+    "games": 66
+   },
+   "Adepta Sororitas": {
+    "wr": 56.5,
+    "diff": -1,
+    "games": 23
+   },
+   "Astra Militarum": {
+    "wr": 53.5,
+    "diff": -1,
+    "games": 43
+   },
+   "Emperor's Children": {
+    "wr": 53.3,
+    "diff": 6,
+    "games": 30
+   },
+   "Imperial Knights": {
+    "wr": 52.0,
+    "diff": -9,
+    "games": 25
+   },
+   "Chaos Space Marines": {
+    "wr": 51.9,
+    "diff": -3,
+    "games": 54
+   },
+   "Space Marines": {
+    "wr": 48.6,
+    "diff": -5,
+    "games": 70
+   },
+   "Adeptus Mechanicus": {
+    "wr": 46.7,
+    "diff": -6,
+    "games": 15
+   },
+   "Tyranids": {
+    "wr": 45.0,
+    "diff": -4,
+    "games": 40
+   },
+   "Necrons": {
+    "wr": 44.7,
+    "diff": -1,
+    "games": 47
+   },
+   "Chaos Knights": {
+    "wr": 44.0,
+    "diff": -9,
+    "games": 25
+   },
+   "Death Guard": {
+    "wr": 44.0,
+    "diff": 0,
+    "games": 25
+   },
+   "Orks": {
+    "wr": 43.6,
+    "diff": -9,
+    "games": 55
+   },
+   "T'au Empire": {
+    "wr": 43.2,
+    "diff": -4,
+    "games": 37
+   },
+   "Black Templars": {
+    "wr": 42.9,
+    "diff": 2,
+    "games": 14
+   },
+   "Dark Angels": {
+    "wr": 42.9,
+    "diff": -8,
+    "games": 35
+   },
+   "Grey Knights": {
+    "wr": 42.1,
+    "diff": 0,
+    "games": 19
+   },
+   "World Eaters": {
+    "wr": 42.0,
+    "diff": -10,
+    "games": 50
+   },
+   "Genestealer Cults": {
+    "wr": 41.7,
+    "diff": -6,
+    "games": 24
+   },
+   "Blood Angels": {
+    "wr": 37.5,
+    "diff": -7,
+    "games": 24
+   },
+   "Space Wolves": {
+    "wr": 37.5,
+    "diff": -10,
+    "games": 24
+   },
+   "Chaos Daemons": {
+    "wr": 37.0,
+    "diff": -12,
+    "games": 27
+   },
+   "Leagues of Votann": {
+    "wr": 36.4,
+    "diff": -9,
+    "games": 11
+   }
+  },
+  "Tyranids": {
+   "Chaos Space Marines": {
+    "wr": 61.5,
+    "diff": 6,
+    "games": 96
+   },
+   "Space Wolves": {
+    "wr": 58.8,
+    "diff": 10,
+    "games": 85
+   },
+   "Astra Militarum": {
+    "wr": 58.3,
+    "diff": 7,
+    "games": 72
+   },
+   "Blood Angels": {
+    "wr": 56.7,
+    "diff": 10,
+    "games": 67
+   },
+   "Adepta Sororitas": {
+    "wr": 56.3,
+    "diff": 6,
+    "games": 48
+   },
+   "Drukhari": {
+    "wr": 56.3,
+    "diff": 3,
+    "games": 48
+   },
+   "Thousand Sons": {
+    "wr": 55.0,
+    "diff": 4,
+    "games": 40
+   },
+   "Dark Angels": {
+    "wr": 53.5,
+    "diff": 3,
+    "games": 99
+   },
+   "Necrons": {
+    "wr": 51.3,
+    "diff": 3,
+    "games": 150
+   },
+   "Death Guard": {
+    "wr": 51.2,
+    "diff": 2,
+    "games": 86
+   },
+   "T'au Empire": {
+    "wr": 51.2,
+    "diff": 1,
+    "games": 86
+   },
+   "Aeldari": {
+    "wr": 50.0,
+    "diff": 0,
+    "games": 74
+   },
+   "Deathwatch": {
+    "wr": 50.0,
+    "diff": 9,
+    "games": 10
+   },
+   "Chaos Knights": {
+    "wr": 49.2,
+    "diff": 0,
+    "games": 63
+   },
+   "Space Marines": {
+    "wr": 47.8,
+    "diff": -2,
+    "games": 182
+   },
+   "Adeptus Mechanicus": {
+    "wr": 47.4,
+    "diff": 0,
+    "games": 57
+   },
+   "Leagues of Votann": {
+    "wr": 47.2,
+    "diff": 8,
+    "games": 53
+   },
+   "World Eaters": {
+    "wr": 47.1,
+    "diff": -2,
+    "games": 119
+   },
+   "Black Templars": {
+    "wr": 46.4,
+    "diff": -3,
+    "games": 56
+   },
+   "Chaos Daemons": {
+    "wr": 45.1,
+    "diff": -1,
+    "games": 71
+   },
+   "Emperor's Children": {
+    "wr": 44.7,
+    "diff": -6,
+    "games": 47
+   },
+   "Orks": {
+    "wr": 44.1,
+    "diff": -4,
+    "games": 145
+   },
+   "Adeptus Custodes": {
+    "wr": 41.5,
+    "diff": -4,
+    "games": 205
+   },
+   "Grey Knights": {
+    "wr": 39.4,
+    "diff": -4,
+    "games": 33
+   },
+   "Imperial Knights": {
+    "wr": 39.3,
+    "diff": -4,
+    "games": 56
+   },
+   "Genestealer Cults": {
+    "wr": 39.2,
+    "diff": -6,
+    "games": 51
+   }
+  },
+  "World Eaters": {
+   "Space Wolves": {
+    "wr": 64.8,
+    "diff": 12,
+    "games": 71
+   },
+   "Chaos Knights": {
+    "wr": 61.7,
+    "diff": 9,
+    "games": 60
+   },
+   "T'au Empire": {
+    "wr": 60.6,
+    "diff": 14,
+    "games": 94
+   },
+   "Necrons": {
+    "wr": 59.6,
+    "diff": 10,
+    "games": 146
+   },
+   "Imperial Knights": {
+    "wr": 58.3,
+    "diff": 7,
+    "games": 72
+   },
+   "Thousand Sons": {
+    "wr": 58.0,
+    "diff": 10,
+    "games": 50
+   },
+   "Adeptus Custodes": {
+    "wr": 54.0,
+    "diff": 6,
+    "games": 198
+   },
+   "Astra Militarum": {
+    "wr": 53.9,
+    "diff": 3,
+    "games": 65
+   },
+   "Space Marines": {
+    "wr": 53.1,
+    "diff": 1,
+    "games": 192
+   },
+   "Adepta Sororitas": {
+    "wr": 52.9,
+    "diff": 8,
+    "games": 51
+   },
+   "Tyranids": {
+    "wr": 52.9,
+    "diff": 2,
+    "games": 119
+   },
+   "Black Templars": {
+    "wr": 51.1,
+    "diff": -7,
+    "games": 47
+   },
+   "Chaos Space Marines": {
+    "wr": 51.1,
+    "diff": 3,
+    "games": 94
+   },
+   "Dark Angels": {
+    "wr": 50.3,
+    "diff": 2,
+    "games": 153
+   },
+   "Orks": {
+    "wr": 50.0,
+    "diff": 0,
+    "games": 156
+   },
+   "Emperor's Children": {
+    "wr": 49.2,
+    "diff": -2,
+    "games": 65
+   },
+   "Adeptus Mechanicus": {
+    "wr": 49.1,
+    "diff": 0,
+    "games": 57
+   },
+   "Blood Angels": {
+    "wr": 48.0,
+    "diff": 1,
+    "games": 75
+   },
+   "Chaos Daemons": {
+    "wr": 46.5,
+    "diff": 3,
+    "games": 43
+   },
+   "Grey Knights": {
+    "wr": 45.0,
+    "diff": 2,
+    "games": 40
+   },
+   "Aeldari": {
+    "wr": 44.4,
+    "diff": -2,
+    "games": 63
+   },
+   "Death Guard": {
+    "wr": 43.9,
+    "diff": -4,
+    "games": 107
+   },
+   "Leagues of Votann": {
+    "wr": 40.0,
+    "diff": -1,
+    "games": 50
+   },
+   "Drukhari": {
+    "wr": 38.6,
+    "diff": -6,
+    "games": 44
+   },
+   "Deathwatch": {
+    "wr": 36.4,
+    "diff": -1,
+    "games": 11
+   },
+   "Genestealer Cults": {
+    "wr": 32.6,
+    "diff": -8,
+    "games": 43
+   }
+  }
+ }
+}
