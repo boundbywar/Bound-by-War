@@ -1,0 +1,452 @@
+"""Bound by War site features: weekly movers, event prep pack, faction focus and the
+enhanced Lists filters. Used by build_site.py and extras.render_site."""
+import json, re, html, datetime as dt
+from collections import Counter, defaultdict
+
+E = html.escape
+ROWS_FILE = "data/recent_lists.json"
+MIN_GAMES = 100          # movers: ignore factions with fewer games than this
+MIN_MATCH = 20           # matchups: thinner samples are shown as unreliable
+COLS = ["player", "faction", "det", "mission", "event", "players", "date", "iso", "wk", "rec", "w", "l", "d"]
+
+
+def jd(x): return json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+def pct(x): return f"{x:.1f}%" if isinstance(x, (int, float)) else "–"
+def pp(x): return ("+" if x > 0 else "") + f"{x:.1f}pp"
+def slug(s): return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
+def det1(r): return (r.get("det") or "").split(" · ")[0].strip() or "Unknown"
+
+
+def _load(p, d):
+    try:
+        with open(p, encoding="utf-8") as f: return json.load(f)
+    except Exception: return d
+
+
+# ----------------------------------------------------------------------------- shared data
+def save_rows(rows):
+    """Keep the parsed winning lists so the team-only rebuild can still draw Prep and Factions."""
+    data = [[r.get(c, "") for c in COLS] for r in rows]
+    with open(ROWS_FILE, "w", encoding="utf-8") as f: json.dump(data, f, ensure_ascii=False)
+
+
+def load_rows():
+    return [dict(zip(COLS, x)) for x in _load(ROWS_FILE, [])]
+
+
+def recent(rows): return [r for r in rows if r.get("wk") and r.get("wk") != "Earlier"]
+
+
+# ----------------------------------------------------------------------------- movers
+def movers(hist, view="al", min_games=MIN_GAMES, n=5):
+    pts = [h for h in hist if view in h]
+    if len(pts) < 2: return None
+    a, b = pts[-2], pts[-1]
+    ch = []
+    for f, (wr, g) in b[view].items():
+        if f in a[view] and g >= min_games and a[view][f][1] >= min_games:
+            ch.append((f, round(wr - a[view][f][0], 1), wr, g))
+    ch.sort(key=lambda x: -x[1])
+    up = [c for c in ch if c[1] > 0][:n]
+    down = [c for c in reversed(ch) if c[1] < 0][:n]
+    la, lb = a.get("lists", {}), b.get("lists", {})
+    share = []
+    if la and lb:
+        ta, tb = sum(la.values()) or 1, sum(lb.values()) or 1
+        for f in set(la) | set(lb):
+            share.append((f, round(100 * lb.get(f, 0) / tb - 100 * la.get(f, 0) / ta, 1)))
+        share.sort(key=lambda x: -x[1])
+    return {"from": a["date"], "to": b["date"], "up": up, "down": down, "all": ch,
+            "share_up": [s for s in share if s[1] > 0][:3], "share_down": [s for s in reversed(share) if s[1] < 0][:3]}
+
+
+MOVERS_CSS = ("/*movers*/.movers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}"
+              ".movers ol{margin:0;padding-left:20px}.movers li{margin:4px 0;color:#b3aa9b;font-size:14px}"
+              ".movers li b{color:#e6e0d3}.mv-up{color:#d0262d;font-family:'IBM Plex Mono',monospace}"
+              ".mv-dn{color:#8a8176;font-family:'IBM Plex Mono',monospace}@media(max-width:700px){.movers{grid-template-columns:1fr}}")
+
+
+def movers_html(m, link=True):
+    if not m:
+        return ('<section class="movers-box" id="movers"><h2>Movers this week</h2><p class="note" style="color:#b3aa9b">'
+                'Movers appear once there are two weekly readings to compare. The next Wednesday rebuild adds one.</p></section>')
+    li = lambda xs, cl: "".join(f'<li><b>{E(f)}</b> <span class="{cl}">{pp(c)}</span> to {pct(w)} <span style="color:#8a8176">({g:,} games)</span></li>' for f, c, w, g in xs) or '<li>None this week</li>'
+    d = lambda s: dt.date.fromisoformat(s).strftime("%d %b")
+    extra = ""
+    if m["share_up"] or m["share_down"]:
+        extra = ('<p class="src" style="margin-top:10px">Share of winning lists: '
+                 + ", ".join(f"{E(f)} {pp(c)}" for f, c in m["share_up"] + m["share_down"]) + ".</p>")
+    return (f'<section class="movers-box" id="movers"><h2>Movers this week</h2><p class="src">Win rate change, GTs + RTTs, '
+            f'{d(m["from"])} to {d(m["to"])}. Factions with {MIN_GAMES}+ games both weeks.'
+            + (' <a href="history.html">Full history</a>.' if link else "") + '</p>'
+            f'<div class="movers"><div><h3>Rising</h3><ol>{li(m["up"], "mv-up")}</ol></div>'
+            f'<div><h3>Falling</h3><ol>{li(m["down"], "mv-dn")}</ol></div></div>{extra}</section>')
+
+
+def put_movers(page_html, block, before):
+    """Insert or replace the movers block, idempotently."""
+    s = page_html
+    if "/*movers*/" not in s: s = s.replace("</style>", MOVERS_CSS + "\n</style>", 1)
+    s = re.sub(r'<!--movers-->.*?<!--/movers-->', "", s, flags=re.S)
+    blk = "<!--movers-->" + block + "<!--/movers-->"
+    i = s.find(before)
+    return s[:i] + blk + s[i:] if i >= 0 else s.replace("</body>", blk + "</body>", 1)
+
+
+def discord_line(m):
+    if not m or not (m["up"] or m["down"]): return ""
+    parts = [f"📈 {f} {pp(c)}" for f, c, _, _ in m["up"][:3]] + [f"📉 {f} {pp(c)}" for f, c, _, _ in m["down"][:3]]
+    return "\nMovers this week: " + ", ".join(parts)
+
+
+# ----------------------------------------------------------------------------- field maths
+def field(hist):
+    """Latest win rates and the share of games each faction makes up (a proxy for who you'll meet)."""
+    pts = [h for h in hist if "al" in h]
+    if not pts: return {}, {}
+    al = pts[-1]["al"]; tot = sum(g for _, g in al.values()) or 1
+    return al, {f: g / tot for f, (_, g) in al.items()}
+
+
+def expected_wr(army, by, share):
+    m = by.get(army, {}); num = den = 0
+    for f, s in share.items():
+        r = m.get(f)
+        if r and r.get("games", 0) >= 10: num += s * r["wr"]; den += s
+    return (num / den, den) if den else (None, 0)
+
+
+def threats(army, by, share, n=3):
+    m = by.get(army, {}); out = []
+    for f, r in m.items():
+        if r.get("games", 0) >= MIN_MATCH and f in share: out.append((f, r["wr"], share.get(f, 0), share.get(f, 0) * (50 - r["wr"])))
+    worst = sorted([x for x in out if x[3] > 0], key=lambda x: -x[3])[:n]
+    best = sorted([x for x in out if x[1] > 50], key=lambda x: -(x[2] * (x[1] - 50)))[:n]
+    return worst, best
+
+
+def tier(wr):
+    if wr is None: return "no data"
+    return ("top tier" if wr >= 55 else "strong" if wr >= 52 else "balanced" if wr >= 48 else "struggling" if wr >= 45 else "bottom of the table")
+
+
+# ----------------------------------------------------------------------------- shared page bits
+FEAT_CSS = ("/*features*/.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}"
+       ".kpi{border:1px solid #2a2525;border-radius:3px;padding:12px}.kpi .v{font-family:'IBM Plex Mono',monospace;font-size:26px;color:#e6e0d3}"
+       ".kpi .k{font-size:12px;color:#8a8176;font-family:'IBM Plex Mono',monospace}.kpi .s{font-size:13px;color:#b3aa9b}"
+       ".insight{border-left:3px solid #d0262d;padding:4px 0 4px 14px;margin:14px 0;max-width:78ch}.insight p{margin:6px 0;color:#e6e0d3}"
+       ".bar{height:8px;background:#d0262d;border-radius:2px}.barw{background:#2a2525;border-radius:2px;width:100%;min-width:80px}"
+       ".pane[hidden]{display:none}.pill{display:inline-block;font-size:12px;border:1px solid #3e3636;border-radius:10px;padding:1px 8px;margin:2px;color:#b3aa9b}")
+
+
+def bar(v, mx):
+    w = 0 if not mx else max(2, round(100 * v / mx))
+    return f'<div class="barw"><div class="bar" style="width:{w}%"></div></div>'
+
+
+def table(head, rows, nums=()):
+    th = "".join(f'<th{" class=num" if i in nums else ""}>{E(h)}</th>' for i, h in enumerate(head))
+    tr = "".join("<tr>" + "".join(f'<td{" class=num" if i in nums else ""}>{c}</td>' for i, c in enumerate(r)) + "</tr>" for r in rows)
+    return f'<div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+
+
+def list_rows(rs, n=8):
+    rs = sorted(rs, key=lambda r: (-(r.get("w") or 0), r.get("l") or 0, -(r.get("players") or 0)))[:n]
+    return table(["Date", "Player", "Detachment", "Event", "Players", "Record"],
+                 [[E(r.get("date", "")), E(r.get("player", "")), E(r.get("det", "")), E(r.get("event", "")), r.get("players") or "", E(r.get("rec", ""))] for r in rs], nums=(4,))
+
+
+def team_people(team, ent, faction):
+    who = {m.get("name") or m.get("tag") or "" for m in team.get("members", []) if faction in (m.get("factions") or [])}
+    who |= {g.get("player", "") for g in ent.get("game", []) if g.get("your army") == faction}
+    who |= {l.get("player", "") for l in ent.get("list", []) if l.get("faction") == faction}
+    return sorted(w for w in who if w)
+
+
+def team_record(ent, faction):
+    w = l = d = 0
+    for g in ent.get("game", []):
+        if g.get("your army") != faction: continue
+        r = g.get("result"); w += r == "Win"; l += r == "Loss"; d += r == "Draw"
+    return w, l, d
+
+
+# ----------------------------------------------------------------------------- faction focus
+def faction_insight(f, al, gt, prev, share, by, R, rank, nfac):
+    """A few plain-English sentences built from the numbers for one faction."""
+    s = []; wr = al.get(f, [None, 0])[0]; g = al.get(f, [None, 0])[1]
+    if wr is not None:
+        s.append(f"<strong>{E(f)}</strong> are <strong>{tier(wr)}</strong> right now: {pct(wr)} over {g:,} games, "
+                 f"{rank}{'st' if rank == 1 else 'nd' if rank == 2 else 'rd' if rank == 3 else 'th'} of {nfac} factions.")
+        if prev is not None:
+            c = wr - prev
+            s.append("That's steady on last week." if abs(c) < 0.5 else
+                     f"That's {'up' if c > 0 else 'down'} {abs(c):.1f} points on last week, so they're {'trending up' if c > 0 else 'cooling off'}.")
+        gw = gt.get(f, [None])[0]
+        if gw is not None and abs(gw - wr) >= 1.5:
+            s.append(f"They do {'better' if gw > wr else 'worse'} at GTs ({pct(gw)}), which suggests the faction "
+                     + ("holds up against stronger, bigger fields." if gw > wr else "does its damage at smaller RTTs and gets found out at GTs."))
+    fr = [r for r in R if r["faction"] == f]
+    if fr:
+        tot = len(R); dc = Counter(det1(r) for r in fr).most_common()
+        top, n = dc[0]; conc = n / len(fr)
+        s.append(f"They put up {len(fr)} of the {tot} winning lists in the last three weekends ({100 * len(fr) / tot:.1f}%).")
+        if conc >= 0.6 and len(fr) >= 4:
+            s.append(f"The community has settled on one build: <strong>{E(top)}</strong> is {100 * conc:.0f}% of their winning lists.")
+        elif len(dc) >= 3:
+            s.append(f"Their wins are spread across {len(dc)} detachments, led by <strong>{E(top)}</strong> ({n}), so there's more than one way to play them.")
+        clean = sum(1 for r in fr if not r.get("l"))
+        if clean: s.append(f"{clean} of those went undefeated.")
+    elif wr is not None:
+        s.append("They haven't put up a winning list in the last three weekends.")
+    worst, best = threats(f, by, share)
+    if worst:
+        x = worst[0]; s.append(f"Biggest problem: <strong>{E(x[0])}</strong>. They win only {pct(x[1])} into them, and {E(x[0])} make up {100 * x[2]:.0f}% of games, so you'll meet them often.")
+    if best:
+        x = best[0]; s.append(f"Best common matchup: <strong>{E(x[0])}</strong> at {pct(x[1])}.")
+    ew, cov = expected_wr(f, by, share)
+    if ew is not None and cov > 0.5:
+        s.append(f"Against the current field, the matchup tables point to an expected win rate of about <strong>{pct(ew)}</strong>.")
+    return "".join(f"<p>{x}</p>" for x in s) or "<p>No data for this faction yet. It fills in after the next weekly rebuild.</p>"
+
+
+def faction_pane(f, hist, al, gt, share, by, R, team, ent, ranks):
+    pts = [h for h in hist if "al" in h and f in h["al"]]
+    prev = pts[-2]["al"][f][0] if len(pts) >= 2 else None
+    wr, g = al.get(f, [None, 0]); gw, gg = gt.get(f, [None, 0])
+    fr = [r for r in R if r["faction"] == f]
+    rank = ranks.get(f, 0)
+    kpi = lambda k, v, sub="": f'<div class="kpi"><div class="k">{k}</div><div class="v">{v}</div><div class="s">{sub}</div></div>'
+    chg = f"{pp(wr - prev)} on last week" if (wr is not None and prev is not None) else "first reading"
+    tw, tl, td = team_record(ent, f)
+    k = (kpi("WIN RATE, GTs + RTTs", pct(wr), chg) + kpi("WIN RATE, GTs ONLY", pct(gw), f"{gg:,} games" if gg else "")
+         + kpi("RANK", f"{rank}/{len(ranks)}" if rank else "–", tier(wr)) + kpi("WINNING LISTS, 3 WEEKENDS", len(fr), f"{100 * len(fr) / max(1, len(R)):.1f}% of all")
+         + kpi("FIELD SHARE", f"{100 * share.get(f, 0):.1f}%", f"{g:,} games") + (kpi("TEAM PRACTICE", f"{tw}-{tl}-{td}", "W-L-D") if tw + tl + td else ""))
+    body = (f'<div class="kpis">{k}</div><div class="insight">{faction_insight(f, al, gt, prev, share, by, R, rank, len(ranks))}</div>')
+    if len(pts) >= 2:
+        body += f'<h3>Win rate history</h3><div class="fchart" data-f="{E(f)}" style="height:240px"></div>'
+    dc = Counter(det1(r) for r in fr).most_common(8)
+    if dc:
+        mx = dc[0][1]
+        body += "<h3>Winning detachments</h3>" + table(["Detachment", "Lists", "", "Undefeated"],
+            [[E(d), n, bar(n, mx), sum(1 for r in fr if det1(r) == d and not r.get("l"))] for d, n in dc], nums=(1, 3))
+    mc = Counter(r.get("mission") for r in fr if r.get("mission")).most_common()
+    if mc:
+        body += '<h3>Missions they win on</h3><p>' + "".join(f'<span class="pill">{E(m)} · {n}</span>' for m, n in mc) + "</p>"
+    m = by.get(f, {})
+    ok = {o: r for o, r in m.items() if r.get("games", 0) >= MIN_MATCH}
+    if ok:
+        srt = sorted(ok, key=lambda o: -ok[o]["wr"])
+        row = lambda o: [E(o), f'<span class="{"good" if ok[o]["wr"] >= 55 else "bad" if ok[o]["wr"] <= 45 else ""}">{pct(ok[o]["wr"])}</span>', ok[o]["games"], f'{100 * share.get(o, 0):.1f}%']
+        body += ('<div class="grid"><div><h3>Best matchups</h3>' + table(["Opponent", "Win rate", "Games", "Field"], [row(o) for o in srt[:5]], nums=(1, 2, 3))
+                 + '</div><div><h3>Worst matchups</h3>' + table(["Opponent", "Win rate", "Games", "Field"], [row(o) for o in srt[::-1][:5]], nums=(1, 2, 3)) + '</div></div>'
+                 + f'<p class="src">Opponents with {MIN_MATCH}+ games. Field = share of all games that opponent plays. <a href="matchups.html">Full matchup table</a>.</p>')
+    if fr:
+        body += "<h3>Best recent winning lists</h3>" + list_rows(fr) + f'<p class="src"><a href="lists.html#faction={E(f)}">See every {E(f)} list on the Lists tab</a>.</p>'
+    people = team_people(team, ent, f)
+    if people:
+        body += f'<h3>On the team</h3><p>{", ".join(E(p) for p in people)} play {E(f)}.</p>'
+    return f'<div class="pane" data-f="{E(f)}" hidden>{body}</div>'
+
+
+def render_factions(X, hist, mdata, team, ent, state, today):
+    al_pts = [h for h in hist if "al" in h]
+    al = al_pts[-1]["al"] if al_pts else {}
+    gt = al_pts[-1].get("gt", {}) if al_pts else {}
+    _, share = field(hist)
+    by = mdata.get("by", {})
+    R = recent(load_rows())
+    facs = sorted(set(X.SLUG_NAMES.values()) | set(al))
+    ranks = {f: i + 1 for i, f in enumerate(sorted(al, key=lambda f: -al[f][0]))}
+    tf = X.team_factions(team, ent)
+    opts = ""
+    if tf: opts += '<optgroup label="Team armies">' + "".join(f'<option value="{E(f)}">{E(f)}</option>' for f in tf) + "</optgroup>"
+    opts += '<optgroup label="All factions">' + "".join(f'<option value="{E(f)}">{E(f)}</option>' for f in facs) + "</optgroup>"
+    panes = "".join(faction_pane(f, hist, al, gt, share, by, R, team, ent, ranks) for f in facs)
+    series = {f: [[h["date"], h["al"][f][0]] for h in al_pts if f in h["al"]] for f in facs}
+    first = tf[0] if tf else (min(ranks, key=ranks.get) if ranks else facs[0])
+    body = (f'<style>{FEAT_CSS}</style><section><div class="controls"><label for="fsel" class="src">Faction</label><select id="fsel">{opts}</select>'
+            '<button class="btn" id="fcopy" type="button">Copy link</button></div>' + panes
+            + '<p class="src">Built from Listhammer win rates (last 4 weeks), matchup tables and the winning lists of the last three weekends. '
+              'Insights are worked out from those numbers every Wednesday.</p></section>')
+    code = ("const S=" + jd(series) + ",FIRST=" + jd(first) + ";let ch;"
+            "const sel=document.getElementById('fsel');"
+            "function show(f){document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.f!==f);sel.value=f;"
+            "history.replaceState(null,'','#'+encodeURIComponent(f));"
+            "const el=document.querySelector('.pane[data-f=\"'+CSS.escape(f)+'\"] .fchart');"
+            "if(el&&window.Highcharts){if(ch)ch.destroy();ch=Highcharts.chart(el,{chart:{type:'line'},xAxis:{type:'datetime'},yAxis:{labels:{format:'{value}%'},"
+            "plotLines:[{value:50,width:1,color:C.text2}]},legend:{enabled:false},series:[{name:f,color:C.red,data:(S[f]||[]).map(p=>[Date.parse(p[0]),p[1]])}],"
+            "tooltip:{valueSuffix:'%'}});}}"
+            "sel.onchange=()=>show(sel.value);"
+            "document.getElementById('fcopy').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(location.href);"
+            "const h=decodeURIComponent(location.hash.slice(1));show(S[h]!==undefined||document.querySelector('.pane[data-f=\"'+CSS.escape(h)+'\"]')?h:FIRST);")
+    lede = "Pick any faction for a deep dive: where it sits in the meta, which builds are winning, its best and worst matchups, and what that means at the table."
+    return X.page("factions.html", "Faction focus", "Faction <b>focus</b>", lede, body + X.chart_js(code), state, today, charts=True)
+
+
+# ----------------------------------------------------------------------------- event prep pack
+def _key(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+def render_prep(X, hist, mdata, events, team, ent, state, today):
+    al, share = field(hist)
+    by = mdata.get("by", {})
+    R = recent(load_rows())
+    tf = X.team_factions(team, ent)
+    ev = sorted([e for e in events if "40k" in e.get("tags", []) and e.get("end", e.get("date", "")) >= today.isoformat()], key=lambda e: e["date"])
+    going = defaultdict(set)
+    for s in ent.get("signup", []):
+        for k in (_key(s.get("event link")), _key(s.get("event name"))):
+            if k: going[k].add(s.get("player", ""))
+    ev_opts, ev_panes, default_ev = "", "", ""
+    for i, e in enumerate(ev[:400]):
+        who = sorted((going.get(_key(e.get("link")), set()) | going.get(_key(e.get("name")), set())) - {""})
+        if who and not default_ev: default_ev = str(i)
+        d = dt.date.fromisoformat(e["date"]); days = (d - today).days
+        ev_opts += f'<option value="{i}">{E(d.strftime("%d %b"))} · {E(e["name"])}{" ★" if who else ""}</option>'
+        armies = sorted({f for p in who for f in [g.get("your army") for g in ent.get("game", []) if g.get("player") == p]
+                         + [l.get("faction") for l in ent.get("list", []) if l.get("player") == p]
+                         + [x for m in team.get("members", []) if (m.get("name") or m.get("tag")) == p for x in m.get("factions", [])] if f})
+        ev_panes += (f'<div class="pane ev" data-i="{i}" hidden><div class="kpis">'
+                     f'<div class="kpi"><div class="k">DATE</div><div class="v">{E(d.strftime("%a %d %b"))}</div><div class="s">{"today" if days == 0 else f"in {days} days"}</div></div>'
+                     f'<div class="kpi"><div class="k">VENUE</div><div class="s" style="color:#e6e0d3;font-size:15px">{E(e.get("venue", ""))}</div><div class="s">{E(e.get("reg", ""))}{" · " + E(e["status"]) if e.get("status") else ""}</div></div>'
+                     f'<div class="kpi"><div class="k">TEAM GOING</div><div class="s" style="color:#e6e0d3;font-size:15px">{E(", ".join(who)) if who else "Nobody yet"}</div>'
+                     f'<div class="s">{("Armies: " + E(", ".join(armies))) if armies else ""}</div></div></div>'
+                     + (f'<p><a class="btn" href="{E(e["link"])}" target="_blank" rel="noopener">Event page</a></p>' if e.get("link") else "")
+                     + f'<span class="armies" data-a="{E(jd(armies))}"></span></div>')
+    if not ev:
+        ev_panes = '<p class="empty">No upcoming events yet. They appear after the weekly rebuild reads Listhammer\'s event finder.</p>'
+    # likely field
+    top_share = sorted(share.items(), key=lambda x: -x[1])[:12]
+    wl = Counter(r["faction"] for r in R); tot = max(1, len(R))
+    mx = top_share[0][1] if top_share else 0
+    field_html = ("<h2>The likely field</h2>" + (table(["Faction", "Share of games", "", "Win rate", "Winning lists"],
+                  [[f'<a href="factions.html#{E(f)}">{E(f)}</a>', f"{100 * s:.1f}%", bar(s, mx), pct(al.get(f, [None])[0]), f"{wl.get(f, 0)} ({100 * wl.get(f, 0) / tot:.0f}%)"] for f, s in top_share], nums=(1, 3, 4))
+                  if top_share else '<p class="empty">Field data appears after the first weekly rebuild.</p>')
+                  + '<p class="src">Listhammer doesn\'t publish who has entered each event, so this is the current meta: how often each faction is played (share of games, last 4 weeks) and how many winning lists it put up in the last three weekends.</p>')
+    # per-army prep
+    facs = sorted(set(X.SLUG_NAMES.values()) | set(al))
+    a_opts = ""
+    if tf: a_opts += '<optgroup label="Team armies">' + "".join(f'<option value="{E(f)}">{E(f)}</option>' for f in tf) + "</optgroup>"
+    a_opts += '<optgroup label="All factions">' + "".join(f'<option value="{E(f)}">{E(f)}</option>' for f in facs) + "</optgroup>"
+    a_panes = ""
+    for f in facs:
+        ew, cov = expected_wr(f, by, share); worst, best = threats(f, by, share)
+        row = lambda x: [f'<a href="factions.html#{E(x[0])}">{E(x[0])}</a>', pct(x[1]), f"{100 * x[2]:.1f}%"]
+        tips = []
+        if worst: tips.append(f"Plan your list around <strong>{E(worst[0][0])}</strong>: they're common and you win {pct(worst[0][1])} into them.")
+        if len(worst) > 1: tips.append(f"Also practise into {', '.join(E(w[0]) for w in worst[1:])}.")
+        if best: tips.append(f"You should be favoured into {', '.join(E(b[0]) for b in best)}.")
+        fr = [r for r in R if r["faction"] == f]
+        if fr:
+            d, n = Counter(det1(r) for r in fr).most_common(1)[0]
+            tips.append(f"The winning build right now is <strong>{E(d)}</strong> ({n} of {len(fr)} winning lists).")
+        a_panes += (f'<div class="pane ar" data-f="{E(f)}" hidden><h2>Prep for {E(f)}</h2><div class="kpis">'
+                    f'<div class="kpi"><div class="k">EXPECTED WIN RATE VS THIS FIELD</div><div class="v">{pct(ew)}</div><div class="s">{tier(ew)}{f" · matchups cover {100 * cov:.0f}% of the field" if ew is not None else ""}</div></div>'
+                    f'<div class="kpi"><div class="k">OVERALL WIN RATE</div><div class="v">{pct(al.get(f, [None])[0])}</div><div class="s">GTs + RTTs, 4 weeks</div></div></div>'
+                    + (f'<div class="insight">{"".join(f"<p>{t}</p>" for t in tips)}</div>' if tips else "")
+                    + '<div class="grid"><div><h3>Biggest threats</h3>' + (table(["Opponent", "Your win rate", "Field"], [row(x) for x in worst], nums=(1, 2)) if worst else '<p class="empty">No matchup data yet.</p>')
+                    + '</div><div><h3>Best matchups</h3>' + (table(["Opponent", "Your win rate", "Field"], [row(x) for x in best], nums=(1, 2)) if best else '<p class="empty">No matchup data yet.</p>') + '</div></div>'
+                    + ("<h3>Recent winning lists to borrow from</h3>" + list_rows(fr, 6) if fr else "")
+                    + f'<p class="src"><a href="factions.html#{E(f)}">Full {E(f)} faction focus</a>.</p></div>')
+    body = (f'<style>{FEAT_CSS}</style><section><div class="controls"><label for="esel" class="src">Event</label><select id="esel">{ev_opts or "<option>No events yet</option>"}</select>'
+            f'<label for="asel" class="src">Army</label><select id="asel">{a_opts}</select><button class="btn" id="pcopy" type="button">Copy link</button></div>'
+            f'{ev_panes}<p class="src">★ = team members signed up. Add yourself with the "I\'m going" form on the Team page.</p></section>'
+            f'<section>{field_html}</section><section>{a_panes}</section>')
+    first_a = tf[0] if tf else (max(share, key=share.get) if share else facs[0])
+    code = ("<script>(function(){const es=document.getElementById('esel'),asl=document.getElementById('asel');"
+            "function upd(push){document.querySelectorAll('.pane.ev').forEach(p=>p.hidden=p.dataset.i!==es.value);"
+            "document.querySelectorAll('.pane.ar').forEach(p=>p.hidden=p.dataset.f!==asl.value);"
+            "const q=new URLSearchParams();q.set('event',es.value);q.set('army',asl.value);history.replaceState(null,'','?'+q);}"
+            "es.onchange=()=>{const p=document.querySelector('.pane.ev[data-i=\"'+es.value+'\"] .armies');"
+            "if(p){try{const a=JSON.parse(p.dataset.a);if(a.length&&[...asl.options].some(o=>o.value===a[0]))asl.value=a[0];}catch(e){}}upd();};"
+            "asl.onchange=()=>upd();document.getElementById('pcopy').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(location.href);"
+            "const q=new URLSearchParams(location.search);"
+            f"es.value=q.get('event')||{jd(default_ev or '0')};"
+            f"asl.value=[...asl.options].some(o=>o.value===q.get('army'))?q.get('army'):{jd(first_a)};"
+            "if(!q.get('army')&&!q.get('event'))es.onchange();else upd();})();</script>")
+    n_team = sum(1 for e in ev if going.get(_key(e.get("link"))) or going.get(_key(e.get("name"))))
+    lede = (f"Pick an event and an army to get the likely field, your expected win rate into it, the threats to practise against and the lists that are winning. "
+            + (f"<strong>{n_team} upcoming event{'s' if n_team != 1 else ''}</strong> have team members signed up." if n_team else ""))
+    return X.page("prep.html", "Event prep", "Event <b>prep pack</b>", lede, body + code, state, today)
+
+
+# ----------------------------------------------------------------------------- lists page
+LISTS_CSS = ("/*lists2*/.l2 .controls select,.l2 .controls input{max-width:220px}.l2 th[data-k]{cursor:pointer;user-select:none}"
+             ".l2 th[data-k]:after{content:' ↕';color:#4a4343}.l2 th.asc:after{content:' ↑';color:#d0262d}.l2 th.desc:after{content:' ↓';color:#d0262d}"
+             ".l2 label.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:#b3aa9b}.l2 .more{margin:12px 0}")
+
+
+def enhance_lists(lst_html, rows, tf):
+    """Add a new filterable ledger to the Lists page (and keep the original one behind a button)."""
+    data = [[r.get(c, "") for c in COLS] for r in rows]
+    s = re.sub(r'<section class="l2".*?<!--/l2-->', "", lst_html, flags=re.S)
+    if "/*lists2*/" not in s:
+        s = s.replace("</style>", LISTS_CSS + "\n.ledger{display:none}.show-old .ledger{display:block}\n</style>", 1)
+    block = ('<section class="l2" id="l2"><div class="controls">'
+             '<input id="q" type="search" placeholder="Search player, detachment or event" aria-label="Search">'
+             '<select id="fac" aria-label="Faction"><option value="">All factions</option></select>'
+             '<select id="det" aria-label="Detachment"><option value="">All detachments</option></select>'
+             '<select id="mis" aria-label="Mission"><option value="">All missions</option></select>'
+             '<select id="wkn" aria-label="Weekend"><option value="recent">Last 3 weekends</option></select>'
+             '<select id="rec" aria-label="Record"><option value="">Any record</option><option value="0">Undefeated</option><option value="1">One loss</option><option value="6">6+ wins</option></select>'
+             '<select id="size" aria-label="Event size"><option value="0">Any size</option><option value="20">20+ players</option><option value="40">40+ players</option><option value="60">60+ players</option><option value="100">100+ players</option></select>'
+             '<label class="chk"><input type="checkbox" id="team"> Team armies only</label>'
+             '<button class="btn" id="reset" type="button">Reset</button><button class="btn" id="copy" type="button">Copy link</button>'
+             '<span class="src" id="ct"></span></div>'
+             '<div class="tbl"><table><thead><tr><th data-k="iso">Date</th><th data-k="player">Player</th><th data-k="faction">Faction</th>'
+             '<th data-k="det">Detachment</th><th data-k="mission">Mission</th><th data-k="event">Event</th><th data-k="players" class="num">Players</th><th data-k="w" class="num">Record</th></tr></thead>'
+             '<tbody id="lt"></tbody></table></div><div class="more"><button class="btn" id="more" type="button">Show more</button>'
+             '<button class="btn" id="old" type="button">Show original table</button></div>'
+             '<p class="src">Links keep your filters, so you can share a view in Discord. Team armies come from team.json and the Team page forms.</p></section>'
+             '<script>(function(){const C=' + jd(COLS) + ',D=' + jd(data) + '.map(r=>Object.fromEntries(C.map((c,i)=>[c,r[i]]))),TF=' + jd(tf) + ';'
+             'const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
+             'const d1=r=>(r.det||"").split(" · ")[0]||"Unknown";let lim=100,sk="iso",sd=-1;'
+             'const uniq=a=>[...new Set(a.filter(Boolean))].sort();'
+             'const fill=(el,vals,keep)=>{const v=keep??el.value;el.length=1;vals.forEach(x=>el.add(new Option(x,x)));el.value=vals.includes(v)?v:"";};'
+             'fill($("fac"),uniq(D.map(r=>r.faction)));fill($("mis"),uniq(D.map(r=>r.mission)));'
+             'const wks=[...new Map(D.filter(r=>r.wk&&r.wk!=="Earlier").sort((a,b)=>a.iso<b.iso?1:-1).map(r=>[r.wk,1])).keys()];wks.forEach(w=>$("wkn").add(new Option(w,w)));$("wkn").add(new Option("All lists","all"));'
+             'if(!TF.length){$("team").disabled=true;$("team").parentNode.title="Add team armies in team.json";}'
+             'function dets(){fill($("det"),uniq(D.filter(r=>!$("fac").value||r.faction===$("fac").value).map(d1)));}'
+             'const F=["q","fac","det","mis","wkn","rec","size"];'
+             'function state(){const p=new URLSearchParams();F.forEach(k=>{const v=$(k).value;if(v&&!(k==="wkn"&&v==="recent")&&!(k==="size"&&v==="0"))p.set(k,v);});'
+             'if($("team").checked)p.set("team","1");if(sk!=="iso"||sd!==-1)p.set("sort",sk+(sd>0?"":"-"));return p;}'
+             'function draw(){const q=$("q").value.toLowerCase(),f=$("fac").value,dt=$("det").value,m=$("mis").value,w=$("wkn").value,rc=$("rec").value,sz=+$("size").value,tm=$("team").checked;'
+             'let r=D.filter(x=>(!f||x.faction===f)&&(!dt||d1(x)===dt)&&(!m||x.mission===m)&&(w==="all"||(w==="recent"?x.wk!=="Earlier":x.wk===w))'
+             '&&(rc===""||(rc==="6"?x.w>=6:x.l==+rc))&&(+x.players||0)>=sz&&(!tm||TF.includes(x.faction))'
+             '&&(!q||(x.player+" "+x.det+" "+x.event+" "+x.faction).toLowerCase().includes(q)));'
+             'r.sort((a,b)=>{let A=a[sk],B=b[sk];if(sk==="w"){A=a.w*10-a.l;B=b.w*10-b.l;}if(sk==="players"){A=+A||0;B=+B||0;}return (A>B?1:A<B?-1:0)*sd;});'
+             '$("ct").textContent=r.length+" lists";'
+             '$("lt").innerHTML=r.slice(0,lim).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.player)}</td><td><a href="factions.html#${encodeURIComponent(x.faction)}">${esc(x.faction)}</a></td>'
+             '<td>${esc(x.det)}</td><td>${esc(x.mission)}</td><td>${esc(x.event)}</td><td class="num">${esc(x.players)}</td><td class="num${x.l?"":" good"}">${esc(x.rec)}</td></tr>`).join("")'
+             '||\'<tr><td colspan=8 class="empty">No lists match.</td></tr>\';'
+             '$("more").hidden=r.length<=lim;document.querySelectorAll("#l2 th[data-k]").forEach(t=>t.className=(t.className.includes("num")?"num ":"")+(t.dataset.k===sk?(sd>0?"asc":"desc"):""));'
+             'const p=state().toString();history.replaceState(null,"",p?"#"+p:location.pathname);}'
+             'function load(){const h=location.hash.slice(1),p=new URLSearchParams(h.includes("=")?h:"");'
+             'if(p.get("fac")||p.get("faction"))$("fac").value=p.get("fac")||p.get("faction");dets();'
+             'F.forEach(k=>{if(k!=="fac"&&p.get(k)!==null)$(k).value=p.get(k);});$("team").checked=p.get("team")==="1";'
+             'const s=p.get("sort");if(s){sd=s.endsWith("-")?-1:1;sk=s.replace(/-$/,"");}}'
+             '$("fac").onchange=()=>{dets();lim=100;draw();};["q"].forEach(k=>$(k).oninput=()=>{lim=100;draw();});'
+             '["det","mis","wkn","rec","size","team"].forEach(k=>$(k).onchange=()=>{lim=100;draw();});'
+             'document.querySelectorAll("#l2 th[data-k]").forEach(t=>t.onclick=()=>{const k=t.dataset.k;sd=sk===k?-sd:(k==="iso"||k==="w"||k==="players"?-1:1);sk=k;draw();});'
+             '$("more").onclick=()=>{lim+=200;draw();};$("reset").onclick=()=>{F.forEach(k=>$(k).value=k==="wkn"?"recent":k==="size"?"0":"");$("team").checked=false;sk="iso";sd=-1;dets();draw();};'
+             '$("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href);$("copy").textContent="Copied";setTimeout(()=>$("copy").textContent="Copy link",1500);};'
+             '$("old").onclick=()=>{document.body.classList.toggle("show-old");$("old").textContent=document.body.classList.contains("show-old")?"Hide original table":"Show original table";};'
+             'load();draw();})();</script><!--/l2-->')
+    i = s.find('<section class="ledger"')
+    return s[:i] + block + s[i:] if i >= 0 else s.replace("</body>", block + "</body>", 1)
+
+
+# ----------------------------------------------------------------------------- hook for extras.render_site
+def extend_site(X, today, ent, state, team):
+    hist = X.load("data/history.json", []); mdata = X.load("data/matchups.json", {})
+    files = {"factions.html": render_factions(X, hist, mdata, team, ent, state, today),
+             "prep.html": render_prep(X, hist, mdata, X.load("data/events.json", []), team, ent, state, today)}
+    for fn, s in files.items(): open(fn, "w", encoding="utf-8").write(s)
+    m = movers(hist)
+    for fn, before, link in (("history.html", "<section>", False), ("index.html", '<section class="figs"', True)):
+        try:
+            s = open(fn, encoding="utf-8").read()
+            open(fn, "w", encoding="utf-8").write(put_movers(s, movers_html(m, link), before))
+        except FileNotFoundError: pass
+    return list(files)

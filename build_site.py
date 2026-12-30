@@ -218,6 +218,11 @@ def full(today):
     html=X.apply_pros(html, X.pro_feed_html(items,quiet,today,X.ai_summary(items)))
     X.save_text(X.TEMPLATE,html)
     idx,lst=X.split_lists(html)
+    import features as F
+    ent,repo=get_entries()
+    try:
+        F.save_rows(rows); lst=F.enhance_lists(lst,rows,X.team_factions(X.load("team.json",{}),ent))
+    except Exception as e: print("Lists filters skipped:",str(e)[:200])
     open("index.html","w",encoding="utf-8").write(idx); open("lists.html","w",encoding="utf-8").write(lst)
     gt_wr,_=wr_table(gt_js); al_wr,_=wr_table(all_js)
     recent=[r for r in rows if r.get("wk","Earlier")!="Earlier"]
@@ -225,10 +230,12 @@ def full(today):
     if matchups: X.save("data/matchups.json",{"updated":today.isoformat(),"view":"GTs + RTTs, last 4 weeks","by":matchups})
     if events: X.save("data/events.json",events)
     X.save("data/state.json",state)
-    ent,repo=get_entries(); X.render_site(today,ent,repo)
+    X.render_site(today,ent,repo)
     latest=[r for r in rows if r.get("wk")==stats["weekends"][-1]]
     site=os.environ.get("SITE_URL") or (f"https://{repo.split('/')[0].lower()}.github.io/{repo.split('/')[1]}/" if "/" in repo else "")
-    X.post_discord(X.discord_message(stats,latest,rules,site))
+    try: mv=F.discord_line(F.movers(X.load("data/history.json",[])))
+    except Exception: mv=""
+    X.post_discord(X.discord_message(stats,latest,rules,"")+mv+("\n"+site if site else ""))
     print(stats)
 
 def team_only(today):

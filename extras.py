@@ -107,7 +107,7 @@ NAV_CSS = """/*site-nav*/.site-nav{position:sticky;top:0;z-index:10;display:flex
 .site-nav a{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:17px;text-transform:uppercase;color:#b3aa9b;text-decoration:none;padding:12px;border-bottom:2px solid transparent;white-space:nowrap}
 .site-nav a[aria-current=page]{color:#e6e0d3;border-bottom-color:#d0262d}
 .rules-alert{background:rgba(208,38,45,.16);border-bottom:1px solid #d0262d;color:#e6e0d3;padding:10px 24px;font-size:14px}.rules-alert a{color:#e6e0d3}"""
-NAV = [("index.html", "Meta"), ("lists.html", "Lists"), ("pros.html", "Pros"), ("matchups.html", "Matchups"), ("mathhammer.html", "Mathhammer"), ("team.html", "Team"), ("events.html", "Events"), ("history.html", "History")]
+NAV = [("index.html", "Meta"), ("lists.html", "Lists"), ("factions.html", "Factions"), ("pros.html", "Pros"), ("matchups.html", "Matchups"), ("prep.html", "Prep"), ("mathhammer.html", "Mathhammer"), ("team.html", "Team"), ("events.html", "Events"), ("history.html", "History")]
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">'
 HC = '<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>'
 
@@ -558,4 +558,7 @@ def render_site(today, ent, repo):
              "team.html": render_team(ent, repo, state, today)}
     for fn, s in files.items(): open(fn, "w", encoding="utf-8").write(s)
     inject_index("index.html", state, today)
-    return list(files)
+    import sys, features
+    try: extra = features.extend_site(sys.modules[__name__], today, ent, state, team)
+    except Exception as e: print("New feature pages skipped:", str(e)[:200]); extra = []
+    return list(files) + extra
