@@ -461,24 +461,31 @@ def collect_pro_items(today, days=21):
 
 def ai_summary(items):
     key = os.environ.get("GEMINI_API_KEY")
-    if not key or not items: return ""
+    if not key: print("AI summary: no GEMINI_API_KEY secret found, skipping."); return ""
+    if not items: print("AI summary: no pro items this week, skipping."); return ""
     model = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
-    lines = "\n".join(f'{n}. [{i["source"]}, {i["date"]}] {i["title"]} — {i["desc"][:350]} URL: {i["link"]}' for n, i in enumerate(items, 1))
+    lines = "\n".join(f'{n}. [{i["source"]}, {i["date"]}] {i["title"]} - {i["desc"][:350]} URL: {i["link"]}' for n, i in enumerate(items, 1))
     prompt = ("You summarise competitive Warhammer 40,000 content for a team website. Use ONLY the items below; do not add facts from memory. "
               "Write 3 to 6 bullet points in British English about what the pros are saying about the current meta, rules changes and winning lists. "
-              "Start each bullet with '- ' and end it with the URL of the item it is based on, in square brackets. If the items say nothing useful, reply NONE.\n\n" + lines)
+              "Start each bullet with '- ' and end it with the exact URL of the item it is based on, in square brackets. If the items say nothing useful, reply NONE.\n\n" + lines)
     try:
         b = http(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
                  headers={"Content-Type": "application/json", "x-goog-api-key": key}, timeout=60)
         text = "".join(p.get("text", "") for p in json.loads(b)["candidates"][0]["content"]["parts"])
     except Exception as e:
-        print("AI summary skipped:", str(e)[:120]); return ""
-    ok = {i["link"]: i["source"] for i in items}
+        print("AI summary skipped:", str(e)[:200]); return ""
+    ok = {i["link"].rstrip("/"): i["source"] for i in items}
+    raw = [ln for ln in text.splitlines() if re.match(r"^\s*(?:[-*\u2022]|\d+[.)])\s+", ln)]
     lis = []
-    for ln in text.splitlines():
-        m = re.match(r"^\s*[-*]\s+(.*?)\s*\[(https?://[^\]]+)\]\s*$", ln)
-        if m and m.group(2) in ok:
-            lis.append(f'<li>{E(m.group(1))} (<a href="{E(m.group(2))}" target="_blank" rel="noopener">{E(ok[m.group(2)])}</a>)</li>')
+    for ln in raw:
+        urls = [u.rstrip(".,;/") for u in re.findall(r"https?://[^\s\]\)>\"']+", ln)]
+        url = next((u for u in urls if u in ok), None)
+        if not url: continue
+        body = re.sub(r"\[[^\]]*\]\(https?://[^)]+\)", "", ln)
+        body = re.sub(r"[\[\(]?https?://[^\s\]\)]+[\]\)]?", "", body)
+        body = re.sub(r"^\s*(?:[-*\u2022]|\d+[.)])\s+", "", body).replace("**", "").replace("()", "").strip(" -:;,.")
+        if body: lis.append(f'<li>{E(body)}. (<a href="{E(url)}" target="_blank" rel="noopener">{E(ok[url])}</a>)</li>')
+    print(f"AI summary: model {model}, {len(raw)} bullets returned, {len(lis)} kept." + ("" if lis else f" Reply started: {text[:200]!r}"))
     return ('<p><strong>This week, summarised by AI from the links below:</strong></p><ul>' + "".join(lis) + '</ul>') if lis else ""
 
 def pro_feed_html(items, notes, today, summary=""):
