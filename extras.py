@@ -559,7 +559,7 @@ def discord_message(stats, rows_latest, rules, site):
     wr = ", ".join(f"{w[0]} {w[1]}%" for w in stats["top_wr"][:3])
     big = [r for r in rows_latest if r["l"] == 0 and r["w"] >= 6]
     msg = [f"**Bound by War meta, updated {dt.date.today().strftime('%d %b')}**",
-           f"Most winning lists (last 3 weekends): {top}", f"Top win rates (GTs + RTTs, 4 weeks): {wr}",
+           f"Most winning lists (last 4 weeks): {top}", f"Top win rates (GTs + RTTs, 4 weeks): {wr}",
            f"Most played winning build: {stats['build'][0][0]} {stats['build'][0][1]} ({stats['build'][1]} lists)"]
     if big: msg.append("New 6-0+ lists: " + "; ".join(f"{r['player']} ({r['faction']}, {r['event']}, {r['rec']})" for r in big[:5]))
     if rules: msg.append(f":rotating_light: New rules update v{rules['version']} ({rules['date']}): {RULES_URL}")

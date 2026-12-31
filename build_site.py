@@ -59,35 +59,45 @@ def build(rows, gt_js, all_js, today=None, template=None):
     # weekends: Sunday on/after each date
     for r in rows:
         d=dt.date.fromisoformat(r["iso"]); r["sun"]=(d+dt.timedelta(days=(6-d.weekday())%7)).isoformat()
-    suns=sorted({r["sun"] for r in rows if r["sun"]<=today.isoformat()},reverse=True)[:3]
+    start=today-dt.timedelta(days=28)
+    inwin=lambda r: start.isoformat()<=r["iso"]<=today.isoformat()
+    suns=sorted({r["sun"] for r in rows if inwin(r)},reverse=True)
     labels={x:weekend_label(dt.date.fromisoformat(x)) for x in suns}
-    for r in rows: r["wk"]=labels.get(r["sun"],"Earlier")
+    for r in rows: r["wk"]=labels.get(r["sun"],"Earlier") if inwin(r) else "Earlier"
     order=[labels[x] for x in sorted(suns)]          # oldest..newest
     W=[r for r in rows if r["wk"]!="Earlier"]
     fc=Counter(r["faction"] for r in W).most_common()
     dc=Counter((r["faction"],r["det"].split(" · ")[0]) for r in W).most_common(1)
     clean=sum(r["l"]==0 for r in W); evs=len({r["event"] for r in W})
-    first=dt.date.fromisoformat(min(suns))-dt.timedelta(days=2); last=dt.date.fromisoformat(max(suns))
+    first=start; last=today
     rng=f"{first.day} {first.strftime('%B')}–{last.day} {last.strftime('%B %Y')}" if first.month!=last.month else f"{first.day}–{last.day} {last.strftime('%B %Y')}"
     data=[[r["player"],r["faction"],r["det"],r["mission"],r["event"],r["players"],r["date"],r["iso"],r["wk"],r["rec"],r["w"],r["l"],r["d"]] for r in rows]
     s=re.sub(r"const RAW=\[.*?\];\n","const RAW="+json.dumps(data,ensure_ascii=False).replace("</","<\\/")+";\n",s,count=1,flags=re.S)
     # weekend keys in JS
-    oldkeys=re.findall(r"fc\[d\.faction\]=fc\[d\.faction\]\|\|\{'([^']+)':0,'([^']+)':0,'([^']+)':0",s)
-    if oldkeys:
-        for o,n in zip(oldkeys[0],order): s=s.replace(f"'{o}'",f"'{n}'")
+    pal=["C.rule","'#4a4343'","C.g2","C.g1","C.red"]
+    cols=pal[-len(order):] if len(order)<=len(pal) else ["C.g2"]*(len(order)-1)+["C.red"]
+    chart=("const WEEKS="+json.dumps(order,ensure_ascii=False)+",WCOL=["+",".join(cols)+"];const fc={};"
+           "RECENT.forEach(d=>{fc[d.faction]=fc[d.faction]||{t:0};fc[d.faction][d.wk]=(fc[d.faction][d.wk]||0)+1;fc[d.faction].t++;});\n"
+           "const fac=Object.entries(fc).sort((a,b)=>b[1].t-a[1].t||a[0].localeCompare(b[0]));\n"
+           "Highcharts.chart('factions',{chart:{type:'bar'},xAxis:{categories:fac.map(f=>f[0])},\n"
+           " tooltip:{shared:true},legend:{enabled:true,reversed:true,align:'left',verticalAlign:'top'},\n"
+           " plotOptions:{bar:{stacking:'normal',borderWidth:0,pointPadding:.06,groupPadding:.04},series:{dataLabels:{enabled:false}}},\n"
+           " series:WEEKS.map((w,i)=>Object.assign({name:w,color:WCOL[i],legendIndex:i,data:fac.map(f=>f[1][w]||0)},i===WEEKS.length-1?{dataLabels:{enabled:true,inside:false,"
+           "formatter:function(){return this.point.stackTotal;},style:{color:C.text,textOutline:'none',fontFamily:\"'IBM Plex Mono',monospace\",fontWeight:'500'}}}:{}))});\n")
+    s=re.sub(r"const (?:WEEKS=.*?;const )?fc=\{\};.*?(?=const dc=\{\};)",lambda m: chart,s,count=1,flags=re.S)
     sel=re.search(r'<select id="wk".*?</select>',s,flags=re.S).group(0)
-    newsel='<select id="wk" aria-label="Weekend">\n      <option value="recent">Last 3 weekends</option>'+"".join(f'<option value="{l}">{l}</option>' for l in reversed(order))+'\n      <option value="all">All older lists too</option></select>'
+    newsel='<select id="wk" aria-label="Weekend">\n      <option value="recent">Last 4 weeks</option>'+"".join(f'<option value="{l}">{l}</option>' for l in reversed(order))+'\n      <option value="all">All older lists too</option></select>'
     s=s.replace(sel,newsel)
     gt,gtm=wr_table(gt_js); al,alm=wr_table(all_js)
     s=re.sub(r"const VIEWS=\{.*?\};\n","const VIEWS="+json.dumps({"al":{"wr":al,"mi":alm,"label":"GTs + RTTs"},"gt":{"wr":gt,"mi":gtm,"label":"GTs only"}},ensure_ascii=False)+";\n",s,count=1,flags=re.S)
     # text
     t1,t2=fc[0],fc[1]; topal=sorted(al,key=lambda x:-x[1]); low=[x for x in sorted(al,key=lambda x:x[1]) if x[3]>=500][0]
     s=re.sub(r'<p class="kicker">.*?</p>',f'<p class="kicker">Bound by War meta report · Warhammer 40,000 · 11th edition · {rng}</p>',s,count=1,flags=re.S)
-    s=re.sub(r"<h1>.*?</h1>",f"<h1><b>{t1[0]} and {t2[0]}</b> lead three weekends of winning lists</h1>",s,count=1,flags=re.S)
+    s=re.sub(r"<h1>.*?</h1>",f"<h1><b>{t1[0]} and {t2[0]}</b> lead the last four weeks of winning lists</h1>",s,count=1,flags=re.S)
     rest=", ".join(f"{f} ({n})" for f,n in fc[2:4])
     s=re.sub(r'<p class="lede">.*?</p>',f'<p class="lede">Across the weekends of {", ".join(order[:-1])} and {order[-1]}, Listhammer recorded <strong>{len(W)} winning lists</strong> (undefeated or one loss) from <strong>{evs} events</strong>. {t1[0]} put up {t1[1]} of them and {t2[0]} {t2[1]}, with {rest} next. The single most common build was <strong>{dc[0][0][0]} {dc[0][0][1]}</strong>, with {dc[0][1]} lists. {clean} of the {len(W)} went undefeated. Updated {today.day} {today.strftime("%B %Y")}.</p>',s,count=1,flags=re.S)
     s=re.sub(r"(<section class=\"figs\">\s*<div>\s*<h2>).*?(</h2>)",rf"\g<1>{t1[0]} and {t2[0]} put up the most winning lists\g<2>",s,count=1,flags=re.S)
-    s=re.sub(r"(<div id=\"dets\"></div>\s*<p class=\"src\">).*?(Source)",r"\g<1>Top 12 faction and detachment pairs, last three weekends. Detachment = first tag on each list. \g<2>",s,count=1,flags=re.S)
+    s=re.sub(r"(<div id=\"dets\"></div>\s*<p class=\"src\">).*?(Source)",r"\g<1>Top 12 faction and detachment pairs, last four weeks. Detachment = first tag on each list. \g<2>",s,count=1,flags=re.S)
     s=re.sub(r"(<div>\s*<h2>)[^<]*(</h2>\s*<div id=\"dets\")",rf"\g<1>{dc[0][0][1]} is the most played winning build\g<2>",s,count=1,flags=re.S)
     s=re.sub(r"Red = [0-9–]+ [A-Za-z]{3}\.",f"Red = {order[-1]}.",s)
     s=re.sub(r"(<section class=\"wr\">\s*<h2>).*?(</h2>)",rf"\g<1>{topal[0][0]} top the win rates; {low[0]} sit at {low[1]:g}%\g<2>",s,count=1,flags=re.S)

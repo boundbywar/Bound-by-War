@@ -4,11 +4,12 @@ per-faction news. Uses Google AI (GEMINI_API_KEY) when set; otherwise writes an 
 from the articles' own sentences. Output: data/news.json."""
 import json, os, re, html, datetime as dt
 from collections import Counter, defaultdict
+import datetime as dt
 
 NEWS_FILE = "data/news.json"
 FACTIONS = []
 AI_STATUS = {"status": "not run"}
-DAYS = 14
+DAYS = 28
 MAX_ARTICLES = 16
 
 # name, feed, optional title filter (for general sites that cover more than 40k)
@@ -142,7 +143,7 @@ def ai_writeup(X, items, stats_text):
               "Use ONLY the stats and articles below; never invent numbers, results, players or rules. British English. "
               "Every news point must cite the URL of the article it comes from, exactly as given. Return JSON only, in this shape:\n"
               '{"meta_headline": "max 12 words, the single biggest meta story right now, from the current STATS only; no source names", '
-              '"meta_lede": "3-4 sentences of champion-level analysis of the CURRENT meta (the last 3 weekends and last 4 weeks of STATS only) for the top of the meta page: who is winning and why, what is rising or falling, the build to beat and what to bring against it. Never mention websites, podcasts, authors or sources by name, and never use season-long or year-in-review figures here. No URLs.", '
+              '"meta_lede": "3-4 sentences of champion-level analysis of the CURRENT meta (the last 4 weeks of STATS only) for the top of the meta page: who is winning and why, what is rising or falling, the build to beat and what to bring against it. Never mention websites, podcasts, authors or sources by name, and never use season-long or year-in-review figures here. No URLs.", '
               '"headline": "one punchy sentence on the biggest competitive story in the articles", '
               '"summary": [{"text": "...", "url": "..."}] (3-5 points, each an insight a competitive player can act on), '
               '"themes": [{"title": "Rules and balance | Results and winning lists | Analysis and tactics", "points": [{"text": "...", "url": "..."}]}], '
@@ -231,7 +232,7 @@ def stats_brief(X, stats, rows):
     hist = X.load("data/history.json", [])
     out = []
     if stats:
-        out.append(f"Winning lists (undefeated or one loss), last 3 weekends: {stats.get('lists')} from {stats.get('events')} events, {stats.get('clean')} undefeated.")
+        out.append(f"Winning lists (undefeated or one loss), last 4 weeks: {stats.get('lists')} from {stats.get('events')} events, {stats.get('clean')} undefeated.")
         out.append("Most winning lists by faction: " + ", ".join(f"{f} {n}" for f, n in stats.get("top", [])) + ".")
         out.append(f"Most common winning build: {stats['build'][0][0]} {stats['build'][0][1]} ({stats['build'][1]} lists).")
     pts = [h for h in hist if "al" in h]
@@ -257,8 +258,27 @@ def build(X, today, rows, stats):
     wr = ai or extractive(items)
     wr["mode"] = "ai" if ai else "extractive"
     wr["ai_status"] = AI_STATUS["status"]
-    out = {"date": today.isoformat(), "items": [{k: i.get(k) for k in ("source", "date", "title", "link", "cat", "factions")} for i in items],
-           "quiet": quiet, **wr}
+    prev = X.load(NEWS_FILE, {})
+    cutoff = (today - dt.timedelta(days=DAYS)).isoformat()
+    wk = lambda s: dt.date.fromisoformat(s).isocalendar()[:2]
+    # articles: keep everything still inside the 4-week window, newest first
+    fresh = [{k: i.get(k) for k in ("source", "date", "title", "link", "cat", "factions")} for i in items]
+    seen = {a["link"] for a in fresh}
+    fresh += [a for a in prev.get("items", []) if a.get("link") not in seen and a.get("date", "") >= cutoff]
+    fresh.sort(key=lambda a: a.get("date", ""), reverse=True)
+    dated = {a["link"].rstrip("/"): a["date"] for a in fresh}
+    def stamp(pts):
+        for p in pts or []: p["date"] = dated.get((p.get("url") or "").rstrip("/"), p.get("date", today.isoformat()))
+        return sorted(pts or [], key=lambda p: p.get("date", ""), reverse=True)
+    wr["summary"] = stamp(wr.get("summary"))
+    for t in wr.get("themes", []): t["points"] = stamp(t["points"])
+    for f in wr.get("factions", {}): wr["factions"][f] = stamp(wr["factions"][f])
+    # weekly briefs: this week's replaces any earlier one from the same week; older weeks drop off after 4 weeks
+    brief = {"date": today.isoformat(), "mode": wr["mode"], "headline": wr.get("headline", ""), "summary": wr["summary"], "themes": wr.get("themes", [])}
+    weeks = prev.get("weeks") or ([{"date": prev["date"], "mode": prev.get("mode"), "headline": prev.get("headline", ""), "summary": prev.get("summary", []),
+                                    "themes": prev.get("themes", [])}] if prev.get("date") else [])
+    weeks = [brief] + [w for w in weeks if w.get("date") and wk(w["date"]) != wk(today.isoformat()) and w["date"] >= cutoff]
+    out = {"date": today.isoformat(), "items": fresh, "quiet": quiet, "weeks": weeks[:5], **wr}
     X.save(NEWS_FILE, out)
     print(f"News: {len(items)} relevant articles from {len(FEEDS) - len(quiet)} sources; {len(out['summary'])} headline points.")
     return out

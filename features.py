@@ -198,7 +198,7 @@ def faction_insight(f, al, gt, prev, share, by, R, rank, nfac):
     if fr:
         tot = len(R); dc = Counter(det1(r) for r in fr).most_common()
         top, n = dc[0]; conc = n / len(fr)
-        s.append(f"They put up {len(fr)} of the {tot} winning lists in the last three weekends ({100 * len(fr) / tot:.1f}%).")
+        s.append(f"They put up {len(fr)} of the {tot} winning lists in the last four weeks ({100 * len(fr) / tot:.1f}%).")
         if conc >= 0.6 and len(fr) >= 4:
             s.append(f"The community has settled on one build: <strong>{E(top)}</strong> is {100 * conc:.0f}% of their winning lists.")
         elif len(dc) >= 3:
@@ -206,7 +206,7 @@ def faction_insight(f, al, gt, prev, share, by, R, rank, nfac):
         clean = sum(1 for r in fr if not r.get("l"))
         if clean: s.append(f"{clean} of those went undefeated.")
     elif wr is not None:
-        s.append("They haven't put up a winning list in the last three weekends.")
+        s.append("They haven't put up a winning list in the last four weeks.")
     worst, best = threats(f, by, share)
     if worst:
         x = worst[0]; s.append(f"Biggest problem: <strong>{E(x[0])}</strong>. They win only {pct(x[1])} into them, and {E(x[0])} make up {100 * x[2]:.0f}% of games, so you'll meet them often.")
@@ -228,7 +228,7 @@ def faction_pane(f, hist, al, gt, share, by, R, team, ent, ranks, news=None):
     chg = f"{pp(wr - prev)} on last week" if (wr is not None and prev is not None) else "first reading"
     tw, tl, td = team_record(ent, f)
     k = (kpi("WIN RATE, GTs + RTTs", pct(wr), chg) + kpi("WIN RATE, GTs ONLY", pct(gw), f"{gg:,} games" if gg else "")
-         + kpi("RANK", f"{rank}/{len(ranks)}" if rank else "–", tier(wr)) + kpi("WINNING LISTS, 3 WEEKENDS", len(fr), f"{100 * len(fr) / max(1, len(R)):.1f}% of all")
+         + kpi("RANK", f"{rank}/{len(ranks)}" if rank else "–", tier(wr)) + kpi("WINNING LISTS, 4 WEEKS", len(fr), f"{100 * len(fr) / max(1, len(R)):.1f}% of all")
          + kpi("FIELD SHARE", f"{100 * share.get(f, 0):.1f}%", f"{g:,} games") + (kpi("TEAM PRACTICE", f"{tw}-{tl}-{td}", "W-L-D") if tw + tl + td else ""))
     body = (f'<div class="kpis">{k}</div><div class="insight">{faction_insight(f, al, gt, prev, share, by, R, rank, len(ranks))}</div>')
     if len(pts) >= 2:
@@ -284,7 +284,7 @@ def render_factions(X, hist, mdata, team, ent, state, today):
     first = tf[0] if tf else (min(ranks, key=ranks.get) if ranks else facs[0])
     body = (f'<style>{FEAT_CSS}</style><section><div class="controls"><label for="fsel" class="src">Faction</label><select id="fsel">{opts}</select>'
             '<button class="btn" id="fcopy" type="button">Copy link</button></div>' + panes
-            + '<p class="src">Built from Listhammer win rates (last 4 weeks), matchup tables and the winning lists of the last three weekends. '
+            + '<p class="src">Built from Listhammer win rates (last 4 weeks), matchup tables and the winning lists of the last four weeks. '
               'Insights are worked out from those numbers every Wednesday.</p></section>')
     code = ("const S=" + jd(series) + ",FIRST=" + jd(first) + ";let ch;"
             "const sel=document.getElementById('fsel');"
@@ -340,7 +340,7 @@ def render_prep(X, hist, mdata, events, team, ent, state, today):
     field_html = ("<h2>The likely field</h2>" + (table(["Faction", "Share of games", "", "Win rate", "Winning lists"],
                   [[f'<a href="factions.html#{E(f)}">{E(f)}</a>', f"{100 * s:.1f}%", bar(s, mx), pct(al.get(f, [None])[0]), f"{wl.get(f, 0)} ({100 * wl.get(f, 0) / tot:.0f}%)"] for f, s in top_share], nums=(1, 3, 4))
                   if top_share else '<p class="empty">Field data appears after the first weekly rebuild.</p>')
-                  + '<p class="src">Listhammer doesn\'t publish who has entered each event, so this is the current meta: how often each faction is played (share of games, last 4 weeks) and how many winning lists it put up in the last three weekends.</p>')
+                  + '<p class="src">Listhammer doesn\'t publish who has entered each event, so this is the current meta: how often each faction is played (share of games, last 4 weeks) and how many winning lists it put up in the last four weeks.</p>')
     # per-army prep
     facs = sorted(set(X.SLUG_NAMES.values()) | set(al))
     a_opts = ""
@@ -405,7 +405,7 @@ def enhance_lists(lst_html, rows, tf):
              '<select id="fac" aria-label="Faction"><option value="">All factions</option></select>'
              '<select id="det" aria-label="Detachment"><option value="">All detachments</option></select>'
              '<select id="mis" aria-label="Mission"><option value="">All missions</option></select>'
-             '<select id="wkn" aria-label="Weekend"><option value="recent">Last 3 weekends</option></select>'
+             '<select id="wkn" aria-label="Weekend"><option value="recent">Last 4 weeks</option></select>'
              '<select id="rec" aria-label="Record"><option value="">Any record</option><option value="0">Undefeated</option><option value="1">One loss</option><option value="6">6+ wins</option></select>'
              '<select id="size" aria-label="Event size"><option value="0">Any size</option><option value="20">20+ players</option><option value="40">40+ players</option><option value="60">60+ players</option><option value="100">100+ players</option></select>'
              '<label class="chk"><input type="checkbox" id="team"> Team armies only</label>'
@@ -478,18 +478,33 @@ def big_wins(rows, n=12):
     return sorted([r for r in recent(rows) if (r.get("w") or 0) >= 6 and not r.get("l")], key=lambda r: (-(r.get("w") or 0), -(r.get("players") or 0)))[:n]
 
 
+def _when(s):
+    try: return dt.date.fromisoformat(s).strftime("%d %b").lstrip("0")
+    except Exception: return ""
+
+
+def _pt(p): return (f'<li>{E(p["text"])} <a class="src2" href="{E(p["url"])}" target="_blank" rel="noopener">({E(p.get("source", "source"))}'
+                    + (f', {_when(p["date"])}' if p.get("date") else "") + ")</a></li>")
+
+
+def _brief(w, first):
+    d = dt.date.fromisoformat(w["date"])
+    h = (f'<section class="news"><p class="kicker">{"This week" if first else "Earlier"} · written {E(d.strftime("%a %d %b %Y"))}</p>'
+         + (f'<h2>{E(w["headline"])}</h2>' if w.get("headline") and not first else "<h2>The week in brief</h2>"))
+    if w.get("summary"): h += "<ul>" + "".join(_pt(p) for p in w["summary"]) + "</ul>"
+    for t in w.get("themes", []):
+        if t.get("points"): h += f'<h3>{E(t["title"])}</h3><ul>' + "".join(_pt(p) for p in t["points"]) + "</ul>"
+    return h + "</section>"
+
+
 def render_news_pros(X, news, state, today):
     rows = load_rows(); items = news.get("items", [])
     srcs = sorted({i["source"] for i in items})
-    d = dt.date.fromisoformat(news["date"]).strftime("%d %B %Y").lstrip("0")
-    how = ("summarised by AI from the articles themselves" if news.get("mode") == "ai" else "picked from the articles' own words")
-    lede = (f"Written {d} from <strong>{len(items)} relevant articles</strong> across {len(srcs)} sources ({E(', '.join(srcs))}), {how}. "
-            "Every point links to where it came from. Refreshed every Wednesday.") if items else "No relevant articles found this week."
+    weeks = news.get("weeks") or [{"date": news["date"], "headline": news.get("headline", ""), "summary": news.get("summary", []), "themes": news.get("themes", [])}]
+    lede = (f"Built from <strong>{len(items)} competitive articles</strong> from the last four weeks across {len(srcs)} sources ({E(', '.join(srcs))}). "
+            "Newest first: each Wednesday's briefing goes to the top and older ones move down, dated, until they drop out after four weeks. Every point links to where it came from.") if items else "No relevant articles in the last four weeks."
     body = f"<style>{FEAT_CSS}{NEWS_CSS}</style>"
-    if news.get("summary"):
-        body += '<section class="news"><h2>The week in brief</h2><ul>' + "".join(_pt(p) for p in news["summary"]) + "</ul></section>"
-    for t in news.get("themes", []):
-        body += f'<section class="news"><h2>{E(t["title"])}</h2><ul>' + "".join(_pt(p) for p in t["points"]) + "</ul></section>"
+    for n, w in enumerate(weeks): body += _brief(w, n == 0)
     fac = news.get("factions", {})
     if fac:
         cards = "".join(f'<div class="card"><h3><a href="factions.html#{E(f)}" style="color:inherit">{E(f)}</a></h3><ul>' + "".join(_pt(p) for p in v[:3]) + "</ul></div>"
@@ -497,17 +512,15 @@ def render_news_pros(X, news, state, today):
         body += f'<section class="news"><h2>Factions in the news</h2><div class="grid">{cards}</div></section>'
     bw = big_wins(rows)
     if bw:
-        body += ("<section><h2>6-0 and better, last three weekends</h2>" + table(["Player", "Faction", "Detachment", "Event", "Players", "Record"],
-                 [[E(r["player"]), f'<a href="factions.html#{E(r["faction"])}">{E(r["faction"])}</a>', E(r.get("det", "")), E(r.get("event", "")), r.get("players") or "", f'<span class="good">{E(r["rec"])}</span>'] for r in bw], nums=(4, 5))
+        body += ("<section><h2>6-0 and better, last four weeks</h2>" + table(["Date", "Player", "Faction", "Detachment", "Event", "Players", "Record"],
+                 [[E(r.get("date", "")), E(r["player"]), f'<a href="factions.html#{E(r["faction"])}">{E(r["faction"])}</a>', E(r.get("det", "")), E(r.get("event", "")), r.get("players") or "", f'<span class="good">{E(r["rec"])}</span>']
+                  for r in sorted(bw, key=lambda r: r.get("iso", ""), reverse=True)], nums=(5, 6))
                  + '<p class="src">From Listhammer\'s faction pages. <a href="lists.html#rec=6">All 6+ win lists</a>.</p></section>')
     if items:
-        lis = "".join(f'<li><b>{E(i["source"])}</b>, {E(dt.date.fromisoformat(i["date"]).strftime("%d %b"))}: <a href="{E(i["link"])}" target="_blank" rel="noopener">{E(i["title"])}</a> '
-                      f'<span class="pill">{E(i.get("cat", ""))}</span></li>' for i in sorted(items, key=lambda i: i["date"], reverse=True))
-        body += f'<section class="news"><h2>Every article we read</h2><ul>{lis}</ul>' + (f'<p class="src">Nothing relevant this fortnight from: {E(", ".join(news.get("quiet", [])))}.</p>' if news.get("quiet") else "") + "</section>"
-    old = X.load_text(X.PROS_FILE) if hasattr(X, "load_text") else ""
-    if old:
-        body += f'<section class="arch"><details><summary>Earlier commentary (first written 26 December 2026)</summary>{old}</details></section>'
-    h1 = E(news.get("headline") or "What the pros are saying")
+        lis = "".join(f'<li><b>{E(_when(i["date"]))}</b> · {E(i["source"])}: <a href="{E(i["link"])}" target="_blank" rel="noopener">{E(i["title"])}</a> '
+                      f'<span class="pill">{E(i.get("cat", ""))}</span></li>' for i in items)
+        body += f'<section class="news"><h2>Every article we read, newest first</h2><ul>{lis}</ul></section>'
+    h1 = E(weeks[0].get("headline") or "What the pros are saying")
     return X.page("pros.html", "What the pros say", h1, lede, body, state, today)
 
 
