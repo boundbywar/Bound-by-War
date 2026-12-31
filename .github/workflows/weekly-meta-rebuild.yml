@@ -1,4 +1,4 @@
-name: .github/workflows/weekly-meta-rebuild.yml
+name: Weekly meta rebuild
 on:
   schedule:
     - cron: "0 18 * * 3"
@@ -22,8 +22,10 @@ jobs:
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       SITE_URL: ${{ vars.SITE_URL }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install browser
@@ -42,4 +44,4 @@ jobs:
           git add -A *.html data
           git diff --cached --quiet && exit 0
           git commit -m "Site rebuild $(date -u +%F) (${{ github.event_name }})"
-          git pull --rebase && git push
+          git pull --rebase -X theirs && git push
