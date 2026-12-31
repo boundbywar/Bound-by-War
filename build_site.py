@@ -215,7 +215,10 @@ def full(today):
     html,stats=build(rows,gt_js,all_js,today=today,template=tpl)
     # pro feed (no AI needed) + optional AI summary
     items,quiet=X.collect_pro_items(today)
-    html=X.apply_pros(html, X.pro_feed_html(items,quiet,today,X.ai_summary(items)))
+    html=X.apply_pros(html, X.pro_feed_html(items,quiet,today,""))
+    try:
+        import news as NW; NW.build(X,today,rows,stats)
+    except Exception as e: print("News skipped:",str(e)[:200])
     X.save_text(X.TEMPLATE,html)
     idx,lst=X.split_lists(html)
     import features as F
@@ -235,6 +238,8 @@ def full(today):
     site=os.environ.get("SITE_URL") or (f"https://{repo.split('/')[0].lower()}.github.io/{repo.split('/')[1]}/" if "/" in repo else "")
     try: mv=F.discord_line(F.movers(X.load("data/history.json",[])))
     except Exception: mv=""
+    hl=X.load("data/news.json",{}).get("headline")
+    if hl: mv+="\n📰 "+hl+(f" {site}pros.html" if site else "")
     X.post_discord(X.discord_message(stats,latest,rules,"")+mv+("\n"+site if site else ""))
     print(stats)
 

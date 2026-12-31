@@ -218,7 +218,7 @@ def faction_insight(f, al, gt, prev, share, by, R, rank, nfac):
     return "".join(f"<p>{x}</p>" for x in s) or "<p>No data for this faction yet. It fills in after the next weekly rebuild.</p>"
 
 
-def faction_pane(f, hist, al, gt, share, by, R, team, ent, ranks):
+def faction_pane(f, hist, al, gt, share, by, R, team, ent, ranks, news=None):
     pts = [h for h in hist if "al" in h and f in h["al"]]
     prev = pts[-2]["al"][f][0] if len(pts) >= 2 else None
     wr, g = al.get(f, [None, 0]); gw, gg = gt.get(f, [None, 0])
@@ -249,6 +249,7 @@ def faction_pane(f, hist, al, gt, share, by, R, team, ent, ranks):
         body += ('<div class="grid"><div><h3>Best matchups</h3>' + table(["Opponent", "Win rate", "Games", "Field"], [row(o) for o in srt[:5]], nums=(1, 2, 3))
                  + '</div><div><h3>Worst matchups</h3>' + table(["Opponent", "Win rate", "Games", "Field"], [row(o) for o in srt[::-1][:5]], nums=(1, 2, 3)) + '</div></div>'
                  + f'<p class="src">Opponents with {MIN_MATCH}+ games. Field = share of all games that opponent plays. <a href="matchups.html">Full matchup table</a>.</p>')
+    body += faction_news_html(f, news)
     if fr:
         body += "<h3>Best recent winning lists</h3>" + list_rows(fr) + f'<p class="src"><a href="lists.html#faction={E(f)}">See every {E(f)} list on the Lists tab</a>.</p>'
     people = team_people(team, ent, f)
@@ -277,7 +278,8 @@ def render_factions(X, hist, mdata, team, ent, state, today):
     opts = ""
     if tf: opts += '<optgroup label="Team armies">' + "".join(f'<option value="{E(f)}">{E(f)}</option>' for f in tf) + "</optgroup>"
     opts += '<optgroup label="All factions">' + "".join(f'<option value="{E(f)}">{E(f)}</option>' for f in facs) + "</optgroup>"
-    panes = "".join(faction_pane(f, hist, al, gt, share, by, R, team, ent, ranks) for f in facs)
+    news = _load("data/news.json", {})
+    panes = "".join(faction_pane(f, hist, al, gt, share, by, R, team, ent, ranks, news) for f in facs)
     series = {f: [[h["date"], h["al"][f][0]] for h in al_pts if f in h["al"]] for f in facs}
     first = tf[0] if tf else (min(ranks, key=ranks.get) if ranks else facs[0])
     body = (f'<style>{FEAT_CSS}</style><section><div class="controls"><label for="fsel" class="src">Faction</label><select id="fsel">{opts}</select>'
@@ -462,18 +464,149 @@ def fix_kicker(s, today):
     return KICK.sub(lambda m: f'{m.group(1)}<strong>Updated {d}</strong> · covers {m.group(2)}</p>', s, count=1)
 
 
+
+# ----------------------------------------------------------------------------- news: pros page, meta summary, faction news
+NEWS_CSS = (".glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:14px}"
+            ".glance .card h3{margin-top:0}.glance ul,.news ul{margin:0;padding-left:18px}.glance li,.news li{margin:5px 0;color:#b3aa9b;font-size:14px}"
+            ".glance li b,.news li b{color:#e6e0d3}.news li a.src2{color:#8a8176;font-size:12px}.arch summary{color:#8a8176}")
+
+
+def _pt(p): return f'<li>{E(p["text"])} <a class="src2" href="{E(p["url"])}" target="_blank" rel="noopener">({E(p.get("source", "source"))})</a></li>'
+
+
+def big_wins(rows, n=12):
+    return sorted([r for r in recent(rows) if (r.get("w") or 0) >= 6 and not r.get("l")], key=lambda r: (-(r.get("w") or 0), -(r.get("players") or 0)))[:n]
+
+
+def render_news_pros(X, news, state, today):
+    rows = load_rows(); items = news.get("items", [])
+    srcs = sorted({i["source"] for i in items})
+    d = dt.date.fromisoformat(news["date"]).strftime("%d %B %Y").lstrip("0")
+    how = ("summarised by AI from the articles themselves" if news.get("mode") == "ai" else "picked from the articles' own words")
+    lede = (f"Written {d} from <strong>{len(items)} relevant articles</strong> across {len(srcs)} sources ({E(', '.join(srcs))}), {how}. "
+            "Every point links to where it came from. Refreshed every Wednesday.") if items else "No relevant articles found this week."
+    body = f"<style>{FEAT_CSS}{NEWS_CSS}</style>"
+    if news.get("summary"):
+        body += '<section class="news"><h2>The week in brief</h2><ul>' + "".join(_pt(p) for p in news["summary"]) + "</ul></section>"
+    for t in news.get("themes", []):
+        body += f'<section class="news"><h2>{E(t["title"])}</h2><ul>' + "".join(_pt(p) for p in t["points"]) + "</ul></section>"
+    fac = news.get("factions", {})
+    if fac:
+        cards = "".join(f'<div class="card"><h3><a href="factions.html#{E(f)}" style="color:inherit">{E(f)}</a></h3><ul>' + "".join(_pt(p) for p in v[:3]) + "</ul></div>"
+                        for f, v in sorted(fac.items(), key=lambda kv: -len(kv[1]))[:12])
+        body += f'<section class="news"><h2>Factions in the news</h2><div class="grid">{cards}</div></section>'
+    bw = big_wins(rows)
+    if bw:
+        body += ("<section><h2>6-0 and better, last three weekends</h2>" + table(["Player", "Faction", "Detachment", "Event", "Players", "Record"],
+                 [[E(r["player"]), f'<a href="factions.html#{E(r["faction"])}">{E(r["faction"])}</a>', E(r.get("det", "")), E(r.get("event", "")), r.get("players") or "", f'<span class="good">{E(r["rec"])}</span>'] for r in bw], nums=(4, 5))
+                 + '<p class="src">From Listhammer\'s faction pages. <a href="lists.html#rec=6">All 6+ win lists</a>.</p></section>')
+    if items:
+        lis = "".join(f'<li><b>{E(i["source"])}</b>, {E(dt.date.fromisoformat(i["date"]).strftime("%d %b"))}: <a href="{E(i["link"])}" target="_blank" rel="noopener">{E(i["title"])}</a> '
+                      f'<span class="pill">{E(i.get("cat", ""))}</span></li>' for i in sorted(items, key=lambda i: i["date"], reverse=True))
+        body += f'<section class="news"><h2>Every article we read</h2><ul>{lis}</ul>' + (f'<p class="src">Nothing relevant this fortnight from: {E(", ".join(news.get("quiet", [])))}.</p>' if news.get("quiet") else "") + "</section>"
+    old = X.load_text(X.PROS_FILE) if hasattr(X, "load_text") else ""
+    if old:
+        body += f'<section class="arch"><details><summary>Earlier commentary (first written 26 December 2026)</summary>{old}</details></section>'
+    h1 = E(news.get("headline") or "What the pros are saying")
+    return X.page("pros.html", "What the pros say", h1, lede, body, state, today)
+
+
+def glance_html(news, hist, rows, team, ent, events, state, today):
+    R = recent(rows); al_pts = [h for h in hist if "al" in h]; al = al_pts[-1]["al"] if al_pts else {}
+    cards = []
+    if R:
+        fc = Counter(r["faction"] for r in R).most_common(3); dc = Counter((r["faction"], det1(r)) for r in R).most_common(1)
+        clean_ = sum(1 for r in R if not r.get("l")); evs = len({r.get("event") for r in R})
+        li = [f"<b>{len(R)}</b> winning lists from <b>{evs}</b> events, {clean_} undefeated.",
+              "Most winning lists: " + ", ".join(f"<b>{E(f)}</b> ({n})" for f, n in fc) + "."]
+        if dc: li.append(f"Top build: <b>{E(dc[0][0][0])} {E(dc[0][0][1])}</b> ({dc[0][1]} lists).")
+        if al:
+            top = sorted(al, key=lambda f: -al[f][0])
+            li.append(f"Best win rate: <b>{E(top[0])}</b> {pct(al[top[0]][0])}; worst: {E(top[-1])} {pct(al[top[-1]][0])}.")
+        bw = big_wins(rows, 1)
+        if bw: li.append(f"Biggest result: <b>{E(bw[0]['player'])}</b> {E(bw[0]['rec'])} with {E(bw[0]['faction'])} at {E(bw[0].get('event', ''))}.")
+        cards.append(("The meta", li))
+    m = movers(hist)
+    if m and (m["up"] or m["down"]):
+        li = [f"Rising: " + ", ".join(f"<b>{E(f)}</b> {pp(c)}" for f, c, _, _ in m["up"][:3]) + "." if m["up"] else "",
+              f"Falling: " + ", ".join(f"<b>{E(f)}</b> {pp(c)}" for f, c, _, _ in m["down"][:3]) + "." if m["down"] else ""]
+        cards.append(("Movers", [x for x in li if x] + ['<a href="history.html">Full history</a>']))
+    if news and (news.get("summary") or news.get("headline")):
+        li = ([f"<b>{E(news['headline'])}</b>"] if news.get("headline") else []) + [
+              f'{E(p["text"])} <a class="src2" href="{E(p["url"])}" target="_blank" rel="noopener">({E(p.get("source", ""))})</a>' for p in news.get("summary", [])[:3]]
+        cards.append(("In the news", li + ['<a href="pros.html">Read the full round-up</a>']))
+    r = (state.get("rules") or {})
+    if r.get("new"):
+        cards.append(("Rules", [f"<b>New rules update v{E(r.get('version', ''))}</b>, published {E(r.get('date', ''))}.",
+                                '<a href="https://40k-rules.warhammer-community.com/en/update-log" target="_blank" rel="noopener">Update log</a>']))
+    members = team.get("members", [])
+    if members:
+        tf = sorted({f for mm in members for f in mm.get("factions", [])})
+        li = []
+        rated = sorted([f for f in tf if f in al], key=lambda f: -al[f][0])
+        if rated:
+            li.append(f"Strongest team army right now: <b>{E(rated[0])}</b> {pct(al[rated[0]][0])}.")
+            if len(rated) > 1: li.append(f"Weakest: {E(rated[-1])} {pct(al[rated[-1]][0])}.")
+        if m:
+            mv = {f: c for f, c, _, _ in m["all"]}
+            hot = sorted([f for f in tf if f in mv], key=lambda f: -mv[f])
+            if hot and mv[hot[0]] > 0: li.append(f"Best mover among team armies: <b>{E(hot[0])}</b> {pp(mv[hot[0]])}.")
+        go = defaultdict(set)
+        for sg in ent.get("signup", []):
+            for k in (_key(sg.get("event link")), _key(sg.get("event name"))):
+                if k: go[k].add(sg.get("player", ""))
+        nxt = next((e for e in sorted(events, key=lambda e: e.get("date", "")) if e.get("date", "") >= today.isoformat()
+                    and (go.get(_key(e.get("link"))) or go.get(_key(e.get("name"))))), None)
+        if nxt:
+            who = sorted((go.get(_key(nxt.get("link")), set()) | go.get(_key(nxt.get("name")), set())) - {""})
+            li.append(f'Next team event: <b>{E(nxt["name"])}</b>, {E(dt.date.fromisoformat(nxt["date"]).strftime("%a %d %b"))} ({E(", ".join(who))}). <a href="prep.html">Prep pack</a>')
+        tw = sum(1 for g in ent.get("game", []) if g.get("result") == "Win"); tn = len(ent.get("game", []))
+        if tn: li.append(f"Team practice: {tw} wins from {tn} games logged.")
+        if li: cards.append(("For the team", li))
+    if not cards: return ""
+    html_ = "".join(f'<div class="card"><h3>{E(t)}</h3><ul>' + "".join(f"<li>{x}</li>" for x in li if x) + "</ul></div>" for t, li in cards)
+    return f'<section id="glance"><h2>This week at a glance</h2><div class="glance">{html_}</div></section>'
+
+
+def put_glance(s, block):
+    if "/*glance*/" not in s: s = s.replace("</style>", "/*glance*/" + FEAT_CSS + NEWS_CSS + "\n</style>", 1)
+    s = re.sub(r"<!--glance-->.*?<!--/glance-->", "", s, flags=re.S)
+    if not block: return s
+    blk = "<!--glance-->" + block + "<!--/glance-->"
+    for anchor in ("<!--movers-->", '<section class="figs"'):
+        i = s.find(anchor)
+        if i >= 0: return s[:i] + blk + s[i:]
+    return s.replace("</body>", blk + "</body>", 1)
+
+
+def faction_news_html(f, news):
+    pts = (news or {}).get("factions", {}).get(f, [])
+    arts = [i for i in (news or {}).get("items", []) if f in (i.get("factions") or [])][:5]
+    if not pts and not arts: return ""
+    h = "<h3>In the news</h3>"
+    if pts: h += '<ul class="news">' + "".join(_pt(p) for p in pts[:4]) + "</ul>"
+    if arts: h += '<p class="src">Articles mentioning them: ' + "; ".join(f'<a href="{E(i["link"])}" target="_blank" rel="noopener">{E(i["title"])}</a> ({E(i["source"])})' for i in arts) + ".</p>"
+    return h
+
+
 # ----------------------------------------------------------------------------- hook for extras.render_site
 def extend_site(X, today, ent, state, team):
     hist = X.load("data/history.json", []); mdata = X.load("data/matchups.json", {})
     files = {"factions.html": render_factions(X, hist, mdata, team, ent, state, today),
              "prep.html": render_prep(X, hist, mdata, X.load("data/events.json", []), team, ent, state, today)}
     for fn, s in files.items(): open(fn, "w", encoding="utf-8").write(s)
+    news = _load("data/news.json", {})
+    if news.get("date"):
+        try: open("pros.html", "w", encoding="utf-8").write(render_news_pros(X, news, state, today)); files["pros.html"] = 1
+        except Exception as e: print("News pros page skipped:", str(e)[:200])
     m = movers(hist)
     for fn, before, link in (("history.html", "<section>", False), ("index.html", '<section class="figs"', True)):
         try:
             s = open(fn, encoding="utf-8").read()
             s = put_movers(s, movers_html(m, link), before)
-            if fn == "index.html": s = fix_kicker(s, today)
+            if fn == "index.html":
+                s = fix_kicker(s, today)
+                s = put_glance(s, glance_html(news, hist, load_rows(), team, ent, X.load("data/events.json", []), state, today))
             open(fn, "w", encoding="utf-8").write(s)
         except FileNotFoundError: pass
     return list(files)
