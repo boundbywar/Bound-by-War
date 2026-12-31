@@ -88,16 +88,6 @@
    "factions": []
   },
   {
-   "source": "Goonhammer",
-   "date": "2026-12-29",
-   "title": "Competitive Intel: Playing Genestealer Cults After the Winter 2026 Dataslate",
-   "link": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
-   "cat": "Rules and balance",
-   "factions": [
-    "Genestealer Cults"
-   ]
-  },
-  {
    "source": "Art of War",
    "date": "2026-12-22",
    "title": "AOWdu 322.1 Aeldari Superfaction Balance Review",
@@ -182,6 +172,7 @@
    "link": "https://www.belloflostsouls.net/2026/12/warhammer-40k-drukhari-wyches-gladiatorial-warriors-and-brides-of-murder.html",
    "cat": "News",
    "factions": [
+    "Aeldari",
     "Drukhari"
    ]
   }
@@ -238,12 +229,12 @@
    "title": "News",
    "points": [
     {
-     "text": "40K’s Hekatarii (aka Drukhari Wyches) are fierce combatants trained in the arenas of Commoragh.",
+     "text": "A Drukhari Wych leaps into gladitorial combat with a Tyranid Lictor Because of Dark Eldar ‘s unending need to bathe in murderous sensations, the Dark Eldar have evolved the Hekatarii, known in common parlance as the Wych Cults .",
      "url": "https://www.belloflostsouls.net/2026/12/warhammer-40k-drukhari-wyches-gladiatorial-warriors-and-brides-of-murder.html",
      "source": "Bell of Lost Souls"
     },
     {
-     "text": "Wyches, also known as Hekatarii are gladiatorial warriors of the Drukhari, they each belong to one of the various Wych Cults of Commoragh.",
+     "text": "40K’s Hekatarii (aka Drukhari Wyches) are fierce combatants trained in the arenas of Commoragh.",
      "url": "https://www.belloflostsouls.net/2026/12/warhammer-40k-drukhari-wyches-gladiatorial-warriors-and-brides-of-murder.html",
      "source": "Bell of Lost Souls"
     }
@@ -318,9 +309,14 @@
      "source": "Wargamer"
     },
     {
-     "text": "In today's subscribers-only piece, Floof talks about the resurgent GSC and what you should be doing to usher in the starchildren in the coming weeks.",
-     "url": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
-     "source": "Goonhammer"
+     "text": "In the first segment Warhammer 40k legend Nick Nanavati, introduces you to the player who has been performing notably well in the competitive Warhammer 40k tournament scene.",
+     "url": "https://share.transistor.fm/s/e1295610",
+     "source": "Art of War"
+    },
+    {
+     "text": "During the second segment Nick Nanavati puts his critical analysis to the test, and he works with the guest to unpack the specific list which they used to achieve glory.",
+     "url": "https://share.transistor.fm/s/e1295610",
+     "source": "Art of War"
     }
    ]
   }
@@ -331,11 +327,6 @@
     "text": "Spikey Bits » 11th Edition 40k » Undefeated Festivus RTT Army Lists: Orks Win It All Jacob Sims’s 3-0 Orks took the Sabre’s Festivus WH40k RTT army lists crown by beating both Genestealer Cults lists that finished right behind them.",
     "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
     "source": "Spikey Bits"
-   },
-   {
-    "text": "In today's subscribers-only piece, Floof talks about the resurgent GSC and what you should be doing to usher in the starchildren in the coming weeks.",
-    "url": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
-    "source": "Goonhammer"
    }
   ],
   "Orks": [
@@ -424,6 +415,11 @@
     "text": "Josh Currie’s Night Lords, Reece Knight’s Aeldari and a hall full of games at the LGT: there are plenty of ways to remember a year across the tabletop.",
     "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
     "source": "UKTC"
+   },
+   {
+    "text": "A Drukhari Wych leaps into gladitorial combat with a Tyranid Lictor Because of Dark Eldar ‘s unending need to bathe in murderous sensations, the Dark Eldar have evolved the Hekatarii, known in common parlance as the Wych Cults .",
+    "url": "https://www.belloflostsouls.net/2026/12/warhammer-40k-drukhari-wyches-gladiatorial-warriors-and-brides-of-murder.html",
+    "source": "Bell of Lost Souls"
    }
   ],
   "Death Guard": [
@@ -440,11 +436,12 @@
     "source": "Wargamer"
    },
    {
-    "text": "40K’s Hekatarii (aka Drukhari Wyches) are fierce combatants trained in the arenas of Commoragh.",
+    "text": "A Drukhari Wych leaps into gladitorial combat with a Tyranid Lictor Because of Dark Eldar ‘s unending need to bathe in murderous sensations, the Dark Eldar have evolved the Hekatarii, known in common parlance as the Wych Cults .",
     "url": "https://www.belloflostsouls.net/2026/12/warhammer-40k-drukhari-wyches-gladiatorial-warriors-and-brides-of-murder.html",
     "source": "Bell of Lost Souls"
    }
   ]
  },
- "mode": "extractive"
+ "mode": "extractive",
+ "ai_status": "error: HTTP Error 404: Not Found | {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
 }
