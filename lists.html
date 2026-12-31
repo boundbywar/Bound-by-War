@@ -203,15 +203,15 @@ Highcharts.setOptions({chart:{backgroundColor:'transparent',style:{fontFamily:"'
  tooltip:{backgroundColor:'#1a1616',borderColor:'#3e3636',style:{color:C.text}},
  xAxis:{labels:{style:{color:C.text2,fontSize:'12px'}},lineColor:C.rule,tickLength:0},
  yAxis:{title:{text:null},gridLineColor:'transparent',labels:{enabled:false}}});
-const fc={};RECENT.forEach(d=>{fc[d.faction]=fc[d.faction]||{'18–20 Dec':0,'18–20 Dec':0,'18–20 Dec':0,t:0};fc[d.faction][d.wk]++;fc[d.faction].t++;});
+const fc={};RECENT.forEach(d=>{fc[d.faction]=fc[d.faction]||{'11–13 Dec':0,'11–13 Dec':0,'11–13 Dec':0,t:0};fc[d.faction][d.wk]++;fc[d.faction].t++;});
 const fac=Object.entries(fc).sort((a,b)=>b[1].t-a[1].t||a[0].localeCompare(b[0]));
 Highcharts.chart('factions',{chart:{type:'bar'},xAxis:{categories:fac.map(f=>f[0])},
  tooltip:{shared:true},legend:{enabled:true,reversed:true,align:'left',verticalAlign:'top'},
  plotOptions:{bar:{stacking:'normal',borderWidth:0,pointPadding:.06,groupPadding:.04},
   series:{dataLabels:{enabled:false}}},
- series:[{name:'18–20 Dec',color:C.g2,data:fac.map(f=>f[1]['18–20 Dec']),legendIndex:0},
-  {name:'18–20 Dec',color:C.g1,data:fac.map(f=>f[1]['18–20 Dec']),legendIndex:1},
-  {name:'18–20 Dec',color:C.red,legendIndex:2,data:fac.map(f=>f[1]['18–20 Dec']),
+ series:[{name:'11–13 Dec',color:C.g2,data:fac.map(f=>f[1]['11–13 Dec']),legendIndex:0},
+  {name:'11–13 Dec',color:C.g1,data:fac.map(f=>f[1]['11–13 Dec']),legendIndex:1},
+  {name:'11–13 Dec',color:C.red,legendIndex:2,data:fac.map(f=>f[1]['11–13 Dec']),
    dataLabels:{enabled:true,inside:false,formatter:function(){return this.point.stackTotal;},style:{color:C.text,textOutline:'none',fontFamily:"'IBM Plex Mono',monospace",fontWeight:'500'}}}]});
 const dc={};RECENT.forEach(d=>{const k=d.faction+' — '+d.det.split(' · ')[0];dc[k]=(dc[k]||0)+1;});
 const dets=Object.entries(dc).sort((a,b)=>b[1]-a[1]).slice(0,12);
