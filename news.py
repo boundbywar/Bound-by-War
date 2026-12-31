@@ -10,8 +10,7 @@ DAYS = 14
 MAX_ARTICLES = 16
 
 # name, feed, optional title filter (for general sites that cover more than 40k)
-FEEDS = [("Auspex Tactics", "https://www.youtube.com/feeds/videos.xml?channel_id=UC6Gco9PWxmJmJ5CqfbChuiQ", None),
-         ("Art of War", "itunes:1592144900", None),
+FEEDS = [("Art of War", "itunes:1592144900", None),
          ("Vanguard Tactics podcast", "itunes:1447379449", None),
          ("Vanguard Tactics blog", "https://www.vanguardtactics.com/blog?format=rss", None),
          ("Goonhammer", "https://www.goonhammer.com/feed/", r"40k|40,000|meta|competitive|hammer of math|start competing|codex|dataslate|balance|tournament|list"),
