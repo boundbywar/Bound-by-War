@@ -6,6 +6,7 @@ import json, os, re, html, datetime as dt
 from collections import Counter, defaultdict
 
 NEWS_FILE = "data/news.json"
+AI_STATUS = {"status": "not run"}
 DAYS = 14
 MAX_ARTICLES = 16
 
@@ -115,7 +116,8 @@ def enrich(X, items, facnames):
 # ----------------------------------------------------------------------------- AI write-up
 def ai_writeup(X, items, stats_text):
     key = os.environ.get("GEMINI_API_KEY")
-    if not key: print("News AI: no GEMINI_API_KEY secret found, using the extractive write-up."); return None
+    if not key:
+        AI_STATUS["status"] = "no GEMINI_API_KEY secret found"; print("News AI:", AI_STATUS["status"]); return None
     model = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
     src = "\n\n".join(f"ITEM {n}\nSOURCE: {i['source']} ({i['date']})\nTITLE: {i['title']}\nURL: {i['link']}\nTEXT: {(i['text'] or i['desc'])[:1800]}"
                       for n, i in enumerate(items[:14], 1))
@@ -135,7 +137,10 @@ def ai_writeup(X, items, stats_text):
         text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
         data = json.loads(text)
     except Exception as e:
-        print("News AI skipped:", str(e)[:200]); return None
+        msg = str(e)
+        try: msg += " | " + e.read().decode("utf-8", "ignore")[:300]
+        except Exception: pass
+        AI_STATUS["status"] = "error: " + re.sub(r"AIza[0-9A-Za-z_\-]+", "[key]", msg)[:400]; print("News AI skipped:", AI_STATUS["status"]); return None
     ok = {i["link"].rstrip("/"): i for i in items}
     def keep(pts):
         out = []
@@ -150,7 +155,7 @@ def ai_writeup(X, items, stats_text):
     res["themes"] = [t for t in res["themes"] if t["points"]]
     res["factions"] = {f: v for f, v in res["factions"].items() if v}
     n = len(res["summary"]) + sum(len(t["points"]) for t in res["themes"])
-    print(f"News AI: model {model}, {n} sourced points kept.")
+    AI_STATUS["status"] = f"ok: model {model}, {n} sourced points kept"; print("News AI:", AI_STATUS["status"])
     return res if res["summary"] or res["themes"] else None
 
 
@@ -191,6 +196,7 @@ def build(X, today, rows, stats):
     ai = ai_writeup(X, items, stats_text)
     wr = ai or extractive(items)
     wr["mode"] = "ai" if ai else "extractive"
+    wr["ai_status"] = AI_STATUS["status"]
     out = {"date": today.isoformat(), "items": [{k: i.get(k) for k in ("source", "date", "title", "link", "cat", "factions")} for i in items],
            "quiet": quiet, **wr}
     X.save(NEWS_FILE, out)
