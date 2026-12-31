@@ -150,98 +150,69 @@
    "factions": []
   },
   {
-   "source": "Goonhammer",
-   "date": "2026-12-30",
-   "title": "Competitive Innovations in Christmas Card Games: The Joys of Thirty-One",
-   "link": "https://www.tabletopbattles.com/competitive-innovations-in-christmas-card-games-the-joys-of-thirty-one/",
-   "cat": "News",
-   "factions": []
-  },
-  {
    "source": "UKTC",
    "date": "2026-12-20",
    "title": "Got time for a game on Thursday? What’s coming to UKTC Command",
    "link": "https://www.uktc.events/post/got-time-for-a-game-on-thursday-whats-coming-to-uktc-command",
    "cat": "News",
    "factions": []
-  },
-  {
-   "source": "Wargamer",
-   "date": "2026-12-21",
-   "title": "From the archives: The Warhammer mom experience",
-   "link": "https://www.wargamer.com/warhammer-40k/warhammer-mum-experience",
-   "cat": "Analysis and tactics",
-   "factions": [
-    "Chaos Space Marines",
-    "Death Guard",
-    "Drukhari",
-    "Orks"
-   ]
-  },
-  {
-   "source": "Bell of Lost Souls",
-   "date": "2026-12-30",
-   "title": "Warhammer 40K: Drukhari Wyches – Gladiatorial Warriors & Brides of Murder",
-   "link": "https://www.belloflostsouls.net/2026/12/warhammer-40k-drukhari-wyches-gladiatorial-warriors-and-brides-of-murder.html",
-   "cat": "News",
-   "factions": [
-    "Drukhari"
-   ]
   }
  ],
  "quiet": [
   "Vanguard Tactics blog",
   "Glasshammer"
  ],
- "headline": "Orks dominated the 2026 competitive season with 50 GT and Major wins and a 55.4% win rate across 7,546 games.",
+ "meta_headline": "Orks Dominate Winning Lists While Genestealer Cults Lead Meta Win Rates",
+ "meta_lede": "Orks continue to dictate the competitive pace, leading the season with 50 GT and Major wins and securing 18 of the last 191 winning lists alongside top builds like Blitz Brigade and War Horde as noted in Spikey Bits and Frontline Gaming. Meanwhile, Genestealer Cults sit at the top of the faction win rates with a dominant 59.1% across 802 games, closely trailed by Drukhari and Orks. Space Marines have seen their overall win rate dip to 49.3% following recent balance adjustments, with subfactions like Dark Angels and Space Wolves dropping while Black Templars surge to 56% as highlighted by Wargamer. When preparing lists for upcoming events, expect to counter high-aggression Ork melee profiles while respecting the explosive scoring potential of Genestealer Cults.",
+ "headline": "Orks dominate the competitive 2026 season with 50 GT and Major wins while Genestealer Cults and Drukhari lead the post-dataslate win rates.",
  "summary": [
   {
-   "text": "Orks were the standout faction of the 2026 competitive season, securing 50 event wins and a 55.4% win rate over 7,546 GT and Major games.",
+   "text": "Orks led the 2026 season with 50 GT and Major tournament wins and pulled in 18 winning lists out of the latest 191 undefeated or one-loss tournament runs.",
    "url": "https://frontlinegaming.org/2026/12/29/orks-best-army-2026-season-40k/?utm_source=rss&utm_medium=rss&utm_campaign=orks-best-army-2026-season-40k",
    "source": "Frontline Gaming"
   },
   {
-   "text": "Gustavo José Branco Varandas de Sousa won the World Championship in Barcelona, defeating John Lennon in an all-Iron Hands final.",
+   "text": "Genestealer Cults and Drukhari lead the post-dataslate performance metrics, with Genestealer Cults posting a 59.1% win rate over 802 games.",
    "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
    "source": "Frontline Gaming"
   },
   {
-   "text": "Following the December balance update, Space Marines dropped to a 49% win rate with 80 players across events, while Genestealer Cults and Drukhari lead the post-dataslate win rates.",
+   "text": "Space Marine faction performance has cooled off to a 49% win rate following balance adjustments, with Dark Angels and Space Wolves dropping while Black Templars rise to a 56% win rate.",
    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
    "source": "Wargamer"
   },
   {
-   "text": "Reece Knight won the Bedford Super-Major 40K final with Aeldari, defeating Jay Seebarun 95–73, with Alan Percival taking third place.",
-   "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
-   "source": "UKTC"
+   "text": "Ork players are finding immense success running single detachments like War Horde for Sustained Hits on all melee attacks rather than mixing and matching smaller options.",
+   "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+   "source": "Spikey Bits"
   }
  ],
  "themes": [
   {
-   "title": "Results and winning lists",
+   "title": "Rules and balance",
    "points": [
     {
-     "text": "Jacob Sims won Sabre’s Festivus RTT with an undefeated 3-0 record using an unmixed War Horde Ork detachment, scoring 290 battle points and defeating two Genestealer Cults lists on the podium.",
-     "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
-     "source": "Spikey Bits"
-    },
-    {
-     "text": "Reece Knight claimed the 40K title at the Bedford Super-Major by beating Jay Seebarun 95–73 with Aeldari.",
-     "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
-     "source": "UKTC"
+     "text": "Recent balance updates and points increases to units like Land Speeders alongside nerfed profiles have directly impacted Dark Angels and Space Wolves win rates.",
+     "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
+     "source": "Wargamer"
     }
    ]
   },
   {
-   "title": "Rules and balance",
+   "title": "Results and winning lists",
    "points": [
     {
-     "text": "Post-balance update data shows Space Marines struggling at a 49% win rate, with Dark Angels and Space Wolves dropping to 49% and 46%, while Black Templars sit at 56% and Blood Angels rise to 50%.",
-     "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-     "source": "Wargamer"
+     "text": "Orks captured 18 of the recent 191 undefeated or one-loss lists, with the Blitz Brigade build leading the way across major events.",
+     "url": "https://frontlinegaming.org/2026/12/29/orks-best-army-2026-season-40k/?utm_source=rss&utm_medium=rss&utm_campaign=orks-best-army-2026-season-40k",
+     "source": "Frontline Gaming"
     },
     {
-     "text": "December win rates following the dataslate show Genestealer Cults at 59.6% and Drukhari at 59.0% leading the meta, with Space Marines returning to 49.3%.",
+     "text": "Reece Knight piloted Aeldari to victory at the Bedford Super-Major final over Jay Seebarun with a score of 95 to 73.",
+     "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
+     "source": "UKTC"
+    },
+    {
+     "text": "Drew Salzborn went 7-0 with Genestealer Cults running Purestrain Broodswarm and Biosanctic Broodsurge at Everwinter 2026.",
      "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
      "source": "Frontline Gaming"
     }
@@ -251,23 +222,8 @@
    "title": "Analysis and tactics",
    "points": [
     {
-     "text": "Orks top-eight lists were led by Wreckas, Blitz Brigade, and Bully Boyz, with Runt Swarm achieving the best record post-dataslate at 68.6%.",
-     "url": "https://frontlinegaming.org/2026/12/29/orks-best-army-2026-season-40k/?utm_source=rss&utm_medium=rss&utm_campaign=orks-best-army-2026-season-40k",
-     "source": "Frontline Gaming"
-    }
-   ]
-  },
-  {
-   "title": "News",
-   "points": [
-    {
-     "text": "Competitive 40k ran 15,303 events on Best Coast Pairings in 2026, featuring 351 GTs and Majors since the 11th edition launch in June.",
-     "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
-     "source": "Frontline Gaming"
-    },
-    {
-     "text": "Winter ITT takes place on 23–24 January 2027 in Hall 10 at the NEC in Birmingham, featuring five-player teams for Warhammer 40,000.",
-     "url": "https://www.uktc.events/post/get-your-five-ready-for-a-weekend-away",
+     "text": "When structuring practice games for upcoming tournament prep, focus list testing on specific problems like deployment positioning or managing the final turn sequence under time constraints.",
+     "url": "https://www.uktc.events/post/make-your-next-practice-game-count",
      "source": "UKTC"
     }
    ]
@@ -276,121 +232,45 @@
  "factions": {
   "Orks": [
    {
-    "text": "Orks recorded 18 winning lists out of recent events and secured 50 GT and Major wins across the 2026 season with a 55.4% win rate.",
+    "text": "Orks recorded 50 GT and Major wins in 2026 and lead the recent winning lists count with 18 undefeated or one-loss finishes.",
     "url": "https://frontlinegaming.org/2026/12/29/orks-best-army-2026-season-40k/?utm_source=rss&utm_medium=rss&utm_campaign=orks-best-army-2026-season-40k",
     "source": "Frontline Gaming"
    },
    {
-    "text": "Jacob Sims won Sabre’s Festivus RTT going 3-0 with a pure War Horde detachment, defeating Benjamin Stephani and Joshua Blaylock's Genestealer Cults lists.",
+    "text": "Running a pure War Horde detachment grants every melee attack Sustained Hits 1, proving brutally effective at top tables over mixed detachment builds.",
     "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
     "source": "Spikey Bits"
-   },
-   {
-    "text": "Ork build trends include 8 lists featuring Blitz Brigade, alongside Wreckas, Bully Boyz, and Runt Swarm holding a 68.6% record post-dataslate.",
-    "url": "https://frontlinegaming.org/2026/12/29/orks-best-army-2026-season-40k/?utm_source=rss&utm_medium=rss&utm_campaign=orks-best-army-2026-season-40k",
-    "source": "Frontline Gaming"
    }
   ],
-  "Adeptus Custodes": [
+  "Genestealer Cults": [
    {
-    "text": "Adeptus Custodes secured 17 winning lists over the last 3 weekends.",
+    "text": "Genestealer Cults lead the current post-dataslate win rates at 59.1% across 802 games.",
     "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
     "source": "Frontline Gaming"
    }
   ],
   "Space Marines": [
    {
-    "text": "Space Marines recorded 15 winning lists over the last 3 weekends and made up 8.4% of all GT and Major games in 2026.",
+    "text": "Space Marines hold a 49.3% win rate post-dataslate and struggle to convert top-table finishes at recent events despite remaining the most popular faction.",
     "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
     "source": "Frontline Gaming"
-   },
-   {
-    "text": "Space Marines achieved an overall 49% win rate with 80 players across events following the December balance update, managing only a single 4-0 start and no tournament wins.",
-    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-    "source": "Wargamer"
-   }
-  ],
-  "Chaos Space Marines": [
-   {
-    "text": "Chaos Space Marines registered 13 winning lists over the last 3 weekends.",
-    "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
-    "source": "Frontline Gaming"
-   },
-   {
-    "text": "Josh Currie won Best Painted Army at the Bedford Super-Major using his Night Lords Chaos Space Marines.",
-    "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
-    "source": "UKTC"
-   }
-  ],
-  "Genestealer Cults": [
-   {
-    "text": "Genestealer Cults hold the top win rate at 59.1% across the recent weekend stats and reached 59.6% since the December dataslate.",
-    "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
-    "source": "Frontline Gaming"
-   },
-   {
-    "text": "At Sabre’s Festivus RTT, Benjamin Stephani and Joshua Blaylock took second and third with contrasting GCS lists, featuring Neophytes, Acolytes, 30 Purestrain Genestealers, and Tyranids.",
-    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
-    "source": "Spikey Bits"
-   }
-  ],
-  "Dark Angels": [
-   {
-    "text": "Dark Angels hold a 52.3% win rate in recent winning list stats, though individual chapter performance dropped to 49% following nerfs to Lion El'Jonson and points increases to Land Speeders.",
-    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-    "source": "Wargamer"
-   }
-  ],
-  "Iron Hands": [
-   {
-    "text": "Gustavo José Branco Varandas de Sousa won the World Championship in Barcelona with Iron Hands, defeating John Lennon's Iron Hands 74-71.",
-    "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
-    "source": "Frontline Gaming"
-   }
-  ],
-  "Drukhari": [
-   {
-    "text": "Drukhari lead the post-dataslate December metagame with a 59.0% win rate.",
-    "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
-    "source": "Frontline Gaming"
-   }
-  ],
-  "Space Wolves": [
-   {
-    "text": "Space Wolves subfaction win rates fell to 46% following the recent balance update.",
-    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-    "source": "Wargamer"
-   }
-  ],
-  "Blood Angels": [
-   {
-    "text": "Blood Angels subfaction win rates rose to 50% following the recent balance update.",
-    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-    "source": "Wargamer"
    }
   ],
   "Black Templars": [
    {
-    "text": "Black Templars subfaction win rates climbed to 56% following the recent balance update.",
+    "text": "Black Templars are defying the broader Space Marine downward trend with a strong 56% win rate under the current balance slate.",
     "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
     "source": "Wargamer"
    }
   ],
   "Aeldari": [
    {
-    "text": "Reece Knight won the Bedford Super-Major 40K final using Aeldari, defeating Jay Seebarun 95–73.",
-    "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
-    "source": "UKTC"
-   }
-  ],
-  "Sisters of Battle": [
-   {
-    "text": "Daniel Bunney won Best Painted Unit at the Bedford Super-Major with his Sisters of Battle.",
+    "text": "Reece Knight secured the 40K final win at the Bedford Super-Major using Aeldari to defeat Jay Seebarun 95-73.",
     "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
     "source": "UKTC"
    }
   ]
  },
  "mode": "ai",
- "ai_status": "ok: model gemini-3.5-flash-lite, 11 sourced points kept"
+ "ai_status": "ok: model gemini-3.5-flash-lite, 9 sourced points kept"
 }
