@@ -80,12 +80,14 @@
    ]
   },
   {
-   "source": "UKTC",
-   "date": "2026-12-19",
-   "title": "Why a local 40K tournament belongs on a national circuit",
-   "link": "https://www.uktc.events/post/why-a-local-40k-tournament-belongs-on-a-national-circuit",
-   "cat": "News",
-   "factions": []
+   "source": "Goonhammer",
+   "date": "2026-12-29",
+   "title": "Competitive Intel: Playing Genestealer Cults After the Winter 2026 Dataslate",
+   "link": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
+   "cat": "Rules and balance",
+   "factions": [
+    "Genestealer Cults"
+   ]
   },
   {
    "source": "Art of War",
@@ -121,40 +123,11 @@
    ]
   },
   {
-   "source": "Bell of Lost Souls",
-   "date": "2026-12-31",
-   "title": "Warhammer 40K: C’Tan – Deathless Enemies of All Life",
-   "link": "https://www.belloflostsouls.net/2026/12/40k-loremasters-ctan-deathless-enemies-of-all-life.html",
-   "cat": "News",
-   "factions": [
-    "Adeptus Mechanicus",
-    "Aeldari",
-    "Necrons",
-    "Space Marines"
-   ]
-  },
-  {
-   "source": "UKTC",
-   "date": "2026-12-24",
-   "title": "Get your five ready for a weekend away",
-   "link": "https://www.uktc.events/post/get-your-five-ready-for-a-weekend-away",
-   "cat": "News",
-   "factions": []
-  },
-  {
    "source": "UKTC",
    "date": "2026-12-27",
    "title": "Make your next practice game count",
    "link": "https://www.uktc.events/post/make-your-next-practice-game-count",
    "cat": "Analysis and tactics",
-   "factions": []
-  },
-  {
-   "source": "UKTC",
-   "date": "2026-12-20",
-   "title": "Got time for a game on Thursday? What’s coming to UKTC Command",
-   "link": "https://www.uktc.events/post/got-time-for-a-game-on-thursday-whats-coming-to-uktc-command",
-   "cat": "News",
    "factions": []
   }
  ],
@@ -162,29 +135,29 @@
   "Vanguard Tactics blog",
   "Glasshammer"
  ],
- "meta_headline": "Orks Dominate Winning Lists While Genestealer Cults Lead Meta Win Rates",
- "meta_lede": "Orks continue to dictate the competitive pace, leading the season with 50 GT and Major wins and securing 18 of the last 191 winning lists alongside top builds like Blitz Brigade and War Horde as noted in Spikey Bits and Frontline Gaming. Meanwhile, Genestealer Cults sit at the top of the faction win rates with a dominant 59.1% across 802 games, closely trailed by Drukhari and Orks. Space Marines have seen their overall win rate dip to 49.3% following recent balance adjustments, with subfactions like Dark Angels and Space Wolves dropping while Black Templars surge to 56% as highlighted by Wargamer. When preparing lists for upcoming events, expect to counter high-aggression Ork melee profiles while respecting the explosive scoring potential of Genestealer Cults.",
- "headline": "Orks dominate the competitive 2026 season with 50 GT and Major wins while Genestealer Cults and Drukhari lead the post-dataslate win rates.",
+ "meta_headline": "Genestealer Cults and Orks Dominate the Competitive Meta Post-Dataslate",
+ "meta_lede": "Genestealer Cults are currently asserting absolute dominance at the top of the competitive win-rate charts with a blistering 59.1% across recent data, closely shadowed by Orks who remain the premier tournament-winning powerhouse with 18 undefeated or one-loss list runs in the last three weekends alone. While traditional powerhouses like Space Marines have cooled to a 51.8% win rate with chapters like Dark Angels and Space Wolves sliding, hyper-efficient builds leveraging specific detachment synergies are dictating top-table outcomes. To contest upcoming events, lists must be mathematically tooled to weather the explosive threat-saturation of Ork War Hordes and the relentless recursion of GSC focal points.",
+ "headline": "Orks and Genestealer Cults lead the current tournament metagame as post-dataslate win rates shift.",
  "summary": [
   {
-   "text": "Orks led the 2026 season with 50 GT and Major tournament wins and pulled in 18 winning lists out of the latest 191 undefeated or one-loss tournament runs.",
-   "url": "https://frontlinegaming.org/2026/12/29/orks-best-army-2026-season-40k/?utm_source=rss&utm_medium=rss&utm_campaign=orks-best-army-2026-season-40k",
-   "source": "Frontline Gaming"
+   "text": "Orks are the most successful faction in recent undefeated and one-loss lists with 18 entries over the last three weekends, heavily driven by the Blitz Brigade and War Horde builds.",
+   "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+   "source": "Spikey Bits"
   },
   {
-   "text": "Genestealer Cults and Drukhari lead the post-dataslate performance metrics, with Genestealer Cults posting a 59.1% win rate over 802 games.",
-   "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
-   "source": "Frontline Gaming"
+   "text": "Genestealer Cults sit at the top of the win-rate tables at 59.1% over the last four weeks, making them a primary archetype that competitive lists must respect in deployment and screening.",
+   "url": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
+   "source": "Goonhammer"
   },
   {
-   "text": "Space Marine faction performance has cooled off to a 49% win rate following balance adjustments, with Dark Angels and Space Wolves dropping while Black Templars rise to a 56% win rate.",
+   "text": "Space Marine faction performance has cooled significantly post-update down to a 49.3% average since the dataslate, with specific sub-factions like Dark Angels (49%) and Space Wolves (46%) dropping while Black Templars rise to 56%.",
    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
    "source": "Wargamer"
   },
   {
-   "text": "Ork players are finding immense success running single detachments like War Horde for Sustained Hits on all melee attacks rather than mixing and matching smaller options.",
-   "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
-   "source": "Spikey Bits"
+   "text": "When scheduling practice games for upcoming tournaments, focus on discrete, measurable objectives such as opening deployment or managing turn-five clock times rather than vague goals.",
+   "url": "https://www.uktc.events/post/make-your-next-practice-game-count",
+   "source": "UKTC"
   }
  ],
  "themes": [
@@ -192,9 +165,14 @@
    "title": "Rules and balance",
    "points": [
     {
-     "text": "Recent balance updates and points increases to units like Land Speeders alongside nerfed profiles have directly impacted Dark Angels and Space Wolves win rates.",
+     "text": "Recent balance adjustments have noticeably impacted Space Marine chapter sub-factions, hitting Dark Angels via Lion El'Jonson and Land Speeder point increases while Black Templars perform strongly.",
      "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
      "source": "Wargamer"
+    },
+    {
+     "text": "Ork detachments like War Horde grant every melee attack Sustained Hits 1, underpinning their dominant win rates and extensive podium finishes.",
+     "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+     "source": "Spikey Bits"
     }
    ]
   },
@@ -202,19 +180,14 @@
    "title": "Results and winning lists",
    "points": [
     {
-     "text": "Orks captured 18 of the recent 191 undefeated or one-loss lists, with the Blitz Brigade build leading the way across major events.",
-     "url": "https://frontlinegaming.org/2026/12/29/orks-best-army-2026-season-40k/?utm_source=rss&utm_medium=rss&utm_campaign=orks-best-army-2026-season-40k",
-     "source": "Frontline Gaming"
+     "text": "Across the last 32 events and 191 winning lists, Orks lead with 18, followed by Adeptus Custodes with 17, Space Marines with 15, and Chaos Space Marines with 13.",
+     "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+     "source": "Spikey Bits"
     },
     {
-     "text": "Reece Knight piloted Aeldari to victory at the Bedford Super-Major final over Jay Seebarun with a score of 95 to 73.",
-     "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
-     "source": "UKTC"
-    },
-    {
-     "text": "Drew Salzborn went 7-0 with Genestealer Cults running Purestrain Broodswarm and Biosanctic Broodsurge at Everwinter 2026.",
-     "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
-     "source": "Frontline Gaming"
+     "text": "Top undefeated event performances include Drew Salzborn going 7-0 with Genestealer Cults at Everwinter 2026 and Alejandro Tortosa going 7-0 with T'au Empire.",
+     "url": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
+     "source": "Goonhammer"
     }
    ]
   },
@@ -222,9 +195,14 @@
    "title": "Analysis and tactics",
    "points": [
     {
-     "text": "When structuring practice games for upcoming tournament prep, focus list testing on specific problems like deployment positioning or managing the final turn sequence under time constraints.",
+     "text": "Top-level competitive preparation requires targeting specific tactical problem areas—such as unit commit timing and exposure tracking—during pre-event practice matches.",
      "url": "https://www.uktc.events/post/make-your-next-practice-game-count",
      "source": "UKTC"
+    },
+    {
+     "text": "Genestealer Cults list construction diverges into contrasting styles, with successful players choosing between massed Neophytes and Acolytes or heavy integrations of Purestrain Genestealers and Tyranids.",
+     "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+     "source": "Spikey Bits"
     }
    ]
   }
@@ -232,45 +210,130 @@
  "factions": {
   "Orks": [
    {
-    "text": "Orks recorded 50 GT and Major wins in 2026 and lead the recent winning lists count with 18 undefeated or one-loss finishes.",
-    "url": "https://frontlinegaming.org/2026/12/29/orks-best-army-2026-season-40k/?utm_source=rss&utm_medium=rss&utm_campaign=orks-best-army-2026-season-40k",
-    "source": "Frontline Gaming"
+    "text": "Orks lead all factions with 18 winning lists over the last three weekends, backed by a 53.1% win rate over 2,695 games and 50 GT and Major wins across the season.",
+    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+    "source": "Spikey Bits"
    },
    {
-    "text": "Running a pure War Horde detachment grants every melee attack Sustained Hits 1, proving brutally effective at top tables over mixed detachment builds.",
+    "text": "Jacob Sims secured a 3-0 victory at Sabre's Festivus by running a pure War Horde detachment, accumulating 290 battle points and defeating two competing Genestealer Cults lists.",
     "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
     "source": "Spikey Bits"
    }
   ],
   "Genestealer Cults": [
    {
-    "text": "Genestealer Cults lead the current post-dataslate win rates at 59.1% across 802 games.",
-    "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
-    "source": "Frontline Gaming"
+    "text": "Genestealer Cults lead the post-dataslate meta with a 59.1% win rate over 802 games, showing a +0.8 increase since December 26.",
+    "url": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
+    "source": "Goonhammer"
+   },
+   {
+    "text": "Drew Salzborn piloted a Purestrain Broodswarm and Biosanctic Broodsurge list to a flawless 7-0 finish at the 127-player Everwinter 2026 event.",
+    "url": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
+    "source": "Goonhammer"
    }
   ],
   "Space Marines": [
    {
-    "text": "Space Marines hold a 49.3% win rate post-dataslate and struggle to convert top-table finishes at recent events despite remaining the most popular faction.",
+    "text": "Space Marines hold a 51.8% win rate across 3,618 games, though post-dataslate data points to a sharper 49% win rate and a dip in top-table conversion.",
+    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
+    "source": "Wargamer"
+   },
+   {
+    "text": "Space Marines remain the most played faction at 8.4% of all GT and Major games throughout the season.",
     "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
     "source": "Frontline Gaming"
    }
   ],
-  "Black Templars": [
+  "Dark Angels": [
    {
-    "text": "Black Templars are defying the broader Space Marine downward trend with a strong 56% win rate under the current balance slate.",
+    "text": "Dark Angels sit at a 52.3% win rate over 2,056 games, though recent post-update results show a decline to 49% following nerfs to Lion El'Jonson and point increases to Land Speeders.",
     "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
     "source": "Wargamer"
    }
   ],
+  "Black Templars": [
+   {
+    "text": "Black Templars have risen to a strong 56% win rate in recent post-dataslate event tracking, alongside a +0.6 percentage change since December 26.",
+    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
+    "source": "Wargamer"
+   },
+   {
+    "text": "Clint Ozbirn went 6-0 running Fist of the God-Emperor and Vow-sworn Crusaders at the 81-player Mad Alpacalypse Major.",
+    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
+    "source": "Wargamer"
+   }
+  ],
+  "Space Wolves": [
+   {
+    "text": "Space Wolves have fallen to a 46% win rate in recent tournament data, accompanied by a -0.4 shift since December 26.",
+    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
+    "source": "Wargamer"
+   }
+  ],
+  "Blood Angels": [
+   {
+    "text": "Blood Angels counter the wider Space Marine chapter cooling trend by ticking up to a 50% win rate in the most recent events.",
+    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
+    "source": "Wargamer"
+   }
+  ],
+  "T'au Empire": [
+   {
+    "text": "T'au Empire maintains a 48.8% win rate across 1,513 games, highlighted by Alejandro Tortosa's 7-0 run using the Mont'ka detachment at Everwinter 2026.",
+    "url": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
+    "source": "Goonhammer"
+   }
+  ],
+  "Deathwatch": [
+   {
+    "text": "Deathwatch holds a 49.7% win rate across 189 games, anchored by Travis Finell's 7-0 undefeated run with a Devastator Brethren build at the AZ 40K League Fall '26 Championships.",
+    "url": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
+    "source": "Goonhammer"
+   }
+  ],
+  "World Eaters": [
+   {
+    "text": "World Eaters post a competitive 51.9% win rate across 2,175 games, reinforced by David Hall's 6-0 finish with Berzerker Warband and Vessels of Wrath at Rise of the Empire 2026.",
+    "url": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
+    "source": "Goonhammer"
+   }
+  ],
+  "Necrons": [
+   {
+    "text": "Necrons register a 49.3% win rate over 2,260 games with a slight -0.4 drop, though Terek Haehl (6-0, Cursed Legion and Skyshroud Spearhead) and Péter Szatmári-Bartha (6-0, Awakened Dynasty) proved the faction's top-table ceiling.",
+    "url": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
+    "source": "Goonhammer"
+   }
+  ],
+  "Astra Militarum": [
+   {
+    "text": "Astra Militarum sits at a 44.8% win rate over 1,259 games but shows positive momentum with a +0.6 rise, supported by Pichayut 'StriKE' Prasertwit's 5-0 finish with Grizzled Company at the Bangkok Grand Tournament Winter 2026.",
+    "url": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
+    "source": "Goonhammer"
+   }
+  ],
   "Aeldari": [
    {
-    "text": "Reece Knight secured the 40K final win at the Bedford Super-Major using Aeldari to defeat Jay Seebarun 95-73.",
+    "text": "Aeldari records a balanced 50.2% win rate over 1,185 games, with Reece Knight recently taking the UKTC Bedford Super-Major final over Jay Seebarun.",
     "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
     "source": "UKTC"
+   }
+  ],
+  "Chaos Space Marines": [
+   {
+    "text": "Chaos Space Marines secure 13 winning lists over the last three weekends alongside a 45.4% win rate across 1,854 games.",
+    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+    "source": "Spikey Bits"
+   }
+  ],
+  "Adeptus Custodes": [
+   {
+    "text": "Adeptus Custodes remain heavily represented with 17 winning lists in the last three weekends and a 49.7% win rate across 3,439 games.",
+    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+    "source": "Spikey Bits"
    }
   ]
  },
  "mode": "ai",
- "ai_status": "ok: model gemini-3.5-flash-lite, 9 sourced points kept"
+ "ai_status": "ok: model gemini-3.5-flash-lite, 10 sourced points kept"
 }
