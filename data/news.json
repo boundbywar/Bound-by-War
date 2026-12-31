@@ -88,6 +88,16 @@
    "factions": []
   },
   {
+   "source": "Goonhammer",
+   "date": "2026-12-29",
+   "title": "Competitive Intel: Playing Genestealer Cults After the Winter 2026 Dataslate",
+   "link": "https://www.tabletopbattles.com/competitive-intel-playing-genestealer-cults-after-the-winter-2026-dataslate/",
+   "cat": "Rules and balance",
+   "factions": [
+    "Genestealer Cults"
+   ]
+  },
+  {
    "source": "Art of War",
    "date": "2026-12-22",
    "title": "AOWdu 322.1 Aeldari Superfaction Balance Review",
@@ -172,7 +182,6 @@
    "link": "https://www.belloflostsouls.net/2026/12/warhammer-40k-drukhari-wyches-gladiatorial-warriors-and-brides-of-murder.html",
    "cat": "News",
    "factions": [
-    "Aeldari",
     "Drukhari"
    ]
   }
@@ -181,105 +190,40 @@
   "Vanguard Tactics blog",
   "Glasshammer"
  ],
- "headline": "Orks lead the conversation this week. Vanguard Tactics podcast: Our World Championships Experience! - Road to the Warhammer 40k World Championships: Part 3",
+ "headline": "Orks ruled the 2026 competitive season with a 55.4% win rate across 7,546 GT and Major games, while Gustavo José Branco Varandas de Sousa took the World Championship with Iron Hands.",
  "summary": [
   {
-   "text": "We take a closer look at how their tournaments unfolded, discussing some of the armies they faced, the matchups they encountered, and how their preparation translated to the tabletop.",
-   "url": "https://vanguardtactics.libsyn.com/our-world-championships-experience-road-to-the-warhammer-40k-world-championships-part-3",
-   "source": "Vanguard Tactics podcast"
-  },
-  {
-   "text": "Spikey Bits » 11th Edition 40k » Undefeated Festivus RTT Army Lists: Orks Win It All Jacob Sims’s 3-0 Orks took the Sabre’s Festivus WH40k RTT army lists crown by beating both Genestealer Cults lists that finished right behind them.",
-   "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
-   "source": "Spikey Bits"
-  },
-  {
-   "text": "Competitive 40k ran 15,303 events on Best Coast Pairings in 2026, launched a new edition in June, and finished with 1,009 players in Barcelona watching an all-Iron Hands final.",
+   "text": "Over the 2026 season, competitive 40k ran 15,303 events on Best Coast Pairings, culminating in 1,009 players in Barcelona where Gustavo José Branco Varandas de Sousa won the World Championship with Iron Hands 74-71 against John Lennon's Iron Hands.",
    "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
    "source": "Frontline Gaming"
   },
   {
-   "text": "Dark Angels meta lists were hit by a nerf to Lion El'Jonson and points increases to Land Speeders; Space Wolves Terminator deep strike bombs went up in points; meanwhile several assault units and many Blood Angels and Black Templars special characters got points drops.",
-   "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-   "source": "Wargamer"
+   "text": "Orks dominated the 2026 season with a 55.4% win rate over 7,546 GT and Major games, securing 50 event wins including LVO and Warhammer Open Tacoma.",
+   "url": "https://frontlinegaming.org/2026/12/29/orks-best-army-2026-season-40k/?utm_source=rss&utm_medium=rss&utm_campaign=orks-best-army-2026-season-40k",
+   "source": "Frontline Gaming"
   },
   {
-   "text": "In the first segment Warhammer 40k legend Nick Nanavati, introduces you to the player who has been performing notably well in the competitive Warhammer 40k tournament scene.",
-   "url": "https://share.transistor.fm/s/5b3a6a44",
-   "source": "Art of War"
+   "text": "In Listhammer stats from the last 3 weekends across 32 events and 191 winning lists, Orks led with 18 lists, followed by Adeptus Custodes with 17, Space Marines with 15, and Chaos Space Marines with 13, while Genestealer Cults posted a top win rate of 59.1%.",
+   "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+   "source": "Spikey Bits"
+  },
+  {
+   "text": "At the Bedford Super-Major, Reece Knight won the 40K final with Aeldari by beating Jay Seebarun 95-73, with Alan Percival taking third place.",
+   "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
+   "source": "UKTC"
   }
  ],
  "themes": [
   {
-   "title": "Analysis and tactics",
-   "points": [
-    {
-     "text": "She's now the proud owner of several Warhammer 40k factions and fantasy Age of Sigmar armies, including: \"A nice big Drukhari army, Alpha Legion Chaos Space Marines, Kharadron Overlords\".",
-     "url": "https://www.wargamer.com/warhammer-40k/warhammer-mum-experience",
-     "source": "Wargamer"
-    },
-    {
-     "text": "Robin chose evil, plague-ridden Death Guard miniatures to start with - \"I think he liked all the buboes\", Donoghue says - and his mum joined in.",
-     "url": "https://www.wargamer.com/warhammer-40k/warhammer-mum-experience",
-     "source": "Wargamer"
-    }
-   ]
-  },
-  {
-   "title": "News",
-   "points": [
-    {
-     "text": "A Drukhari Wych leaps into gladitorial combat with a Tyranid Lictor Because of Dark Eldar ‘s unending need to bathe in murderous sensations, the Dark Eldar have evolved the Hekatarii, known in common parlance as the Wych Cults .",
-     "url": "https://www.belloflostsouls.net/2026/12/warhammer-40k-drukhari-wyches-gladiatorial-warriors-and-brides-of-murder.html",
-     "source": "Bell of Lost Souls"
-    },
-    {
-     "text": "40K’s Hekatarii (aka Drukhari Wyches) are fierce combatants trained in the arenas of Commoragh.",
-     "url": "https://www.belloflostsouls.net/2026/12/warhammer-40k-drukhari-wyches-gladiatorial-warriors-and-brides-of-murder.html",
-     "source": "Bell of Lost Souls"
-    }
-   ]
-  },
-  {
    "title": "Results and winning lists",
    "points": [
     {
-     "text": "We take a closer look at how their tournaments unfolded, discussing some of the armies they faced, the matchups they encountered, and how their preparation translated to the tabletop.",
-     "url": "https://vanguardtactics.libsyn.com/our-world-championships-experience-road-to-the-warhammer-40k-world-championships-part-3",
-     "source": "Vanguard Tactics podcast"
-    },
-    {
-     "text": "This is a podcast dedicated to the Warhammer 40,000 tabletop wargame, where we analyse the rules, new releases for the game, the competitive meta and develop strategies to help you become a more confident 40K player.",
-     "url": "https://vanguardtactics.libsyn.com/our-world-championships-experience-road-to-the-warhammer-40k-world-championships-part-3",
-     "source": "Vanguard Tactics podcast"
-    },
-    {
-     "text": "Spikey Bits » 11th Edition 40k » Undefeated Festivus RTT Army Lists: Orks Win It All Jacob Sims’s 3-0 Orks took the Sabre’s Festivus WH40k RTT army lists crown by beating both Genestealer Cults lists that finished right behind them.",
+     "text": "Jacob Sims won Sabre's Festivus RTT in Charlottesville, Virginia with an undefeated 3-0 record using an unmixed War Horde Ork list, scoring 290 battle points and defeating two Genestealer Cults lists on the podium.",
      "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
      "source": "Spikey Bits"
     },
     {
-     "text": "Sabre’s Festivus WH40k RTT: Top 3 Warhammer 40k Army Lists Orks went 3-0 and beat second and third place along the way : Jacob Sims ran War Horde by itself and scored 290 battle points over three rounds.",
-     "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
-     "source": "Spikey Bits"
-    },
-    {
-     "text": "In the first segment Warhammer 40k legend Nick Nanavati, introduces you to the player who has been performing notably well in the competitive Warhammer 40k tournament scene.",
-     "url": "https://share.transistor.fm/s/5b3a6a44",
-     "source": "Art of War"
-    },
-    {
-     "text": "During the second segment Nick Nanavati puts his critical analysis to the test, and he works with the guest to unpack the specific list which they used to achieve glory.",
-     "url": "https://share.transistor.fm/s/5b3a6a44",
-     "source": "Art of War"
-    },
-    {
-     "text": "Josh Currie’s Night Lords, Reece Knight’s Aeldari and a hall full of games at the LGT: there are plenty of ways to remember a year across the tabletop.",
-     "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
-     "source": "UKTC"
-    },
-    {
-     "text": "Reece Knight won the 40K final with Aeldari, beating Jay Seebarun 95–73, with Alan Percival completing the podium.",
+     "text": "At the Bedford Super-Major, Josh Currie won Best Painted Army with Night Lords Chaos Space Marines, Daniel Bunney took Best Painted Unit with Sisters of Battle, and Aidan Sutherley-Gilmour earned Best Painted Single Miniature with Angron.",
      "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
      "source": "UKTC"
     }
@@ -289,159 +233,138 @@
    "title": "Rules and balance",
    "points": [
     {
-     "text": "Competitive 40k ran 15,303 events on Best Coast Pairings in 2026, launched a new edition in June, and finished with 1,009 players in Barcelona watching an all-Iron Hands final.",
+     "text": "Following the balance update and December dataslate, Genestealer Cults and Drukhari lead the post-update meta with 59.6% and 59.0% win rates respectively.",
      "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
      "source": "Frontline Gaming"
     },
     {
-     "text": "Since 11th edition launched in June, they’ve posted the best win rate in competitive 40k and won 50 GTs and Majors , 12 more than any other army, including LVO and Warhammer Open Tacoma.",
-     "url": "https://frontlinegaming.org/2026/12/29/orks-best-army-2026-season-40k/?utm_source=rss&utm_medium=rss&utm_campaign=orks-best-army-2026-season-40k",
-     "source": "Frontline Gaming"
-    },
-    {
-     "text": "Dark Angels meta lists were hit by a nerf to Lion El'Jonson and points increases to Land Speeders; Space Wolves Terminator deep strike bombs went up in points; meanwhile several assault units and many Blood Angels and Black Templars special characters got points drops.",
+     "text": "Space Marines dropped to a 49% win rate with 80 players across events in the limited sample since the December balance update, featuring a single 4-0 start and no tournament wins, while Dark Angels and Space Wolves fell to 49% and 46% respectively.",
      "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
      "source": "Wargamer"
+    }
+   ]
+  },
+  {
+   "title": "Analysis and tactics",
+   "points": [
+    {
+     "text": "Ork build statistics show Blitz Brigade as the most common build with 8 lists, while Runt Swarm holds the best record since the December dataslate at 68.6%.",
+     "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+     "source": "Spikey Bits"
     },
     {
-     "text": "The Dark Angels and Space Wolves have fallen to 49% and 46% win rates respectively, while the Blood Angels rise to 50% and the Black Templars a slightly busted 56%.",
-     "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-     "source": "Wargamer"
-    },
-    {
-     "text": "In the first segment Warhammer 40k legend Nick Nanavati, introduces you to the player who has been performing notably well in the competitive Warhammer 40k tournament scene.",
-     "url": "https://share.transistor.fm/s/e1295610",
-     "source": "Art of War"
-    },
-    {
-     "text": "During the second segment Nick Nanavati puts his critical analysis to the test, and he works with the guest to unpack the specific list which they used to achieve glory.",
-     "url": "https://share.transistor.fm/s/e1295610",
-     "source": "Art of War"
+     "text": "When preparing for team tournaments like the Winter ITT on 23-24 January 2027 at the NEC in Birmingham, teams should coordinate travel, five-player lists, and budgets early.",
+     "url": "https://www.uktc.events/post/get-your-five-ready-for-a-weekend-away",
+     "source": "UKTC"
     }
    ]
   }
  ],
  "factions": {
-  "Genestealer Cults": [
-   {
-    "text": "Spikey Bits » 11th Edition 40k » Undefeated Festivus RTT Army Lists: Orks Win It All Jacob Sims’s 3-0 Orks took the Sabre’s Festivus WH40k RTT army lists crown by beating both Genestealer Cults lists that finished right behind them.",
-    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
-    "source": "Spikey Bits"
-   }
-  ],
   "Orks": [
    {
-    "text": "Spikey Bits » 11th Edition 40k » Undefeated Festivus RTT Army Lists: Orks Win It All Jacob Sims’s 3-0 Orks took the Sabre’s Festivus WH40k RTT army lists crown by beating both Genestealer Cults lists that finished right behind them.",
+    "text": "Orks were the top-performing faction of the 2026 season with a 55.4% win rate over 7,546 GT and Major games and 50 event wins, including Kit Smith Hanna at LVO 2026 and Steven Pampreen at Warhammer Open Tacoma.",
+    "url": "https://frontlinegaming.org/2026/12/29/orks-best-army-2026-season-40k/?utm_source=rss&utm_medium=rss&utm_campaign=orks-best-army-2026-season-40k",
+    "source": "Frontline Gaming"
+   },
+   {
+    "text": "In Listhammer stats from the last 3 weekends, Orks achieved the most winning lists with 18 out of 191 total lists across 32 events, and an overall win rate of 53.1%.",
     "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
     "source": "Spikey Bits"
    },
    {
-    "text": "CSM and Nids won 54% of games while Orks managed 52%; 12-13% of players for all three factions had 4-0 event starts; and as for tournament wins, Tyranids claimed one tournament, while Orks and CSM managed two each.",
-    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-    "source": "Wargamer"
-   },
-   {
-    "text": "During the second segment Nick Nanavati puts his critical analysis to the test, and he works with the guest to unpack the specific list which they used to achieve glory.",
-    "url": "https://share.transistor.fm/s/5b3a6a44",
-    "source": "Art of War"
-   },
-   {
-    "text": "During the second segment Nick Nanavati puts his critical analysis to the test, and he works with the guest to unpack the specific list which they used to achieve glory.",
-    "url": "https://share.transistor.fm/s/e1295610",
-    "source": "Art of War"
+    "text": "Jacob Sims piloted a pure War Horde detachment to a 3-0 victory at Sabre's Festivus RTT, giving every Ork melee attack Sustained Hits 1 and beating Benjamin Stephani's and Joshua Blaylock's Genestealer Cults lists.",
+    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+    "source": "Spikey Bits"
    }
   ],
   "Space Marines": [
    {
-    "text": "Competitive 40k ran 15,303 events on Best Coast Pairings in 2026, launched a new edition in June, and finished with 1,009 players in Barcelona watching an all-Iron Hands final.",
+    "text": "Space Marines were the most played army in 2026, accounting for 8.4% of all GT and Major games.",
     "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
     "source": "Frontline Gaming"
-   }
-  ],
-  "Black Templars": [
+   },
    {
-    "text": "Dark Angels meta lists were hit by a nerf to Lion El'Jonson and points increases to Land Speeders; Space Wolves Terminator deep strike bombs went up in points; meanwhile several assault units and many Blood Angels and Black Templars special characters got points drops.",
+    "text": "Space Marines secured 15 winning lists out of 191 over the last 3 weekends in Listhammer data.",
+    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+    "source": "Spikey Bits"
+   },
+   {
+    "text": "Following the December balance update, Space Marines achieved an 49% win rate across 80 players, with Dark Angels and Space Wolves dropping to 49% and 46% win rates, while Blood Angels rose to 50% and Black Templars reached 56%.",
     "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
     "source": "Wargamer"
    }
   ],
-  "Blood Angels": [
+  "Genestealer Cults": [
    {
-    "text": "Dark Angels meta lists were hit by a nerf to Lion El'Jonson and points increases to Land Speeders; Space Wolves Terminator deep strike bombs went up in points; meanwhile several assault units and many Blood Angels and Black Templars special characters got points drops.",
-    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-    "source": "Wargamer"
+    "text": "Genestealer Cults lead the post-dataslate win rates at 59.6% since December according to Frontline Gaming data.",
+    "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
+    "source": "Frontline Gaming"
+   },
+   {
+    "text": "Genestealer Cults hold a 59.1% top win rate in Listhammer data across the last 3 weekends.",
+    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+    "source": "Spikey Bits"
+   },
+   {
+    "text": "At Sabre's Festivus RTT, podium finishers Benjamin Stephani and Joshua Blaylock ran contrasting GSC builds, with Stephani bringing 30 Purestrain Genestealers and Tyranids, and Blaylock running Neophytes and Acolytes.",
+    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+    "source": "Spikey Bits"
+   }
+  ],
+  "Adeptus Custodes": [
+   {
+    "text": "Adeptus Custodes recorded 17 winning lists out of 191 over the last 3 weekends according to Listhammer stats.",
+    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+    "source": "Spikey Bits"
    }
   ],
   "Chaos Space Marines": [
    {
-    "text": "CSM and Nids won 54% of games while Orks managed 52%; 12-13% of players for all three factions had 4-0 event starts; and as for tournament wins, Tyranids claimed one tournament, while Orks and CSM managed two each.",
-    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-    "source": "Wargamer"
+    "text": "Chaos Space Marines registered 13 winning lists out of 191 across the last 3 weekends in Listhammer data.",
+    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+    "source": "Spikey Bits"
    },
    {
-    "text": "Josh Currie won Best Painted Army with his Night Lords Chaos Space Marines.",
+    "text": "Josh Currie won Best Painted Army at the Bedford Super-Major with his Night Lords Chaos Space Marines.",
     "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
     "source": "UKTC"
-   },
-   {
-    "text": "She's now the proud owner of several Warhammer 40k factions and fantasy Age of Sigmar armies, including: \"A nice big Drukhari army, Alpha Legion Chaos Space Marines, Kharadron Overlords\".",
-    "url": "https://www.wargamer.com/warhammer-40k/warhammer-mum-experience",
-    "source": "Wargamer"
    }
   ],
   "Dark Angels": [
    {
-    "text": "Dark Angels meta lists were hit by a nerf to Lion El'Jonson and points increases to Land Speeders; Space Wolves Terminator deep strike bombs went up in points; meanwhile several assault units and many Blood Angels and Black Templars special characters got points drops.",
-    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-    "source": "Wargamer"
-   }
-  ],
-  "Space Wolves": [
-   {
-    "text": "Dark Angels meta lists were hit by a nerf to Lion El'Jonson and points increases to Land Speeders; Space Wolves Terminator deep strike bombs went up in points; meanwhile several assault units and many Blood Angels and Black Templars special characters got points drops.",
-    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-    "source": "Wargamer"
-   }
-  ],
-  "Tyranids": [
-   {
-    "text": "CSM and Nids won 54% of games while Orks managed 52%; 12-13% of players for all three factions had 4-0 event starts; and as for tournament wins, Tyranids claimed one tournament, while Orks and CSM managed two each.",
-    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
-    "source": "Wargamer"
-   }
-  ],
-  "Aeldari": [
-   {
-    "text": "Josh Currie’s Night Lords, Reece Knight’s Aeldari and a hall full of games at the LGT: there are plenty of ways to remember a year across the tabletop.",
-    "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
-    "source": "UKTC"
+    "text": "Dark Angels hold a 52.3% win rate in recent Listhammer competitive statistics.",
+    "url": "https://spikeybits.com/festivus-wh40k-rtt-army-lists-orks-win-it-all/",
+    "source": "Spikey Bits"
    },
    {
-    "text": "A Drukhari Wych leaps into gladitorial combat with a Tyranid Lictor Because of Dark Eldar ‘s unending need to bathe in murderous sensations, the Dark Eldar have evolved the Hekatarii, known in common parlance as the Wych Cults .",
-    "url": "https://www.belloflostsouls.net/2026/12/warhammer-40k-drukhari-wyches-gladiatorial-warriors-and-brides-of-murder.html",
-    "source": "Bell of Lost Souls"
-   }
-  ],
-  "Death Guard": [
-   {
-    "text": "Robin chose evil, plague-ridden Death Guard miniatures to start with - \"I think he liked all the buboes\", Donoghue says - and his mum joined in.",
-    "url": "https://www.wargamer.com/warhammer-40k/warhammer-mum-experience",
+    "text": "Dark Angels meta lists experienced a decline to a 49% win rate following nerfs to Lion El'Jonson and points increases to Land Speeders in the balance update.",
+    "url": "https://www.wargamer.com/warhammer-40k/meta-moving-against-space-marines",
     "source": "Wargamer"
    }
   ],
   "Drukhari": [
    {
-    "text": "She's now the proud owner of several Warhammer 40k factions and fantasy Age of Sigmar armies, including: \"A nice big Drukhari army, Alpha Legion Chaos Space Marines, Kharadron Overlords\".",
-    "url": "https://www.wargamer.com/warhammer-40k/warhammer-mum-experience",
-    "source": "Wargamer"
-   },
+    "text": "Drukhari sit near the top of the post-dataslate meta with a 59.0% win rate since December.",
+    "url": "https://frontlinegaming.org/2026/12/28/warhammer-40k-2026-season-in-review/?utm_source=rss&utm_medium=rss&utm_campaign=warhammer-40k-2026-season-in-review",
+    "source": "Frontline Gaming"
+   }
+  ],
+  "Aeldari": [
    {
-    "text": "A Drukhari Wych leaps into gladitorial combat with a Tyranid Lictor Because of Dark Eldar ‘s unending need to bathe in murderous sensations, the Dark Eldar have evolved the Hekatarii, known in common parlance as the Wych Cults .",
-    "url": "https://www.belloflostsouls.net/2026/12/warhammer-40k-drukhari-wyches-gladiatorial-warriors-and-brides-of-murder.html",
-    "source": "Bell of Lost Souls"
+    "text": "Reece Knight won the 40K final at the Bedford Super-Major playing Aeldari, defeating Jay Seebarun 95-73.",
+    "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
+    "source": "UKTC"
+   }
+  ],
+  "Sisters of Battle": [
+   {
+    "text": "Daniel Bunney won Best Painted Unit with Sisters of Battle at the Bedford Super-Major.",
+    "url": "https://www.uktc.events/post/uktc-2026-the-people-and-moments",
+    "source": "UKTC"
    }
   ]
  },
- "mode": "extractive",
- "ai_status": "error: HTTP Error 404: Not Found | {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+ "mode": "ai",
+ "ai_status": "ok: model gemini-3.5-flash-lite, 10 sourced points kept"
 }
