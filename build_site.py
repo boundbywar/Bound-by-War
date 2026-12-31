@@ -216,9 +216,6 @@ def full(today):
     # pro feed (no AI needed) + optional AI summary
     items,quiet=X.collect_pro_items(today)
     html=X.apply_pros(html, X.pro_feed_html(items,quiet,today,""))
-    try:
-        import news as NW; NW.build(X,today,rows,stats)
-    except Exception as e: print("News skipped:",str(e)[:200])
     X.save_text(X.TEMPLATE,html)
     idx,lst=X.split_lists(html)
     import features as F
@@ -230,6 +227,9 @@ def full(today):
     gt_wr,_=wr_table(gt_js); al_wr,_=wr_table(all_js)
     recent=[r for r in rows if r.get("wk","Earlier")!="Earlier"]
     X.save("data/history.json",X.update_history(X.load("data/history.json",[]),today,gt_wr,al_wr,recent,wr_fresh))
+    try:
+        import news as NW; NW.build(X,today,rows,stats)
+    except Exception as e: print("News skipped:",str(e)[:200])
     if matchups: X.save("data/matchups.json",{"updated":today.isoformat(),"view":"GTs + RTTs, last 4 weeks","by":matchups})
     if events: X.save("data/events.json",events)
     X.save("data/state.json",state)

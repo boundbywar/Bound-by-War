@@ -589,6 +589,21 @@ def faction_news_html(f, news):
     return h
 
 
+
+
+def apply_meta_ai(s, news):
+    """Swap the stats-template headline and intro for the AI's champion-style write-up."""
+    if not news or news.get("mode") != "ai" or not news.get("meta_headline"): return s
+    h = E(news["meta_headline"])
+    for f in sorted(set(news.get("factions", {})) | {x for i in news.get("items", []) for x in i.get("factions", [])}, key=len, reverse=True):
+        h = re.sub(rf"(?<![>\w]){re.escape(E(f))}(?![\w<])", f"<b>{E(f)}</b>", h)
+    s = re.sub(r"<h1>.*?</h1>", lambda m: f"<h1>{h}</h1>", s, count=1, flags=re.S)
+    if news.get("meta_lede"):
+        upd = re.search(r"Updated \d{1,2} [A-Z][a-z]+ \d{4}\.", s)
+        lede = E(news["meta_lede"]) + (" " + upd.group(0) if upd else "")
+        s = re.sub(r'<p class="lede">.*?</p>', lambda m: f'<p class="lede">{lede}</p>', s, count=1, flags=re.S)
+    return s
+
 # ----------------------------------------------------------------------------- hook for extras.render_site
 def extend_site(X, today, ent, state, team):
     hist = X.load("data/history.json", []); mdata = X.load("data/matchups.json", {})
@@ -606,6 +621,7 @@ def extend_site(X, today, ent, state, team):
             s = put_movers(s, movers_html(m, link), before)
             if fn == "index.html":
                 s = fix_kicker(s, today)
+                s = apply_meta_ai(s, news)
                 s = put_glance(s, glance_html(news, hist, load_rows(), team, ent, X.load("data/events.json", []), state, today))
             open(fn, "w", encoding="utf-8").write(s)
         except FileNotFoundError: pass

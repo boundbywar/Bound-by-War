@@ -6,6 +6,7 @@ import json, os, re, html, datetime as dt
 from collections import Counter, defaultdict
 
 NEWS_FILE = "data/news.json"
+FACTIONS = []
 AI_STATUS = {"status": "not run"}
 DAYS = 14
 MAX_ARTICLES = 16
@@ -24,6 +25,8 @@ FEEDS = [("Art of War", "itunes:1592144900", None),
 
 OTHER_GAMES = re.compile(r"kill team|age of sigmar|\baos\b|old world|horus heresy|necromunda|blood bowl|warcry|d&d|dungeons|star wars|marvel|bolt action|"
                          r"magic: the gathering|\bmtg\b|pok[eé]mon|lego|video game|space marine 2|boltgun|rogue trader|darktide|board game|deal|sale|% off|giveaway", re.I)
+HOBBY = re.compile(r"paint|hobby|lore|gladiatorial|brides of|\bmum\b|\bmom\b|family|from the archives|unbox|new models?|model(s)? revealed|preorder|pre-order|"
+                   r"kit|miniatures? review|book|novel|black library|terrain build|cosplay|poster|battle mats?|merch|ai question|christmas card|story|interview with (?!.*(champion|winner))", re.I)
 COMP = re.compile(r"\bmeta\b|tournament|\bgt\b|\brtt\b|undefeated|\d-0\b|winning list|army list|tier list|win rate|balance|dataslate|points|"
                   r"munitorum|\bmfm\b|faq|errata|codex|detachment|nerf|buff|competitive|top table|champion|worlds|matchup|stratagem|mission|tactic", re.I)
 
@@ -77,7 +80,7 @@ def collect(X, today, facnames):
         try:
             got = [i for i in X.read_feed(spec) if i["date"] >= cutoff and i["date"] <= today.isoformat()]
             if rx: got = [i for i in got if re.search(rx, i["title"] + " " + i["desc"][:300], re.I)]
-            got = [i for i in got if not OTHER_GAMES.search(i["title"])]
+            got = [i for i in got if not OTHER_GAMES.search(i["title"]) and not HOBBY.search(i["title"])]
             for i in got: i["source"] = name
             items += sorted(got, key=lambda i: i["date"], reverse=True)[:6]
             if not got: quiet.append(name)
@@ -120,14 +123,20 @@ def ai_writeup(X, items, stats_text):
         AI_STATUS["status"] = "no GEMINI_API_KEY secret found"; print("News AI:", AI_STATUS["status"]); return None
     src = "\n\n".join(f"ITEM {n}\nSOURCE: {i['source']} ({i['date']})\nTITLE: {i['title']}\nURL: {i['link']}\nTEXT: {(i['text'] or i['desc'])[:1800]}"
                       for n, i in enumerate(items[:14], 1))
-    prompt = ("You write the weekly competitive Warhammer 40,000 news page for a UK team website. Use ONLY the articles and stats below; never add facts from memory. "
-              "British English, plain and specific (numbers, factions, detachments, players, events). Ignore anything that is not competitive 40k. "
-              "Every point must cite the URL of the article it comes from, exactly as given. Return JSON only, in this shape:\n"
-              '{"headline": "one punchy sentence on the biggest story of the week", '
-              '"summary": [{"text": "...", "url": "..."}] (3-5 points: the most important things a competitive player should know this week), '
-              '"themes": [{"title": "Rules and balance | Results and winning lists | Analysis and tactics | News", "points": [{"text": "...", "url": "..."}]}], '
-              '"factions": {"Exact faction name": [{"text": "...", "url": "..."}]} (only factions the articles actually discuss)}\n\n'
-              f"THIS WEEK'S STATS (from Listhammer):\n{stats_text}\n\nARTICLES:\n{src}")
+    prompt = ("You are a multiple-time Warhammer 40,000 GT champion and meta analyst writing the weekly briefing for your UK tournament team. "
+              "Write like a top player talking to teammates who want to win their next event: confident, analytical, specific. "
+              "Explain WHAT is happening in the meta and WHY (rules changes, detachments, matchups, missions), and what it means for list building. "
+              "Do NOT copy sentences or headlines from the articles; synthesise them in your own words. "
+              "Completely ignore hobby, painting, lore, model releases, merchandise, personal stories and anything that is not competitive 40k. "
+              "Use ONLY the stats and articles below; never invent numbers, results, players or rules. British English. "
+              "Every news point must cite the URL of the article it comes from, exactly as given. Return JSON only, in this shape:\n"
+              '{"meta_headline": "max 12 words, the single biggest meta story right now, built mainly from the STATS", '
+              '"meta_lede": "3-4 sentences of champion-level analysis of the current meta for the top of the meta page: who is winning and why, what is rising or falling, the build to beat and what to bring against it. Use the STATS numbers; mention articles only where they explain the numbers. No URLs.", '
+              '"headline": "one punchy sentence on the biggest competitive story in the articles", '
+              '"summary": [{"text": "...", "url": "..."}] (3-5 points, each an insight a competitive player can act on), '
+              '"themes": [{"title": "Rules and balance | Results and winning lists | Analysis and tactics", "points": [{"text": "...", "url": "..."}]}], '
+              '"factions": {"Exact faction name from this list: ' + ", ".join(FACTIONS) + '": [{"text": "...", "url": "..."}]}}\n\n'
+              f"STATS (Listhammer, current):\n{stats_text}\n\nARTICLES:\n{src}")
     models = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-latest"] if m]
     data, tried, last = None, [], ""
     while models and data is None:
@@ -161,7 +170,18 @@ def ai_writeup(X, items, stats_text):
             u = (p.get("url") or "").rstrip("/").rstrip(".")
             if u in ok and p.get("text"): out.append({"text": clean(p["text"]).replace("**", ""), "url": ok[u]["link"], "source": ok[u]["source"]})
         return out
-    res = {"headline": clean(data.get("headline", "")), "summary": keep(data.get("summary")),
+    def canon(name):
+        if name in FACTIONS: return name
+        for f in FACTIONS:
+            if _rx(f).search(name or ""): return f
+        return None
+    facs = {}
+    for f, v in (data.get("factions") or {}).items():
+        c = canon(f)
+        if c: facs.setdefault(c, []).extend(v or [])
+    data["factions"] = facs
+    res = {"meta_headline": clean(data.get("meta_headline", "")), "meta_lede": re.sub(r"https?://\S+", "", clean(data.get("meta_lede", ""))).strip(),
+           "headline": clean(data.get("headline", "")), "summary": keep(data.get("summary")),
            "themes": [{"title": clean(t.get("title", "")), "points": keep(t.get("points"))} for t in data.get("themes", []) if isinstance(t, dict)],
            "factions": {f: keep(v) for f, v in (data.get("factions") or {}).items()}}
     res["themes"] = [t for t in res["themes"] if t["points"]]
@@ -196,15 +216,32 @@ def extractive(items, top_faction=""):
 
 
 # ----------------------------------------------------------------------------- entry point
+def stats_brief(X, stats, rows):
+    hist = X.load("data/history.json", [])
+    out = []
+    if stats:
+        out.append(f"Winning lists (undefeated or one loss), last 3 weekends: {stats.get('lists')} from {stats.get('events')} events, {stats.get('clean')} undefeated.")
+        out.append("Most winning lists by faction: " + ", ".join(f"{f} {n}" for f, n in stats.get("top", [])) + ".")
+        out.append(f"Most common winning build: {stats['build'][0][0]} {stats['build'][0][1]} ({stats['build'][1]} lists).")
+    pts = [h for h in hist if "al" in h]
+    if pts:
+        al = pts[-1]["al"]; srt = sorted(al, key=lambda f: -al[f][0])
+        out.append("Win rates, GTs + RTTs, last 4 weeks (faction win% games): " + "; ".join(f"{f} {al[f][0]}% {al[f][1]}" for f in srt) + ".")
+    if len(pts) >= 2:
+        a, b = pts[-2]["al"], pts[-1]["al"]
+        ch = sorted([(f, round(b[f][0] - a[f][0], 1)) for f in b if f in a and b[f][1] >= 100], key=lambda x: -x[1])
+        out.append(f"Change since {pts[-2]['date']}: rising " + ", ".join(f"{f} +{c}" for f, c in ch[:4] if c > 0) + "; falling " + ", ".join(f"{f} {c}" for f, c in ch[::-1][:4] if c < 0) + ".")
+    big = sorted([r for r in rows if r.get("wk") and r.get("wk") != "Earlier" and (r.get("w") or 0) >= 5 and not r.get("l")], key=lambda r: (-(r.get("w") or 0), -(r.get("players") or 0)))[:8]
+    if big: out.append("Best undefeated results: " + "; ".join(f"{r['player']} {r['rec']} {r['faction']} ({r.get('det','')}) at {r.get('event','')} ({r.get('players','?')} players)" for r in big) + ".")
+    return "\n".join(out)
+
+
 def build(X, today, rows, stats):
     facnames = sorted(set(X.SLUG_NAMES.values()))
     items, quiet = collect(X, today, facnames)
     items = enrich(X, items, facnames)
-    stats_text = ""
-    if stats:
-        stats_text = (f"Winning lists (last 3 weekends): {stats.get('lists')} from {stats.get('events')} events; most by faction: "
-                      + ", ".join(f"{f} {n}" for f, n in stats.get("top", [])) + f". Most common build: {stats['build'][0][0]} {stats['build'][0][1]} ({stats['build'][1]} lists). "
-                      + "Top win rates: " + ", ".join(f"{w[0]} {w[1]}%" for w in stats.get("top_wr", [])) + ".")
+    FACTIONS[:] = facnames
+    stats_text = stats_brief(X, stats, rows)
     ai = ai_writeup(X, items, stats_text)
     wr = ai or extractive(items)
     wr["mode"] = "ai" if ai else "extractive"
