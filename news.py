@@ -25,7 +25,7 @@ FEEDS = [("Art of War", "itunes:1592144900", None),
 
 OTHER_GAMES = re.compile(r"kill team|age of sigmar|\baos\b|old world|horus heresy|necromunda|blood bowl|warcry|d&d|dungeons|star wars|marvel|bolt action|"
                          r"magic: the gathering|\bmtg\b|pok[eé]mon|lego|video game|space marine 2|boltgun|rogue trader|darktide|board game|deal|sale|% off|giveaway", re.I)
-HOBBY = re.compile(r"paint|hobby|lore|gladiatorial|brides of|\bmum\b|\bmom\b|family|from the archives|unbox|new models?|model(s)? revealed|preorder|pre-order|"
+HOBBY = re.compile(r"^warhammer 40k: [^:]+ [–-] |deathless|enemies of all life|who are the|legend of|origins?|history of|weekend away|get your (five|team)|what.s coming to|got time for a game|belongs on a national circuit|ticket|venue|travel|hotel|registration opens|paint|hobby|lore|gladiatorial|brides of|\bmum\b|\bmom\b|family|from the archives|unbox|new models?|model(s)? revealed|preorder|pre-order|"
                    r"kit|miniatures? review|book|novel|black library|terrain build|cosplay|poster|battle mats?|merch|ai question|christmas card|story|interview with (?!.*(champion|winner))", re.I)
 COMP = re.compile(r"\bmeta\b|tournament|\bgt\b|\brtt\b|undefeated|\d-0\b|winning list|army list|tier list|win rate|balance|dataslate|points|"
                   r"munitorum|\bmfm\b|faq|errata|codex|detachment|nerf|buff|competitive|top table|champion|worlds|matchup|stratagem|mission|tactic", re.I)
@@ -42,6 +42,17 @@ def _rx(f):
     al = [a if ("\\" in a or "(" in a) else re.escape(a) for a in ALIASES.get(f, [])]
     if f == "Space Marines": al = ["(?<!chaos )space marines"] + al[1:]
     return re.compile("|".join(base + al), re.I)
+
+
+
+SRC_NAMES = r"(?:Spikey Bits|Frontline Gaming|Wargamer|Goonhammer|Art of War|Vanguard Tactics|UKTC|Glasshammer|Bell of Lost Souls|Listhammer|BoLS)"
+
+
+def strip_sources(t):
+    t = re.sub(r"https?://\S+", "", t or "")
+    t = re.sub(rf",?\s*(?:as|according to|per|via|reported by|noted by|highlighted by|as noted (?:in|by)|as highlighted (?:in|by)|as reported (?:in|by))\s+(?:the\s+)?{SRC_NAMES}(?:\s*(?:,|and)\s*{SRC_NAMES})*", "", t, flags=re.I)
+    t = re.sub(rf"\s*\((?:{SRC_NAMES})(?:[^)]*)\)", "", t, flags=re.I)
+    return re.sub(r"\s+([.,;])", r"\1", re.sub(r"\s{2,}", " ", t)).strip()
 
 
 def faction_rx(names): return {f: _rx(f) for f in names}
@@ -130,8 +141,8 @@ def ai_writeup(X, items, stats_text):
               "Completely ignore hobby, painting, lore, model releases, merchandise, personal stories and anything that is not competitive 40k. "
               "Use ONLY the stats and articles below; never invent numbers, results, players or rules. British English. "
               "Every news point must cite the URL of the article it comes from, exactly as given. Return JSON only, in this shape:\n"
-              '{"meta_headline": "max 12 words, the single biggest meta story right now, built mainly from the STATS", '
-              '"meta_lede": "3-4 sentences of champion-level analysis of the current meta for the top of the meta page: who is winning and why, what is rising or falling, the build to beat and what to bring against it. Use the STATS numbers; mention articles only where they explain the numbers. No URLs.", '
+              '{"meta_headline": "max 12 words, the single biggest meta story right now, from the current STATS only; no source names", '
+              '"meta_lede": "3-4 sentences of champion-level analysis of the CURRENT meta (the last 3 weekends and last 4 weeks of STATS only) for the top of the meta page: who is winning and why, what is rising or falling, the build to beat and what to bring against it. Never mention websites, podcasts, authors or sources by name, and never use season-long or year-in-review figures here. No URLs.", '
               '"headline": "one punchy sentence on the biggest competitive story in the articles", '
               '"summary": [{"text": "...", "url": "..."}] (3-5 points, each an insight a competitive player can act on), '
               '"themes": [{"title": "Rules and balance | Results and winning lists | Analysis and tactics", "points": [{"text": "...", "url": "..."}]}], '
@@ -180,7 +191,7 @@ def ai_writeup(X, items, stats_text):
         c = canon(f)
         if c: facs.setdefault(c, []).extend(v or [])
     data["factions"] = facs
-    res = {"meta_headline": clean(data.get("meta_headline", "")), "meta_lede": re.sub(r"https?://\S+", "", clean(data.get("meta_lede", ""))).strip(),
+    res = {"meta_headline": clean(data.get("meta_headline", "")), "meta_lede": strip_sources(clean(data.get("meta_lede", ""))),
            "headline": clean(data.get("headline", "")), "summary": keep(data.get("summary")),
            "themes": [{"title": clean(t.get("title", "")), "points": keep(t.get("points"))} for t in data.get("themes", []) if isinstance(t, dict)],
            "factions": {f: keep(v) for f, v in (data.get("factions") or {}).items()}}
