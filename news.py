@@ -118,7 +118,6 @@ def ai_writeup(X, items, stats_text):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         AI_STATUS["status"] = "no GEMINI_API_KEY secret found"; print("News AI:", AI_STATUS["status"]); return None
-    model = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
     src = "\n\n".join(f"ITEM {n}\nSOURCE: {i['source']} ({i['date']})\nTITLE: {i['title']}\nURL: {i['link']}\nTEXT: {(i['text'] or i['desc'])[:1800]}"
                       for n, i in enumerate(items[:14], 1))
     prompt = ("You write the weekly competitive Warhammer 40,000 news page for a UK team website. Use ONLY the articles and stats below; never add facts from memory. "
@@ -129,18 +128,31 @@ def ai_writeup(X, items, stats_text):
               '"themes": [{"title": "Rules and balance | Results and winning lists | Analysis and tactics | News", "points": [{"text": "...", "url": "..."}]}], '
               '"factions": {"Exact faction name": [{"text": "...", "url": "..."}]} (only factions the articles actually discuss)}\n\n'
               f"THIS WEEK'S STATS (from Listhammer):\n{stats_text}\n\nARTICLES:\n{src}")
-    try:
-        b = X.http(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                   data=json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}}).encode(),
-                   headers={"Content-Type": "application/json", "x-goog-api-key": key}, timeout=90)
-        text = "".join(p.get("text", "") for p in json.loads(b)["candidates"][0]["content"]["parts"])
-        text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
-        data = json.loads(text)
-    except Exception as e:
-        msg = str(e)
-        try: msg += " | " + e.read().decode("utf-8", "ignore")[:300]
-        except Exception: pass
-        AI_STATUS["status"] = "error: " + re.sub(r"AIza[0-9A-Za-z_\-]+", "[key]", msg)[:400]; print("News AI skipped:", AI_STATUS["status"]); return None
+    models = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-latest"] if m]
+    data, tried, last = None, [], ""
+    while models and data is None:
+        model = models.pop(0)
+        if model in tried: continue
+        tried.append(model)
+        try:
+            b = X.http(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                       data=json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}}).encode(),
+                       headers={"Content-Type": "application/json", "x-goog-api-key": key}, timeout=90)
+            text = "".join(p.get("text", "") for p in json.loads(b)["candidates"][0]["content"]["parts"])
+            text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
+            data = json.loads(text)
+        except Exception as e:
+            msg = str(e)
+            try: msg += " | " + e.read().decode("utf-8", "ignore")[:400]
+            except Exception: pass
+            last = msg
+            sug = re.findall(r"models/([a-z0-9.\-]+)", msg)
+            for s in sug:
+                if s not in tried and s != model: models.insert(0, s)
+            print(f"News AI: model {model} failed, trying the next one.")
+    if data is None:
+        AI_STATUS["status"] = "error (tried " + ", ".join(tried) + "): " + re.sub(r"AIza[0-9A-Za-z_\-]+", "[key]", last)[:400]
+        print("News AI skipped:", AI_STATUS["status"]); return None
     ok = {i["link"].rstrip("/"): i for i in items}
     def keep(pts):
         out = []
