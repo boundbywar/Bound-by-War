@@ -208,6 +208,9 @@ def full(today):
                 got=X.parse_events(page.evaluate(EVENTS_JS),today,reg["code"],reg.get("gt_only",False))
                 print(f"events {reg['code']}: {len(got)}"); events+=got
             except Exception as e: notes.append(f"events {reg['code']}: {str(e)[:60]}")
+        try:
+            import backfill; backfill.run(page,X,wr_table,click_text,STATS_JS,today,state)
+        except Exception as e: print("Backfill skipped:",str(e)[:200])
         b.close()
     print("lists per faction:",counts); print("notes:",notes)
     if len(rows)<200:
