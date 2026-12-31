@@ -121,12 +121,8 @@ def nav(active):
         f'<a href="{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in NAV) + '</nav>'
 
 def alert_html(state, today):
-    r = state.get("rules") or {}
-    try: fresh = r.get("detected") and (today - dt.date.fromisoformat(r["detected"])).days <= 14
-    except Exception: fresh = False
-    if not (fresh and r.get("new")): return ""
-    return (f'<div class="rules-alert"><strong>New rules update:</strong> v{E(r["version"])}, published {E(r["date"])}. '
-            '<a href="https://40k-rules.warhammer-community.com/en/update-log" target="_blank" rel="noopener">Read the update log</a></div>')
+    """Rules banner removed at the team's request; new rules still show in the Meta page's at-a-glance box."""
+    return ""
 
 def page(fn, title, h1, lede, body, state, today, charts=False):
     return ('<!DOCTYPE html><html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -444,7 +440,8 @@ def read_feed(spec):
         except Exception:
             try: d = dt.date.fromisoformat((g("published") or g("updated"))[:10])
             except Exception: continue
-        out.append({"title": _strip(g("title")), "link": link.strip(), "date": d.isoformat(), "desc": _strip(g("description") or g("summary"))[:500]})
+        desc = g("description") or g("summary") or it.findtext("{http://search.yahoo.com/mrss/}group/{http://search.yahoo.com/mrss/}description") or ""
+        out.append({"title": _strip(g("title")), "link": link.strip(), "date": d.isoformat(), "desc": _strip(desc)[:1500]})
     return out
 
 def collect_pro_items(today, days=21):

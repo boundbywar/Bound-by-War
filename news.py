@@ -10,7 +10,8 @@ DAYS = 14
 MAX_ARTICLES = 16
 
 # name, feed, optional title filter (for general sites that cover more than 40k)
-FEEDS = [("Art of War", "itunes:1592144900", None),
+FEEDS = [("Auspex Tactics", "https://www.youtube.com/feeds/videos.xml?channel_id=UC6Gco9PWxmJmJ5CqfbChuiQ", None),
+         ("Art of War", "itunes:1592144900", None),
          ("Vanguard Tactics podcast", "itunes:1447379449", None),
          ("Vanguard Tactics blog", "https://www.vanguardtactics.com/blog?format=rss", None),
          ("Goonhammer", "https://www.goonhammer.com/feed/", r"40k|40,000|meta|competitive|hammer of math|start competing|codex|dataslate|balance|tournament|list"),
@@ -80,6 +81,7 @@ def collect(X, today, facnames):
             for i in got: i["source"] = name
             items += sorted(got, key=lambda i: i["date"], reverse=True)[:6]
             if not got: quiet.append(name)
+            if spec.startswith("https://www.youtube.com"): print(f"news feed {name}: {len(got)} relevant videos")
         except Exception as e:
             print(f"news feed {name} skipped: {str(e)[:80]}"); quiet.append(name)
     frx = faction_rx(facnames)
@@ -99,7 +101,7 @@ def collect(X, today, facnames):
 def enrich(X, items, facnames):
     frx = faction_rx(facnames)
     for n, i in enumerate(items):
-        i["text"] = article_text(X, i["link"]) if n < MAX_ARTICLES and not i["link"].endswith((".mp3", ".m4a")) else ""
+        i["text"] = article_text(X, i["link"]) if n < MAX_ARTICLES and not i["link"].endswith((".mp3", ".m4a")) and "youtube.com" not in i["link"] and "youtu.be" not in i["link"] else ""
         full = i["title"] + ". " + (i["text"] or i["desc"])
         i["factions"] = [f for f, r in frx.items() if r.search(full)]
         i["cat"] = category(i["title"], i["text"] or i["desc"])
