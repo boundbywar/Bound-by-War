@@ -49,6 +49,14 @@ def _rx(f):
 SRC_NAMES = r"(?:Spikey Bits|Frontline Gaming|Wargamer|Goonhammer|Art of War|Vanguard Tactics|UKTC|Glasshammer|Bell of Lost Souls|Listhammer|BoLS)"
 
 
+ABBR = {r"\bGCS\b": "GSC", r"\bG\.S\.C\.?": "GSC"}
+
+
+def fix_abbr(t):
+    for a, b in ABBR.items(): t = re.sub(a, b, t or "")
+    return t
+
+
 def strip_sources(t):
     t = re.sub(r"https?://\S+", "", t or "")
     t = re.sub(rf",?\s*(?:as|according to|per|via|reported by|noted by|highlighted by|as noted (?:in|by)|as highlighted (?:in|by)|as reported (?:in|by))\s+(?:the\s+)?{SRC_NAMES}(?:\s*(?:,|and)\s*{SRC_NAMES})*", "", t, flags=re.I)
@@ -141,6 +149,9 @@ def ai_writeup(X, items, stats_text):
               "Do NOT copy sentences or headlines from the articles; synthesise them in your own words. "
               "Completely ignore hobby, painting, lore, model releases, merchandise, personal stories and anything that is not competitive 40k. "
               "Use ONLY the stats and articles below; never invent numbers, results, players or rules. British English. "
+              "The STATS are the source of truth for win rates, winning-list counts, builds and results: whenever an article quotes a different figure "
+              "(articles are often older or cover a different period), use the STATS figure and do not repeat the article's. Never call a faction weak, stumbling or falling "
+              "unless the STATS show it below 50% or falling since last week. Use full faction names; the only allowed abbreviations are GSC, CSM, AdMech and DG. "
               "Every news point must cite the URL of the article it comes from, exactly as given. Return JSON only, in this shape:\n"
               '{"meta_headline": "max 12 words, the single biggest meta story right now, from the current STATS only; no source names", '
               '"meta_lede": "3-4 sentences of champion-level analysis of the CURRENT meta (the last 4 weeks of STATS only) for the top of the meta page: who is winning and why, what is rising or falling, the build to beat and what to bring against it. Never mention websites, podcasts, authors or sources by name, and never use season-long or year-in-review figures here. No URLs.", '
@@ -180,7 +191,7 @@ def ai_writeup(X, items, stats_text):
         for p in pts or []:
             if not isinstance(p, dict): continue
             u = (p.get("url") or "").rstrip("/").rstrip(".")
-            if u in ok and p.get("text"): out.append({"text": clean(p["text"]).replace("**", ""), "url": ok[u]["link"], "source": ok[u]["source"]})
+            if u in ok and p.get("text"): out.append({"text": fix_abbr(clean(p["text"]).replace("**", "")), "url": ok[u]["link"], "source": ok[u]["source"]})
         return out
     def canon(name):
         if name in FACTIONS: return name
@@ -192,7 +203,7 @@ def ai_writeup(X, items, stats_text):
         c = canon(f)
         if c: facs.setdefault(c, []).extend(v or [])
     data["factions"] = facs
-    res = {"meta_headline": clean(data.get("meta_headline", "")), "meta_lede": strip_sources(clean(data.get("meta_lede", ""))),
+    res = {"meta_headline": fix_abbr(strip_sources(clean(data.get("meta_headline", "")))), "meta_lede": fix_abbr(strip_sources(clean(data.get("meta_lede", "")))),
            "headline": clean(data.get("headline", "")), "summary": keep(data.get("summary")),
            "themes": [{"title": clean(t.get("title", "")), "points": keep(t.get("points"))} for t in data.get("themes", []) if isinstance(t, dict)],
            "factions": {f: keep(v) for f, v in (data.get("factions") or {}).items()}}
