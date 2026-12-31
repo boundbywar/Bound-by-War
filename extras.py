@@ -179,7 +179,8 @@ def update_history(hist, today, gt_wr, al_wr, rows_recent, wr_fresh=True):
     if wr_fresh:
         e["gt"] = {norm_fac(w[0]): [w[1], w[3]] for w in gt_wr}
         e["al"] = {norm_fac(w[0]): [w[1], w[3]] for w in al_wr}
-    hist = [h for h in hist if h.get("date") != e["date"]] + [e]
+    wk = lambda s: dt.date.fromisoformat(s).isocalendar()[:2]
+    hist = [h for h in hist if wk(h.get("date", "1970-01-01")) != wk(e["date"])] + [e]
     return sorted(hist, key=lambda h: h["date"])[-104:]
 
 def render_history(hist, tf, state, today):
@@ -409,12 +410,14 @@ def render_team(ent, repo, state, today):
 # ---------------------------------------------------------------- rules check
 RULES_URL = "https://40k-rules.warhammer-community.com/en/update-log"
 def check_rules(text, state, today):
-    m = re.search(r"v(\d+(?:\.\d+)+)\s*[-–]\s*([A-Z][a-z]+ \d{1,2}, \d{4})", text or "")
-    if not m: return None
+    ms = re.findall(r"v(\d+(?:\.\d+)+)\s*[-–]\s*([A-Z][a-z]+ \d{1,2}, \d{4})", text or "")
+    if not ms: return None
+    ver, date = max(ms, key=lambda m: tuple(int(x) for x in m[0].split(".")))
     prev = (state.get("rules") or {}).get("version")
-    new = bool(prev) and prev != m.group(1)
-    if prev != m.group(1):
-        state["rules"] = {"version": m.group(1), "date": m.group(2), "detected": today.isoformat(), "new": new}
+    pv = tuple(int(x) for x in prev.split(".")) if prev else None
+    new = bool(prev) and tuple(int(x) for x in ver.split(".")) > pv
+    if prev != ver and (pv is None or tuple(int(x) for x in ver.split(".")) > pv):
+        state["rules"] = {"version": ver, "date": date, "detected": today.isoformat(), "new": new}
     return state["rules"] if new else None
 
 # ---------------------------------------------------------------- pro feed

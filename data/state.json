@@ -1,9 +1,8 @@
 {
  "rules": {
-  "version": "1.6",
-  "date": "October 23, 2026",
-  "detected": "2026-12-30",
-  "new": true
- },
- "backfill_tries": 1
+  "version": "1.7",
+  "date": "December 9, 2026",
+  "detected": "2026-12-09",
+  "new": false
+ }
 }
