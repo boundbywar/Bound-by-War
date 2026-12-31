@@ -46,7 +46,7 @@
   "end": "2027-01-02",
   "name": "Iron Halo Invitaional 40k Dice & Bolter",
   "venue": "Hobby Workshop, S35 2PS",
-  "reg": "29/40 registered",
+  "reg": "30/40 registered",
   "tags": [
    "40k",
    "RTT"
@@ -60,12 +60,12 @@
   "end": "2027-01-02",
   "name": "The Battle of Novum Annum RTT",
   "venue": "Table Top Events Ltd, Wellington Court, Belper DE56 1UP, UK, DE56 1UP",
-  "reg": "28/40 registered",
+  "reg": "32/40 registered",
   "tags": [
    "40k",
    "RTT"
   ],
-  "status": "",
+  "status": "8 spots left",
   "link": "https://www.bestcoastpairings.com/event/AxTSDqX1JzEX",
   "region": "gb-eng"
  },
@@ -102,7 +102,7 @@
   "end": "2027-01-03",
   "name": "The Majority T3 invitational",
   "venue": "Northern Alliance Gaming, NE6 2HL",
-  "reg": "6/12 registered",
+  "reg": "8/12 registered",
   "tags": [
    "40k",
    "RTT"
@@ -116,7 +116,7 @@
   "end": "2027-01-03",
   "name": "Dungeons & Donuts RTT",
   "venue": "Dungeons & Donuts, WF1 1UD",
-  "reg": "10/16 registered",
+  "reg": "11/16 registered",
   "tags": [
    "40k",
    "RTT"
@@ -154,11 +154,25 @@
   "region": "gb-eng"
  },
  {
+  "date": "2027-01-03",
+  "end": "2027-01-03",
+  "name": "Battle of the Capitol Gardens | 1000 points 40k | 3rd January | 11:30",
+  "venue": "Athena Games, NR2 1ER",
+  "reg": "6/24 registered",
+  "tags": [
+   "40k",
+   "RTT"
+  ],
+  "status": "",
+  "link": "https://www.bestcoastpairings.com/event/Qaxu3m2CVYvF",
+  "region": "gb-eng"
+ },
+ {
   "date": "2027-01-05",
   "end": "2027-01-05",
   "name": "Midwek Masters Hello 2027!",
   "venue": "Leodis Games, Farsley",
-  "reg": "1/26 registered",
+  "reg": "2/26 registered",
   "tags": [
    "40k",
    "RTT"
@@ -229,7 +243,7 @@
   "end": "2027-01-10",
   "name": "40k Brawl -Beachhead Warm Up",
   "venue": "Enjoyment MK3, BH17 8PJ",
-  "reg": "19/60 registered",
+  "reg": "20/60 registered",
   "tags": [
    "40k",
    "GT"
@@ -243,7 +257,7 @@
   "end": "2027-01-09",
   "name": "40k Beginners Tournament",
   "venue": "Leodis Games, Farsley",
-  "reg": "3/32 registered",
+  "reg": "4/32 registered",
   "tags": [
    "40k",
    "RTT"
@@ -257,7 +271,7 @@
   "end": "2027-01-09",
   "name": "NEW YEARS SLAM - 1 Day 40K RTT Woking, UK",
   "venue": "Knaphill Methodist Church, Knaphill",
-  "reg": "18/32 registered",
+  "reg": "19/32 registered",
   "tags": [
    "40k",
    "RTT"
@@ -285,7 +299,7 @@
   "end": "2027-01-10",
   "name": "The Nottingham Super Major Winter",
   "venue": "Harvey Hadden Sports Village, NG8 4PB",
-  "reg": "0/400 registered",
+  "reg": "162/400 registered",
   "tags": [
    "40k",
    "GT"
@@ -342,12 +356,12 @@
   "end": "2027-01-10",
   "name": "👑 King Beyond the Wall: The 2026 Season Invitational 👑",
   "venue": "Red October Games, Stocksfield",
-  "reg": "28/32 registered",
+  "reg": "29/32 registered",
   "tags": [
    "40k",
    "RTT"
   ],
-  "status": "4 spots left",
+  "status": "3 spots left",
   "link": "https://www.bestcoastpairings.com/event/TuZJQnht1Mu3",
   "region": "gb-eng"
  },
@@ -370,7 +384,7 @@
   "end": "2027-01-09",
   "name": "The BIG 1K",
   "venue": "Bristol Independent Gaming, Cater Road, Bishopsworth, Bristol BS13 7TW, UK, BS13 7TW",
-  "reg": "11/26 registered",
+  "reg": "15/26 registered",
   "tags": [
    "40k",
    "RTT"
@@ -426,7 +440,7 @@
   "end": "2027-01-09",
   "name": "Mad for Miniatures January 1K",
   "venue": "Mad For Miniatures, St Austell",
-  "reg": "3/12 registered",
+  "reg": "6/12 registered",
   "tags": [
    "40k",
    "RTT"
@@ -468,7 +482,7 @@
   "end": "2027-01-10",
   "name": "Dark Star Gaming Warhammer 40k 2000pts Tournament (January, 2027)",
   "venue": "Dark Star Gaming, PL4",
-  "reg": "7/26 registered",
+  "reg": "10/26 registered",
   "tags": [
    "40k",
    "RTT"
@@ -531,6 +545,20 @@
   ],
   "status": "",
   "link": "https://www.bestcoastpairings.com/event/FHV29jE4N2zj",
+  "region": "gb-eng"
+ },
+ {
+  "date": "2027-01-10",
+  "end": "2027-01-10",
+  "name": "Dark Sphere RTT January 2027",
+  "venue": "Dark Sphere, W12 8PP",
+  "reg": "23/64 registered",
+  "tags": [
+   "40k",
+   "RTT"
+  ],
+  "status": "",
+  "link": "https://www.bestcoastpairings.com/event/lz2in55X2ZRG",
   "region": "gb-eng"
  },
  {
@@ -651,12 +679,12 @@
   "end": "2027-01-17",
   "name": "True North: New Year's Bash!",
   "venue": "Clubhouse Gaming, NE1 3RJ",
-  "reg": "30/30 registered",
+  "reg": "29/30 registered",
   "tags": [
    "AoS",
    "GT"
   ],
-  "status": "Full",
+  "status": "1 spot left",
   "link": "https://www.bestcoastpairings.com/event/2pOo4aRyzArW",
   "region": "gb-eng"
  },
@@ -679,7 +707,7 @@
   "end": "2027-01-16",
   "name": "40k Tournament 16th Jan",
   "venue": "Leodis Games, Farsley",
-  "reg": "4/32 registered",
+  "reg": "6/32 registered",
   "tags": [
    "40k",
    "RTT"
@@ -693,7 +721,7 @@
   "end": "2027-01-16",
   "name": "DBNW January RTT",
   "venue": "element games, SK2 6PT",
-  "reg": "11/22 registered",
+  "reg": "12/22 registered",
   "tags": [
    "AoS",
    "RTT"
@@ -735,12 +763,12 @@
   "end": "2027-01-16",
   "name": "Imps Gaming + Hive City Gaming RTT January 2027",
   "venue": "Imps Gaming, LN5 8LG",
-  "reg": "30/36 registered",
+  "reg": "31/36 registered",
   "tags": [
    "40k",
    "RTT"
   ],
-  "status": "6 spots left",
+  "status": "5 spots left",
   "link": "https://www.bestcoastpairings.com/event/q2J0C2XHoglU",
   "region": "gb-eng"
  },
@@ -904,7 +932,7 @@
   "end": "2027-01-17",
   "name": "Bugle Bash Bros 4 - Doubles Event",
   "venue": "Bugle Bat Reps : Tabletop Gaming, PL24 2BN",
-  "reg": "2 teams",
+  "reg": "3 teams",
   "tags": [
    "40k",
    "RTT",
@@ -933,7 +961,7 @@
   "end": "2027-01-17",
   "name": "Carnage Hull RTT",
   "venue": "Hulls Angels Wargaming Club, Hull",
-  "reg": "13/32 registered",
+  "reg": "14/32 registered",
   "tags": [
    "40k",
    "RTT"
@@ -1017,7 +1045,7 @@
   "end": "2027-01-17",
   "name": "RR New Year Blowout January '27 RTT - Rearguard Renegades",
   "venue": "Lee Community Centre, PO13 8JU",
-  "reg": "9/31 registered",
+  "reg": "10/31 registered",
   "tags": [
    "40k",
    "RTT"
@@ -1115,7 +1143,7 @@
   "end": "2027-01-23",
   "name": "Demon Forge Café RTT 23/01/27",
   "venue": "Demonforge Cafe, GL5 3JS",
-  "reg": "8/16 registered",
+  "reg": "11/16 registered",
   "tags": [
    "40k",
    "RTT"
@@ -1173,7 +1201,7 @@
   "end": "2027-01-23",
   "name": "WH40k event - Boltgun Tactics RTT January 2027",
   "venue": "Battleground Gaming UK, B30 3DR",
-  "reg": "9 registered",
+  "reg": "10 registered",
   "tags": [
    "40k",
    "RTT"
@@ -1201,7 +1229,7 @@
   "end": "2027-01-24",
   "name": "Bolters & Biomass January 27 GT",
   "venue": "Stockton Masonic Hall, TS18 1RD",
-  "reg": "5/32 registered",
+  "reg": "6/32 registered",
   "tags": [
    "40k",
    "GT"
@@ -1356,12 +1384,12 @@
   "end": "2027-01-30",
   "name": "Battle Barn Brawl 3 - Oxford",
   "venue": "Bletchingdon Village Hall, OX5 3FD",
-  "reg": "25/30 registered",
+  "reg": "26/30 registered",
   "tags": [
    "40k",
    "RTT"
   ],
-  "status": "5 spots left",
+  "status": "4 spots left",
   "link": "https://www.bestcoastpairings.com/event/6zVBRjTXIBJo",
   "region": "gb-eng"
  },
@@ -1377,34 +1405,6 @@
   ],
   "status": "",
   "link": "https://www.bestcoastpairings.com/event/raXqSZbw7xRn",
-  "region": "gb-eng"
- },
- {
-  "date": "2027-01-30",
-  "end": "2027-01-30",
-  "name": "40k singles RTT (Jan 30th)",
-  "venue": "da boss bunka, Manston",
-  "reg": "2 registered",
-  "tags": [
-   "40k",
-   "RTT"
-  ],
-  "status": "",
-  "link": "https://www.bestcoastpairings.com/event/7ficX1Xd4d9b",
-  "region": "gb-eng"
- },
- {
-  "date": "2027-01-30",
-  "end": "2027-01-30",
-  "name": "Battlefield Birmingham Annihilation 9",
-  "venue": "Halesowen College, B63 3NA",
-  "reg": "4/32 registered",
-  "tags": [
-   "40k",
-   "RTT"
-  ],
-  "status": "",
-  "link": "https://www.bestcoastpairings.com/event/x2cbuVY7lXuO",
   "region": "gb-eng"
  },
  {
@@ -1497,12 +1497,12 @@
   "end": "2027-01-23",
   "name": "Leithal Hits January RTT",
   "venue": "Custom House Leith, Commercial Street, Leith, Edinburgh EH6 6LH, UK, EH6 6LH",
-  "reg": "22/32 registered",
+  "reg": "26/32 registered",
   "tags": [
    "40k",
    "RTT"
   ],
-  "status": "",
+  "status": "6 spots left",
   "link": "https://www.bestcoastpairings.com/event/wnquVAR2m6i5",
   "region": "gb-sct"
  },
@@ -1568,7 +1568,7 @@
   "end": "2027-01-30",
   "name": "Swearing of an Oath",
   "venue": "Vlads Emporium, G2 5RL",
-  "reg": "1/26 registered",
+  "reg": "2/26 registered",
   "tags": [
    "40k",
    "RTT"
@@ -1582,12 +1582,12 @@
   "end": "2027-01-31",
   "name": "Vaulthammer 2: Electric Boogaloo",
   "venue": "Volunteer Hall - Galashiels, TD1 3JX",
-  "reg": "65/65 registered",
+  "reg": "66/70 registered",
   "tags": [
    "40k",
    "GT"
   ],
-  "status": "Full",
+  "status": "4 spots left",
   "link": "https://www.bestcoastpairings.com/event/xvC9WizTS5VC",
   "region": "gb-sct"
  },
@@ -1971,6 +1971,20 @@
   "region": "gb-wls"
  },
  {
+  "date": "2027-01-17",
+  "end": "2027-01-17",
+  "name": "Side Quest 40k Tournament",
+  "venue": "Side Quest, SY16 1AB",
+  "reg": "",
+  "tags": [
+   "40k",
+   "RTT"
+  ],
+  "status": "",
+  "link": "https://www.bestcoastpairings.com/event/5VLOY6Y1TEUp",
+  "region": "gb-wls"
+ },
+ {
   "date": "2027-01-23",
   "end": "2027-01-23",
   "name": "Molten Crown VII",
@@ -2145,7 +2159,7 @@
   "end": "2027-01-10",
   "name": "Q-Hammer - 40k Major Tournament",
   "venue": "Student's Union, BT9 6AZ",
-  "reg": "76/100 registered",
+  "reg": "78/100 registered",
   "tags": [
    "40k",
    "GT"
@@ -2174,12 +2188,12 @@
   "end": "2027-01-17",
   "name": "Magherwaagh 2 Fast 2 Furious GT",
   "venue": "Maghera, BT46 5DA",
-  "reg": "34/41 registered",
+  "reg": "35/41 registered",
   "tags": [
    "40k",
    "GT"
   ],
-  "status": "7 spots left",
+  "status": "6 spots left",
   "link": "https://www.bestcoastpairings.com/event/a9YvdNOMevu1",
   "region": "gb-nir"
  },
@@ -2287,7 +2301,7 @@
   "end": "2027-01-01",
   "name": "Battle for New Year's Day X",
   "venue": "Valkyrie Wargaming Club, Montague",
-  "reg": "18/36 registered",
+  "reg": "16/36 registered",
   "tags": [
    "40k",
    "GT"
@@ -2315,12 +2329,12 @@
   "end": "2027-01-03",
   "name": "The Glass City Grand Tournament",
   "venue": "Toledo Game Room, Toledo",
-  "reg": "77/80 registered",
+  "reg": "78/80 registered",
   "tags": [
    "40k",
    "GT"
   ],
-  "status": "3 spots left",
+  "status": "2 spots left",
   "link": "https://www.bestcoastpairings.com/event/zdfuydNLHeKF",
   "region": "us"
  },
@@ -2329,12 +2343,12 @@
   "end": "2027-01-03",
   "name": "Midgard GT January",
   "venue": "Midgard Hobbies And Games, Derry",
-  "reg": "32/32 registered",
+  "reg": "31/32 registered",
   "tags": [
    "40k",
    "GT"
   ],
-  "status": "Full",
+  "status": "1 spot left",
   "link": "https://www.bestcoastpairings.com/event/ERMSwr5GwBs9",
   "region": "us"
  },
@@ -2343,7 +2357,7 @@
   "end": "2027-01-03",
   "name": "YHP New Years Smash! GT 2 The Slann Strikes Back",
   "venue": "Your Hobby Place Alexandria, Alexandria",
-  "reg": "26/24 registered",
+  "reg": "27/24 registered",
   "tags": [
    "AoS",
    "GT"
@@ -2399,7 +2413,7 @@
   "end": "2027-01-10",
   "name": "Denver 40K Fight Club Jan. Open ‘27",
   "venue": "Marriott Westminster, Westminster",
-  "reg": "88/130 registered",
+  "reg": "91/130 registered",
   "tags": [
    "40k",
    "GT"
@@ -2427,7 +2441,7 @@
   "end": "2027-01-10",
   "name": "Village Disaster",
   "venue": "Helena Indian Alliance, Helena",
-  "reg": "33/50 registered",
+  "reg": "34/50 registered",
   "tags": [
    "40k",
    "GT"
@@ -2484,7 +2498,7 @@
   "end": "2027-01-10",
   "name": "Exeter Warhammer GT",
   "venue": "130 E Maple St, Exeter, CA 93221, USA, Exeter",
-  "reg": "19/60 registered",
+  "reg": "20/60 registered",
   "tags": [
    "40k",
    "GT"
@@ -2556,7 +2570,7 @@
   "end": "2027-01-16",
   "name": "Friday Maelstrom GT 2027",
   "venue": "Cornerstone Church, Minneapolis",
-  "reg": "52/70 registered",
+  "reg": "54/70 registered",
   "tags": [
    "40k",
    "GT"
@@ -2584,12 +2598,12 @@
   "end": "2027-01-17",
   "name": "Fun-n-Games '27 Winter GT",
   "venue": "Fun-n-Games, Blacksburg",
-  "reg": "30/32 registered",
+  "reg": "31/32 registered",
   "tags": [
    "40k",
    "GT"
   ],
-  "status": "2 spots left",
+  "status": "1 spot left",
   "link": "https://www.bestcoastpairings.com/event/kO1GgVq2KiUQ",
   "region": "us"
  },
@@ -2626,7 +2640,7 @@
   "end": "2027-01-17",
   "name": "Coastal Assault 40k GT",
   "venue": "Rigdon Center, Fort Walton Beach",
-  "reg": "40/80 registered",
+  "reg": "41/80 registered",
   "tags": [
    "40k",
    "GT"
@@ -2710,7 +2724,7 @@
   "end": "2027-01-17",
   "name": "Texas Open 40k GT",
   "venue": "Embassy Suites, Frisco",
-  "reg": "183 registered",
+  "reg": "186 registered",
   "tags": [
    "40k",
    "GT"
@@ -2880,7 +2894,7 @@
   "end": "2027-01-31",
   "name": "ATC Florida 2027",
   "venue": "Banquet Masters, Clearwater",
-  "reg": "10 teams",
+  "reg": "12 teams",
   "tags": [
    "40k",
    "GT",
@@ -2909,7 +2923,7 @@
   "end": "2027-01-31",
   "name": "Guild War III",
   "venue": "Stoughton Center for the Arts, Stoughton",
-  "reg": "12/66 registered",
+  "reg": "15/66 registered",
   "tags": [
    "40k",
    "GT"
@@ -2979,7 +2993,7 @@
   "end": "2027-02-07",
   "name": "Green Dice Games Winter Ruin IV Warhammer 40K Grand Tournament",
   "venue": "Green Dice Games, Slatington",
-  "reg": "41/200 registered",
+  "reg": "42/200 registered",
   "tags": [
    "40k",
    "GT"
@@ -3022,7 +3036,7 @@
   "end": "2027-02-07",
   "name": "4up Invuln Presents Valentine's Day Massacre GT",
   "venue": "Warhaven Games, Warsaw",
-  "reg": "14/32 registered",
+  "reg": "15/32 registered",
   "tags": [
    "40k",
    "GT"
@@ -3036,7 +3050,7 @@
   "end": "2027-02-07",
   "name": "Midwest Bash 2026 GT",
   "venue": "Game Nite, St. Louis",
-  "reg": "",
+  "reg": "7 registered",
   "tags": [
    "AoS",
    "GT"
@@ -3078,7 +3092,7 @@
   "end": "2027-02-07",
   "name": "CaptainCon 2027 40K Event, Hosted by Away Games",
   "venue": "CaptainCon, Warwick",
-  "reg": "",
+  "reg": "26 registered",
   "tags": [
    "40k",
    "GT"
@@ -3092,7 +3106,7 @@
   "end": "2027-02-07",
   "name": "DVG-Cedar Rapids Feb 2027 GT",
   "venue": "DVG Cedar Rapids, Cedar Rapids",
-  "reg": "36/36 registered",
+  "reg": "38/36 registered",
   "tags": [
    "40k",
    "GT"
@@ -3190,9 +3204,23 @@
  {
   "date": "2027-02-20",
   "end": "2027-02-21",
+  "name": "Winter War III",
+  "venue": "Harlequin Hobby, Buffalo",
+  "reg": "2/64 registered",
+  "tags": [
+   "40k",
+   "GT"
+  ],
+  "status": "",
+  "link": "https://www.bestcoastpairings.com/event/MQO0NkfC5vgQ",
+  "region": "us"
+ },
+ {
+  "date": "2027-02-20",
+  "end": "2027-02-21",
   "name": "YHP Fredericksburg GT, Hosted by Away Games",
   "venue": "Your Hobby Place, Fredericksburg",
-  "reg": "19/48 registered",
+  "reg": "27/48 registered",
   "tags": [
    "40k",
    "GT"
@@ -3234,7 +3262,7 @@
   "end": "2027-02-21",
   "name": "Cowboy Cup GT",
   "venue": "Rock Lake Ranch (College Station), Anderson",
-  "reg": "53 registered",
+  "reg": "55 registered",
   "tags": [
    "40k",
    "GT"
@@ -3358,14 +3386,28 @@
  {
   "date": "2027-02-20",
   "end": "2027-02-21",
+  "name": "Gaming Expo Age of Sigmar GT",
+  "venue": "110 9th Avenue Southwest, Puyallup, WA 98371, USA, Puyallup",
+  "reg": "13/30 registered",
+  "tags": [
+   "AoS",
+   "GT"
+  ],
+  "status": "",
+  "link": "https://www.bestcoastpairings.com/event/yJgWyU8WMF7Z",
+  "region": "us"
+ },
+ {
+  "date": "2027-02-20",
+  "end": "2027-02-21",
   "name": "Washington Gaming Expo 40k open",
   "venue": "Washington State Fair Grounds, Puyallup",
-  "reg": "71/80 registered",
+  "reg": "72/80 registered",
   "tags": [
    "40k",
    "GT"
   ],
-  "status": "9 spots left",
+  "status": "8 spots left",
   "link": "https://www.bestcoastpairings.com/event/tN8tGcyKDdUY",
   "region": "us"
  },
@@ -3374,7 +3416,7 @@
   "end": "2027-02-28",
   "name": "Frozen River Open 2027",
   "venue": "Refuge Gaming, Brunswick",
-  "reg": "13/40 registered",
+  "reg": "14/40 registered",
   "tags": [
    "AoS",
    "GT"
@@ -3473,7 +3515,7 @@
   "end": "2027-02-28",
   "name": "AHOH & GG present 2027 The Cactus Classic GT",
   "venue": "Gamers Guild AZ - North Phoenix, Phoenix",
-  "reg": "4/48 registered",
+  "reg": "5/48 registered",
   "tags": [
    "AoS",
    "GT"
@@ -3649,34 +3691,6 @@
   ],
   "status": "",
   "link": "https://www.bestcoastpairings.com/event/g8KXbyaYO7PF",
-  "region": "us"
- },
- {
-  "date": "2027-03-13",
-  "end": "2027-03-14",
-  "name": "Northern Rockies Spring Thaw 2027",
-  "venue": "Holiday Inn, Great Falls",
-  "reg": "10/80 registered",
-  "tags": [
-   "40k",
-   "GT"
-  ],
-  "status": "",
-  "link": "https://www.bestcoastpairings.com/event/Bmli2dzIka2d",
-  "region": "us"
- },
- {
-  "date": "2027-03-13",
-  "end": "2027-03-14",
-  "name": "Turbulent Games Warhammer 40K Singles GT",
-  "venue": "Turbulent Store, Sioux Falls",
-  "reg": "6/64 registered",
-  "tags": [
-   "40k",
-   "GT"
-  ],
-  "status": "",
-  "link": "https://www.bestcoastpairings.com/event/PDzeHfXOOgj8",
   "region": "us"
  }
 ]
